@@ -30,15 +30,14 @@ HONEST LIMITATIONS:
   4. Classification accuracy will be lower than PyTorch baseline
      due to analog mismatch and weight-value limitation.
 
-WHAT THIS BACKEND DOES (HONESTLY):
-  - Proves NeuroCUDA compilation pipeline touches real analog silicon
-  - Places network topology (which neurons connect to which)
-  - Produces hardware spike trains for analysis
-  - Measures real hardware energy consumption
+WHAT THIS BACKEND DOES:
+  - Generates a PyNN script that places the network topology (which neurons connect to which)
+  - The script is meant to record spike trains for analysis when a user with access runs it
+  - It does not measure or report hardware energy
   - Classification accuracy: experimental, not guaranteed
 
-Validated: BrainScaleS-2 chip 57, Heidelberg, 2026-06-28.
-           138-neuron, 3-layer SNN. Hardware spike trains confirmed.
+Status: experimental script generator. No hardware validation result is published in this repository, and the generated
+script has known unsubstituted weight placeholders.
 
 Reference: electronicvisions.github.io/documentation-brainscales2
 """
@@ -73,7 +72,7 @@ class BrainScaleS2CompiledModel:
 # ============================================================================
 
 class BrainScaleS2Backend:
-    """Deploys NeuroCUDA SNNs to BrainScaleS-2 analog neuromorphic silicon.
+    """Generates scripts for deploying SNNs to BrainScaleS-2 analog neuromorphic silicon (experimental; not validated here).
 
     IMPORTANT: This backend places network TOPOLOGY on the chip.
     Per-synapse weight VALUES require hardware calibration beyond
@@ -96,7 +95,7 @@ class BrainScaleS2Backend:
     ACCELERATION_FACTOR = 10000          # 10,000× faster than biological time
 
     # =========================================================================
-    # HXNeuron hardware parameters (from validated test on chip 57, 2026-06-28)
+    # HXNeuron default parameters in hardware units (not validated in this repository)
     # =========================================================================
     DEFAULT_HX_PARAMS = {
         "leak_v_leak": 400,

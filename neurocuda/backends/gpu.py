@@ -1,4 +1,4 @@
-"""GPU Backend — snnTorch with CUDA acceleration. Production-ready."""
+"""GPU Backend — snnTorch inference on a CUDA device (software; the CUDA paths are not exercised by the public tests)."""
 import copy
 
 import torch

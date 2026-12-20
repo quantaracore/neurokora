@@ -1,7 +1,7 @@
 """
 NeuroCUDA — Multi-Backend Neuromorphic Compiler
 =================================================
-One-line API for PyTorch → Neuromorphic deployment.
+Experimental toolkit for PyTorch → spiking-network conversion, with software backends and experimental deployment-script generators.
 
 Usage:
     import neurocuda as nc
@@ -19,7 +19,8 @@ Usage:
     # Check all available targets
     print(nc.list_backends())
 
-Targets: gpu, cpu, loihi, loihi2_lava, loihi2_hw, spinnaker, brainscales2
+Targets (names accepted by compile(); the README says what is and is not validated for each):
+  gpu, cpu, loihi, loihi2_lava, loihi2_hw, spinnaker, brainscales2
 """
 
 from .converter import convert, Calibrator, measure_sparsity

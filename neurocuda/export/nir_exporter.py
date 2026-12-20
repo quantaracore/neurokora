@@ -8,7 +8,7 @@ hardware backends.
 NIR Spec: github.com/neuromorphs/NIR
 SC-NeuroCore: pip install sc-neurocore
 
-Pipeline:
+Intended paths (experimental; none is validated end to end in this repository):
   NeuroCUDA SNN → NIR dict → SC-NeuroCore → HLS C++ → FPGA bitstream
   NeuroCUDA SNN → NIR dict → NIRTorch → SpiNNaker (via EBRAINS)
 """

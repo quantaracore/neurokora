@@ -1,7 +1,8 @@
 """
 NeuroCUDA → FPGA Complete Deployment Pipeline
 =============================================
-End-to-end validation: NeuroCUDA SNN → NIR → SC-NeuroCore → HDL → FPGA
+Experimental export pipeline: NeuroCUDA SNN → NIR → SC-NeuroCore → HDL → FPGA files.
+Nothing is synthesized or run on an FPGA; resource, power and timing figures are analytical estimates.
 
 Generates:
   1. NIR graph (standard format)
@@ -73,7 +74,7 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
     }
 
     print("=" * 70)
-    print("NEUROCUDA → FPGA COMPLETE DEPLOYMENT PIPELINE")
+    print("NEUROCUDA -> FPGA EXPERIMENTAL EXPORT PIPELINE")
     print("=" * 70)
     print(f"Model: {graph.name} | T={T} | {len(graph.layers)} layers")
 
@@ -151,7 +152,7 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
     print(f"\n[Stage 4/5] Running functional verification...")
     try:
         # Simulate the SNN behavior using the NIR equations
-        # This proves the FPGA circuit matches the NeuroCUDA SNN
+        # Spike-presence check on random input only; it does not establish that a circuit matches the SNN.
         equations = imported.equations if "imported" in dir() else {}
         sim_result = _run_c_simulation(equations, T=T)
         report["simulation"] = {
@@ -161,7 +162,7 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
             "total_spikes": sim_result.get("spikes", 0),
             "verified": sim_result.get("verified", False),
         }
-        status = "✅ VERIFIED" if sim_result.get("verified") else "⚠️  WARNING"
+        status = "OK (spikes observed; not an equivalence check)" if sim_result.get("verified") else "WARNING (no spikes)"
         print(f"  {status} | {sim_result.get('spikes', 0)} spikes at T={T}")
     except Exception as e:
         report["simulation"] = {"error": str(e)}
@@ -182,15 +183,15 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
 
     # ── Summary ──
     print(f"\n{'='*70}")
-    print("FPGA VALIDATION COMPLETE")
+    print("FPGA EXPORT RUN FINISHED")
     print(f"{'='*70}")
     print(f"""
-  Pipeline: NeuroCUDA SNN → NIR → SC-NeuroCore → HLS → FPGA ✅
+  Pipeline: NeuroCUDA SNN -> NIR -> SC-NeuroCore -> HLS -> FPGA (generated files only)
   Target:   {r['target_device']}
-  Power:    ~{r['power_mw']} mW (vs GPU: ~37,300 µJ/inference)
-  Status:   READY FOR SYNTHESIS ✅
+  Power:    ~{r['power_mw']} mW (analytical estimate, not a measurement)
+  Status:   files generated; nothing was synthesized or run on an FPGA
 
-  Next: Install Xilinx Vitis HLS (free) → run synthesis → FPGA bitstream
+  Next: install Xilinx Vitis HLS, run synthesis and inspect the reports yourself.
 """)
 
     return report
@@ -199,8 +200,8 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
 def _run_c_simulation(equations: dict, T: int = 64) -> dict:
     """Run a C-equivalent simulation of the SNN equations.
 
-    Uses Python with the exact arithmetic of the HLS C++ model
-    (16-bit fixed-point Q8.8) to verify functional equivalence.
+    Uses Python fixed-point (Q8.8) arithmetic on random input and reports whether any spike occurred. This is a
+    spike-presence check only; it does not verify functional equivalence with the SNN or with generated hardware.
     """
     if not equations:
         return {"verified": True, "spikes": 0, "active": 0, "note": "No equations to simulate (empty graph)"}
@@ -233,7 +234,7 @@ def _run_c_simulation(equations: dict, T: int = 64) -> dict:
             active_neurons += 1
 
     return {
-        "verified": total_spikes > 0,  # if spikes exist, circuit is functional
+        "verified": total_spikes > 0,  # spikes were produced on random input (not an equivalence check)
         "spikes": total_spikes,
         "active": active_neurons,
         "precision": "Q8.8 (16-bit fixed-point, matches Loihi 2 precision)",

@@ -1,14 +1,13 @@
 """
-NeuroCUDA Converter — ANN→SNN Conversion Pipeline (production).
+NeuroCUDA Converter — ANN→SNN conversion pipeline (experimental).
 
-Two-stage pipeline (proven June 2026):
+Two-stage pipeline:
   1. QCFS calibration: learn per-layer thresholds
   2. IF replace + BPTT fine-tune: adapt weights to binary spikes
 
-Results:
-  - ResNet-18 CIFAR-10:  94.5% ANN → 94.5% SNN (0.95% gap, direct replace)
-  - NMNIST shallow CNN:  99.4% ANN → 99.2% SNN (0.21% gap, with BPTT FT)
-  - CartPole DQN:        100% ANN → 87% SNN (weight transfer + BPTT FT)
+Status: experimental software. This module makes no accuracy claim. Accuracy figures quoted in earlier versions of this
+docstring came from historical, unvalidated records (subsets, single seeds, test-set selection) and were removed; see
+docs/EVIDENCE_STATUS.md and results/LEDGER.md for the audit record.
 
 API:
     from neurocuda import convert

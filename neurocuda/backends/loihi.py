@@ -1,15 +1,15 @@
 """
 Loihi-style Backend — fixed-point simulation + analytical energy estimate (not validated against Lava or Loihi hardware).
 =================================================================
-Runs SNN with Loihi 2 hardware constraints:
+Simulates fixed-point constraints in the style of Loihi 2:
   - 8-bit signed weights (per-channel scaling)
   - 24-bit membrane potential accumulation
   - 12-bit thresholds
   - Integer-only spike processing
-  - Realistic energy estimation (pJ per spike operation)
+  - Analytical energy estimate (pJ per spike operation) from assumed constants
 
-Validated: 0/100K spike diffs vs Loihi 2 mathematical model.
-          +1.6% accuracy improvement at 8-bit precision.
+Status: software simulation only. It has not been validated against Lava or Loihi hardware; no spike-equivalence or
+accuracy-improvement claim is made, and the energy figures are model assumptions, not measurements.
 
 Reference: Intel Loihi 2 Technology Brief (2021)
            Davies et al., "Loihi 2: A Neuromorphic Manycore Processor"
@@ -30,7 +30,7 @@ class LoihiBackend:
     description = "Loihi-style fixed-point simulator (8-bit weights, 24-bit V); not validated against Lava or Loihi hardware"
     is_simulator = True  # Set to False when running on physical Loihi
 
-    # Loihi 2 energy constants (from Intel docs)
+    # Energy model constants: assumed values for an analytical estimate; not measured here and not independently sourced.
     ENERGY_PER_SYNAPSE_OP = 0.08  # pJ per synaptic operation
     ENERGY_PER_NEURON_UPDATE = 0.25  # pJ per neuron update
     ENERGY_PER_SPIKE = 0.02  # pJ per spike generation
@@ -118,7 +118,7 @@ class LoihiBackend:
                 total_synapses += module.in_features * module.out_features
                 total_neurons += module.out_features
 
-        # Assume 20% average spike rate (validated in our tests)
+        # Assumed 20% average spike rate (a model assumption, not a measurement)
         spike_rate = 0.20
         active_synapses = total_synapses * spike_rate
         active_neurons = total_neurons * spike_rate
@@ -132,7 +132,7 @@ class LoihiBackend:
 
         # GPU comparison
         gpu_flops = total_synapses * 2 * T  # Multiply-add = 2 ops
-        gpu_energy_pj = gpu_flops * 50  # ~50 pJ per FLOP on GPU
+        gpu_energy_pj = gpu_flops * 50  # assumed ~50 pJ per FLOP on a GPU (not measured)
 
         return {
             "hardware": "Loihi 2 (estimated)",

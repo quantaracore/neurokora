@@ -6,10 +6,10 @@ from snntorch import surrogate
 
 def energy_estimate(model, input_shape=(1, 3, 32, 32), T=64, spike_rate=0.20):
     """
-    Theoretical energy comparison: ANN (GPU) vs SNN (Neuromorphic).
+    Analytical energy comparison under assumed constants (not measurements): ANN (GPU) vs SNN (neuromorphic).
 
-    ANN: Every parameter used every inference (~50 pJ/FLOP on GPU)
-    SNN: Only spiking neurons consume energy (~0.1 pJ/spike on Loihi)
+    ANN: every parameter used every inference (assumed ~50 pJ/FLOP on a GPU)
+    SNN: only spiking neurons consume energy (assumed ~0.1 pJ/spike on Loihi-class hardware)
 
     Returns dict with energy estimates and savings ratio.
     """

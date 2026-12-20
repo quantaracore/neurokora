@@ -67,7 +67,8 @@ class NeuroBenchReporter:
         print(reporter.format_table([report]))
     """
 
-    # Energy constants (picojoules)
+    # Energy constants (picojoules): assumed values for analytical estimates; they are not measurements and
+    # no hardware result in this repository supports them.
     GPU_PJ_PER_MAC = 50.0      # GPU: ~50 pJ per multiply-accumulate
     NEURO_PJ_PER_SOP = 0.08    # Loihi: ~0.08 pJ per synaptic operation
     CPU_PJ_PER_MAC = 5000.0    # CPU: ~5000 pJ per MAC

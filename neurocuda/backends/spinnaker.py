@@ -9,15 +9,15 @@ Hardware characteristics:
   - Real-time (biological time) digital simulation
   - Standard LIF neurons (IF_curr_exp)
   - 8-bit signed synaptic weights
-  - ~100 pJ per synaptic operation (measured system-level)
+  - ~100 pJ per synaptic operation (assumed system-level figure used by the analytical estimate; not measured here)
 
 Access: EBRAINS NMPI v3 job queue (https://nmpi-v3.hbpneuromorphic.eu)
         Python client: nmpi.nmpi_user.Client
 
-Honest status: Backend code complete, verified against sPyNNaker.
-               Hardware validation pending NMPI queue dispatch.
-               is_simulator = False CLAIM: requires one successful
-               hardware run with confirmed spike output.
+Status: experimental script generator. It is not validated in this repository: the generated script is not functionally
+equivalent to the converted model (constant input, no biases or thresholds, convolutions dropped) and no hardware result is
+published here. is_simulator = False describes the TARGET (physical silicon); it is not a statement that a hardware run
+succeeded.
 """
 import torch
 import numpy as np
@@ -50,7 +50,7 @@ class SpiNNakerCompiledModel:
 # ============================================================================
 
 class SpiNNakerBackend:
-    """Deploys NeuroCUDA SNNs to SpiNNaker-1 digital neuromorphic silicon.
+    """Generates PyNN scripts for deploying SNNs to SpiNNaker-1 digital neuromorphic silicon (experimental; not validated here).
 
     Submission paths (auto-detected):
       1. NMPI queue (default):     submits via nmpi.Client to EBRAINS queue
@@ -241,7 +241,7 @@ class SpiNNakerBackend:
         latency_ms = T * 1.0 + overhead_ms
 
         # Energy per inference
-        # Assume 20% spike rate (validated in NeuroCUDA benchmarks)
+        # Assumed 20% spike rate (a model assumption; not validated)
         spike_rate = 0.20
         energy_pj = (
             total_synapses * spike_rate * T * self.ENERGY_PER_SYNAPSE_OP_PJ +

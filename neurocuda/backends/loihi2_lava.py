@@ -4,8 +4,8 @@ Loihi 2 Lava Backend — NIR → Lava Loihi2SimCfg / Loihi2HwCfg
 Deploys NeuroCUDA SNNs via official NIR import into Intel Lava.
 
 When Lava SDK is unavailable (e.g. Python 3.12 dev machines), compile() still
-exports NIR and run() uses NeuroCUDA's Loihi quant simulator as an honest
-Loihi2Sim-equivalent pre-flight path (metadata['execution_mode'] labels this).
+exports NIR and run() uses NeuroCUDA's Loihi-style quant simulator as a software fallback
+(metadata['execution_mode'] labels this). It has not been shown to be equivalent to Loihi2Sim or to hardware.
 
 Physical silicon: set on_chip=True + INRC Loihi extension → Loihi2HwCfg.
 """

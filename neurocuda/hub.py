@@ -1,6 +1,9 @@
 """
 NeuroCUDA Model Hub — registry of spiking models with their historical records (not validated benchmarks).
 
+The per-model fields `hardware_validated`, `status` and any accuracy, sparsity or energy figures are historical metadata carried over
+from earlier records. They are not validation results, and no model card or weight file is part of this repository.
+
 Usage:
     import neurocuda as nc
 
