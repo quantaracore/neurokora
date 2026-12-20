@@ -225,17 +225,49 @@ def test_guard_rejects_archive_and_pending_paths_under_a_schema_2_manifest(world
 
 
 # ----------------------------------------------------------------------------------------------- the real manifest
-@pytest.mark.skipif(not (REPO / ".git").exists(), reason="needs the private archive's git history")
+def _manifest_gate(repo):
+    """Public git checkouts do not carry the private release manifest and skip the two real-manifest tests. A checkout that IS the
+    private archive (it has docs/release/public/ or scripts/experiments/) must have the manifest: there a missing manifest FAILS."""
+    manifest = Path(repo) / "docs" / "release" / "PUBLIC_TREE_MANIFEST.draft.json"
+    if not (Path(repo) / ".git").exists():
+        pytest.skip("needs a git checkout")
+    if manifest.is_file():
+        return manifest
+    if (Path(repo) / "docs" / "release" / "public").is_dir() or (Path(repo) / "scripts" / "experiments").is_dir():
+        pytest.fail("private archive validation requires docs/release/PUBLIC_TREE_MANIFEST.draft.json, which is missing")
+    pytest.skip("public checkout: the private release manifest is not part of this tree")
+
+
+def test_manifest_gate_passes_when_the_manifest_exists(tmp_path):
+    (tmp_path / ".git").mkdir()
+    (tmp_path / "docs" / "release").mkdir(parents=True)
+    (tmp_path / "docs" / "release" / "PUBLIC_TREE_MANIFEST.draft.json").write_text("{}")
+    assert _manifest_gate(tmp_path).name == "PUBLIC_TREE_MANIFEST.draft.json"
+
+
+@pytest.mark.parametrize("marker", [("docs", "release", "public"), ("scripts", "experiments")])
+def test_manifest_gate_fails_in_a_private_archive_without_the_manifest(tmp_path, marker):
+    (tmp_path / ".git").mkdir()
+    (tmp_path / Path(*marker)).mkdir(parents=True)
+    with pytest.raises(pytest.fail.Exception):
+        _manifest_gate(tmp_path)
+
+
+def test_manifest_gate_skips_in_a_public_checkout_without_the_manifest(tmp_path):
+    (tmp_path / ".git").mkdir()
+    with pytest.raises(pytest.skip.Exception):
+        _manifest_gate(tmp_path)
+
+
 def test_the_repository_manifest_classifies_every_tracked_path():
-    man = exp.Manifest.load(REPO / "docs" / "release" / "PUBLIC_TREE_MANIFEST.draft.json")
+    man = exp.Manifest.load(_manifest_gate(REPO))
     tracked = subprocess.run(["git", "-C", str(REPO), "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines()
     unclassified = [p for p in tracked if man.classify(p) is None]
     assert unclassified == []
 
 
-@pytest.mark.skipif(not (REPO / ".git").exists(), reason="needs the private archive's git history")
 def test_removing_any_rule_leaves_a_path_unclassified():
-    path = REPO / "docs" / "release" / "PUBLIC_TREE_MANIFEST.draft.json"
+    path = _manifest_gate(REPO)
     data = json.loads(path.read_text(encoding="utf-8"))
     data["rules"] = [r for r in data["rules"] if r["pattern"] != "benchmarks/**"]
     man = exp.Manifest(data, b"x")
