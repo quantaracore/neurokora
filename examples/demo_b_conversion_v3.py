@@ -284,7 +284,7 @@ def measure_sparsity(model, n_episodes=100):
 
 if __name__ == "__main__":
     print(f"Device: {device}")
-    print("CartPole ANN→SNN Conversion v3 — Weight Rescaling + BPTT")
+    print("CartPole ANN->SNN Conversion v3 — Weight Rescaling + BPTT")
     print("=" * 60)
     t_start = time.time()
 
@@ -340,7 +340,7 @@ if __name__ == "__main__":
         ann_model, snn_model, cal_tensor, "  ")
 
     improvement = err_before - err_after
-    print(f"\n  Q error reduction: {err_before:.1f} → {err_after:.1f} "
+    print(f"\n  Q error reduction: {err_before:.1f} -> {err_after:.1f} "
           f"({improvement:.1f} absolute, {100*improvement/err_before:.0f}%)")
 
     # Evaluate BEFORE fine-tuning

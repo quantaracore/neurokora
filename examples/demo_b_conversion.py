@@ -217,7 +217,7 @@ def measure_sparsity(model, n_episodes=100):
 
 if __name__ == "__main__":
     print(f"Device: {device}")
-    print("CartPole ANN→SNN Conversion via Weight Transfer + BPTT")
+    print("CartPole ANN->SNN Conversion via Weight Transfer + BPTT")
     print("=" * 60)
     t_start = time.time()
 
@@ -334,7 +334,7 @@ if __name__ == "__main__":
     print("CART-POLE CONVERSION SUMMARY")
     print("=" * 60)
     print(f"""
-  Method:         ANN DQN weights → Spiking DQN → BPTT fine-tune
+  Method:         ANN DQN weights -> Spiking DQN -> BPTT fine-tune
   ANN DQN:        Mean Reward = {ann_mean:.1f}, Solved = {ann_solved:.0f}%
   Spiking DQN:
     Before FT:    Mean Reward = {snn_mean_before:.1f}, Solved = {snn_solved_before:.0f}%

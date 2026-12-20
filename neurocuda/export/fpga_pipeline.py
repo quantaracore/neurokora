@@ -87,7 +87,7 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
         "nodes": list(nir_graph["nodes"].keys()),
         "edges": [(s, d) for s, d in nir_graph["edges"]],
     }
-    print(f"  ✅ NIR graph: {report['nir']['num_nodes']} nodes, {report['nir']['num_edges']} edges")
+    print(f"  [ok] NIR graph: {report['nir']['num_nodes']} nodes, {report['nir']['num_edges']} edges")
 
     # ── Stage 2: HLS C++ Export ──
     print(f"\n[Stage 2/5] Generating HLS C++...")
@@ -112,10 +112,10 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
             "equations": imported.equations,
             "code": hls_cpp[:2000] + ("\n..." if len(hls_cpp) > 2000 else ""),
         }
-        print(f"  ✅ HLS C++: {report['hls']['lines']} lines, Q8.8 fixed-point")
+        print(f"  [ok] HLS C++: {report['hls']['lines']} lines, Q8.8 fixed-point")
     except Exception as e:
         report["hls"] = {"error": str(e)}
-        print(f"  ⚠️  HLS C++ error: {e}")
+        print(f"  [warn]  HLS C++ error: {e}")
 
     # ── Stage 3: SCNIR → HDL (SystemVerilog) ──
     print(f"\n[Stage 3/5] Generating SystemVerilog RTL...")
@@ -143,10 +143,10 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
             else "generated",
             "source_bundle_type": str(type(hdl_bundle).__name__),
         }
-        print(f"  ✅ SystemVerilog RTL generated")
+        print(f"  [ok] SystemVerilog RTL generated")
     except Exception as e:
         report["hdl"] = {"error": str(e)}
-        print(f"  ⚠️  HDL generation error: {e}")
+        print(f"  [warn]  HDL generation error: {e}")
 
     # ── Stage 4: C-Simulation Functional Verification ──
     print(f"\n[Stage 4/5] Running functional verification...")
@@ -166,7 +166,7 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
         print(f"  {status} | {sim_result.get('spikes', 0)} spikes at T={T}")
     except Exception as e:
         report["simulation"] = {"error": str(e)}
-        print(f"  ⚠️  Simulation error: {e}")
+        print(f"  [warn]  Simulation error: {e}")
 
     # ── Stage 5: FPGA Resource Estimation ──
     print(f"\n[Stage 5/5] Estimating FPGA resource usage...")

@@ -264,7 +264,7 @@ def _fine_tune_qcfs(qcfs_model, train_loader, val_loader, epochs,
                             lams.append(f"{t.item():.3f}")
                         else:
                             lams.append(f"[{t.mean().item():.2f}]")
-                print(f"  [QCFS {epoch+1}/{epochs}] Acc={acc:.2f}% λ=[{', '.join(lams)}]"
+                print(f"  [QCFS {epoch+1}/{epochs}] Acc={acc:.2f}% lambda=[{', '.join(lams)}]"
                       f"{' (5D temporal)' if temporal_5d else ''}")
         else:
             sched.step(); best_state = copy.deepcopy(qcfs_model.state_dict())
@@ -461,7 +461,7 @@ def convert(ann_model, train_loader, *legacy_positional, val_loader=None,
     else:
         n = _replace_activations(qcfs_model, (nn.ReLU,),
                                  lambda: QCFS(L=qcfs_L, thresh_init=2.0))
-    if verbose: print(f"  Replaced {n} activations → QCFS"
+    if verbose: print(f"  Replaced {n} activations -> QCFS"
                       f"{' (per-channel)' if channel_wise else ' (per-layer)'}")
 
     qcfs_model = qcfs_model.to(device)  # Move new QCFS params to correct device
@@ -479,7 +479,7 @@ def convert(ann_model, train_loader, *legacy_positional, val_loader=None,
 
     if strategy == "qcfs_direct":
         # Direct QCFS→IF replace (no fine-tune), for deep residual models
-        if verbose: print("[2/3] Direct QCFS→IF replace (no fine-tune)...")
+        if verbose: print("[2/3] Direct QCFS->IF replace (no fine-tune)...")
         if_model = copy.deepcopy(qcfs_model)
         _fold_batchnorms(if_model)
         _transfer_qcfs_to_if(if_model)
@@ -491,10 +491,10 @@ def convert(ann_model, train_loader, *legacy_positional, val_loader=None,
         return if_model, stats
 
     # --- Stage 2: Build IF model ---
-    if verbose: print("[2/3] IF model build (fold BN, QCFS→IF)...")
+    if verbose: print("[2/3] IF model build (fold BN, QCFS->IF)...")
     if_model = copy.deepcopy(qcfs_model)
     n_folded = _fold_batchnorms(if_model)
-    if verbose: print(f"  Folded {n_folded} Conv→BN pairs")
+    if verbose: print(f"  Folded {n_folded} Conv->BN pairs")
     _transfer_qcfs_to_if(if_model)
     assert_structure_preserved(ann_model, if_model)
     if_model = if_model.to(device)  # Move new IF params to correct device

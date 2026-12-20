@@ -222,7 +222,7 @@ def train_ann_early_stop(seed=0):
         # v1 recipe: stop as soon as avg100 ≥ 195 during training
         if len(train_rewards) >= 100 and avg_100 >= 195:
             solved_ep = episode + 1
-            print(f"  ✅ ANN S{seed} SOLVED at Ep {solved_ep}: Train100={avg_100:.0f}")
+            print(f"  [ok] ANN S{seed} SOLVED at Ep {solved_ep}: Train100={avg_100:.0f}")
             break
 
     env.close()
@@ -312,14 +312,14 @@ def run_seed(seed):
     print(f"{'='*70}")
 
     # --- 1. Train ANN (early-stop at training avg100 ≥ 195) ---
-    print("\n[1/5] Training ANN DQN (early-stop at Train100 ≥ 195)...")
+    print("\n[1/5] Training ANN DQN (early-stop at Train100 >= 195)...")
     t0 = time.time()
     ann_model, ann_stats = train_ann_early_stop(seed=seed)
     ann_time = time.time() - t0
     print(f"  ANN training time: {ann_time/60:.1f} min | Solved at Ep {ann_stats['solved_ep']}")
 
     # --- 2. Weight transfer ---
-    print("\n[2/5] Weight transfer ANN → Spiking DQN...")
+    print("\n[2/5] Weight transfer ANN -> Spiking DQN...")
     snn_model = SpikingDQN(T=16, beta=0.5, threshold=1.0).to(device)
     snn_model.fc1.load_state_dict(ann_model.fc1.state_dict())
     snn_model.fc2.load_state_dict(ann_model.fc2.state_dict())
@@ -374,7 +374,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     print(f"Device: {device}")
-    print(f"CartPole ANN→SNN Conversion v4 — Robust Training + Multi-Seed")
+    print(f"CartPole ANN->SNN Conversion v4 — Robust Training + Multi-Seed")
     print(f"Seeds: {args.seeds}")
     print(f"{'='*70}")
     t_start = time.time()
@@ -416,16 +416,16 @@ if __name__ == "__main__":
     print(f"  ANN solved eps: {np.mean(ann_eps):.0f} ± {np.std(ann_eps):.0f}")
     print(f"  SNN Mean:  {snn_mean_all:.1f} ± {snn_std:.1f}")
     print(f"  SNN Solved: {snn_solved_mean:.1f}% ± {snn_solved_std:.1f}%")
-    print(f"  Seeds ≥95%: {n_passed}/{len(args.seeds)}")
+    print(f"  Seeds >=95%: {n_passed}/{len(args.seeds)}")
     print(f"  Sparsity:   {sparsity_mean:.1f}% ± {sparsity_std:.1f}%")
     print(f"  Total time: {(time.time() - t_start) / 60:.1f} min")
 
     # GATE-style report
     print(f"\n  GATE 2b — CartPole Conversion")
     if snn_solved_mean >= 95.0:
-        print(f"  ✅ PASS: SNN {snn_solved_mean:.0f}% ± {snn_solved_std:.0f}% solved ≥ 95% target")
+        print(f"  [ok] PASS: SNN {snn_solved_mean:.0f}% ± {snn_solved_std:.0f}% solved >= 95% target")
     else:
-        print(f"  ❌ NOT YET: SNN {snn_solved_mean:.0f}% ± {snn_solved_std:.0f}% solved < 95% target")
+        print(f"  [fail] NOT YET: SNN {snn_solved_mean:.0f}% ± {snn_solved_std:.0f}% solved < 95% target")
         if n_passed > 0:
             print(f"  {n_passed}/{len(args.seeds)} seeds pass individually. DQN training is stochastic.")
     print(f"{'='*70}")

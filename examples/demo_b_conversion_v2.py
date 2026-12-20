@@ -219,7 +219,7 @@ def measure_sparsity(model, n_episodes=100):
 
 if __name__ == "__main__":
     print(f"Device: {device}")
-    print("CartPole ANN→SNN Conversion v2 — Better Fine-Tuning Schedule")
+    print("CartPole ANN->SNN Conversion v2 — Better Fine-Tuning Schedule")
     print("=" * 60)
     t_start = time.time()
 
@@ -255,7 +255,7 @@ if __name__ == "__main__":
     # --- 3. Fine-tune Spiking DQN ---
     print("\nSTEP 3: Fine-Tune Spiking DQN (BPTT + Surrogate Gradient)")
     print("-" * 40)
-    print("  Improvements vs v1: 500 eps, epsilon 0.7→0.05, target update every 200")
+    print("  Improvements vs v1: 500 eps, epsilon 0.7->0.05, target update every 200")
 
     env_ft = gym.make("CartPole-v1")
     target_net = SpikingDQN(T=16, beta=0.5, threshold=1.0).to(device)

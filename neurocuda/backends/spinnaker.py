@@ -518,7 +518,7 @@ class SpiNNakerBackend:
         with open(output_path, 'w') as f:
             f.write(run_result["script"])
         print(f"Script written to {output_path}")
-        print(f"Submit via EBRAINS Job Manager → SpiNNaker → upload this file.")
+        print(f"Submit via EBRAINS Job Manager -> SpiNNaker -> upload this file.")
 
 
 # ============================================================================

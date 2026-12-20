@@ -161,11 +161,11 @@ with torch.no_grad():
     ann_q = ann_model.fc3(ann_h2)                        # (N, 2)
 
 print(f"ANN outputs:")
-print(f"  fc1→ReLU:  mean={ann_h1.mean():.3f}, std={ann_h1.std():.3f}, "
+print(f"  fc1->ReLU:  mean={ann_h1.mean():.3f}, std={ann_h1.std():.3f}, "
       f"sparsity={100*(ann_h1==0).float().mean():.1f}%")
-print(f"  fc2→ReLU:  mean={ann_h2.mean():.3f}, std={ann_h2.std():.3f}, "
+print(f"  fc2->ReLU:  mean={ann_h2.mean():.3f}, std={ann_h2.std():.3f}, "
       f"sparsity={100*(ann_h2==0).float().mean():.1f}%")
-print(f"  fc3→Q:     mean={ann_q.mean():.3f}, std={ann_q.std():.3f}")
+print(f"  fc3->Q:     mean={ann_q.mean():.3f}, std={ann_q.std():.3f}")
 print(f"  Q range:   [{ann_q.min():.3f}, {ann_q.max():.3f}]")
 
 # Now compare with Spiking DQN for each config
@@ -323,13 +323,13 @@ print("=" * 75)
 # LIF dynamics. The question is: how much fine-tuning is needed?
 
 print(f"""
-  ReLU:  stateless, continuous  →  output = max(0, input)
-  LIF:   stateful, binary       →  output = thr * (spikes/T)
+  ReLU:  stateless, continuous  ->  output = max(0, input)
+  LIF:   stateful, binary       ->  output = thr * (spikes/T)
 
   With identical inputs over T timesteps:
     - LIF with beta<1 reaches a limit cycle
     - Output is capped at threshold (not unbounded like ReLU)
-    - The mapping input→average_output is sigmoid-like, not linear
+    - The mapping input->average_output is sigmoid-like, not linear
 
   This is why direct weight transfer fails.
   BPTT fine-tuning adapts weights to the LIF transfer function.
