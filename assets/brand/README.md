@@ -1,4 +1,4 @@
-# Brand assets (draft for founder review)
+# Brand assets
 
 | File | What it is |
 |---|---|
@@ -9,5 +9,6 @@
 The logo has not been redesigned, recoloured, scaled up or vectorised. The source is a small raster image; a vector (SVG) or a higher-resolution
 transparent PNG, and a reversed-colour variant for dark backgrounds, would be better and are requested from the designer.
 
-Rights: the Neurokora name and logo are brand assets of the project owner. The MIT licence in `LICENSE` covers the source code; it does not by itself grant
-any right to use the name or the logo. (Wording to be confirmed by the founder.)
+Neurokora is a project of QuantaraCore Technologies LLP.
+These assets represent the official Neurokora visual identity and are included for project identification and documentation.
+The software's MIT licence does not constitute a grant of trademark rights.
