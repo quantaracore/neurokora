@@ -1,0 +1,195 @@
+{
+ "schema": "public-provenance-successor/1",
+ "description": "Successor record. PROVENANCE.json describes the curated import published on 2026-12-20 (commit and tree below) and is preserved unchanged; it is not regenerated. This file lists the engineering changes made to the public tree after that import, with before/after SHA-256 of each changed file.",
+ "base": {
+  "commit": "85297161825bb2801298e78dbc02ea69106ae579",
+  "tree": "2afa46045acf7e5fb8532b82a8c1785459453b4a",
+  "PROVENANCE.json_sha256": "88af9a99a577110ce0cd6429eb7a1c1f60667c726b6e0cf9cf8c57a3a51df657",
+  "PROVENANCE.json_unchanged": true
+ },
+ "verification_method": "For every changed .py file under neurocuda/ and examples/, the AST was compared with the base after removing docstrings and normalising the text of print() calls (and one console-only variable); no other difference was found. Test files are listed under tests.",
+ "changes": [
+  {
+   "path": "README.md",
+   "change": "modified",
+   "category": "documentation",
+   "sha256_before": "ba9cd8e78e6502b169d2f1fb02511d61a5ff37721397960e6972f1c2cc246de1",
+   "sha256_after": "fc262b5a473b2cac85882967ad896273003cdb5b678f0892c228a5d6c3b1b13c"
+  },
+  {
+   "path": "assets/brand/README.md",
+   "change": "added",
+   "category": "brand-asset-notes",
+   "sha256_before": null,
+   "sha256_after": "f43d0cf387d6cd5558448c419ed97931a3cc39c63d92119c9211b00cba4ff7ed"
+  },
+  {
+   "path": "assets/brand/neurokora-logo-on-white.png",
+   "change": "added",
+   "category": "brand-asset",
+   "sha256_before": null,
+   "sha256_after": "0d91ae8d0878e631be11d0032d2c05732e73b25f50512c5c33923fa5dbf526ad"
+  },
+  {
+   "path": "assets/brand/neurokora-logo.png",
+   "change": "added",
+   "category": "brand-asset",
+   "sha256_before": null,
+   "sha256_after": "ab07a17c76a947611f938829e3d28d9fbaa862148a2fc6e5cde00b1c9a199159"
+  },
+  {
+   "path": "assets/brand/neurokora-social-preview-1280x640.png",
+   "change": "added",
+   "category": "brand-asset",
+   "sha256_before": null,
+   "sha256_after": "ceed25d21d7a889cfb2cd63515630d06771c57cb4a07aa74c7a226869e1b4f57"
+  },
+  {
+   "path": "examples/debug_cartpole_gap.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "1c3ed50dcd777164b765edeba727f6cacbd1b9eed5bd47f4ce332c732f461f92",
+   "sha256_after": "7eb58736bc73cd640af104dc9742e6d82e58e98f61901ee689947d03669defb6"
+  },
+  {
+   "path": "examples/demo_b_conversion.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "c8705ec8ad476b3b6fb18288fab87936eaef0498da9edd1e4f7ab4856a4419ed",
+   "sha256_after": "fcaf65c735f69c9e5f0905256e6b729bc8f6c8ee03cbc3ee7767055be0dd6cab"
+  },
+  {
+   "path": "examples/demo_b_conversion_v2.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "a558252bc4defb7c2daa227b4b24e7d564e2deb789e0597908e1cc0f162b0a8e",
+   "sha256_after": "7d17ee874b972d03dfc013f887e88a40b02bee5459d46aba0bc98a0a141cc526"
+  },
+  {
+   "path": "examples/demo_b_conversion_v3.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "69a33968694bdf13842743c69521f4f5d24f5c8dcbf20c7d63d03576c5a6ea87",
+   "sha256_after": "a7d4fe2de3f846c28a41c1850da37bd6a0d8d2a987cddb67831d6169486883d0"
+  },
+  {
+   "path": "examples/demo_b_conversion_v4.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "1dd26cf694d04dd3c44cbd4ab5f1821afbe511a0ea7b69601b943082f4741016",
+   "sha256_after": "b110b586e3e69cdac35f4e4d290f18c07bccb16e769c1d97d6ee5e69053178d0"
+  },
+  {
+   "path": "examples/test_converter_5d.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "c4feaaae46d4164275fa0ad8cd0af835926fb37059c0604099db55cc465c6c37",
+   "sha256_after": "662f616e8fdae185736bc2e875caaf0ae31f59e5a27a87d249f5cf8b84ada3a0"
+  },
+  {
+   "path": "neurocuda/__init__.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "87475e9918a536e16fc0d4a7e8166d627e528354c642bcdc741f7c20da5b1c2c",
+   "sha256_after": "e881203dba66869398c329cbd07d446042344f982f76a50052ab922b200c44a5"
+  },
+  {
+   "path": "neurocuda/backends/brainscales.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "1b83fab3ad3de386b5346f22af4af50bdfc7712f45c5b95fc13d7f50bc3ad95d",
+   "sha256_after": "c78300a52e3b872a2fb4b2830c1d6799c40a787e4e81e8c6ad38bc6f5b5d3f5d"
+  },
+  {
+   "path": "neurocuda/backends/gpu.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "4ce27f4ab4aa34c4446ed16c2e76c9a9c1bb630f9354890b3dff48d97012d761",
+   "sha256_after": "3e233f5cd0421733890578cf338b65e24e8bf293d1ea46c342492460f1fceca6"
+  },
+  {
+   "path": "neurocuda/backends/loihi.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "931555d0463c22babdea75b73fa20da67b7cbe47d16e1ea58f7354b14b161ae8",
+   "sha256_after": "6e4df16b5b8bb58f2c850ad2ce1b262ca18e64e8bfeb08e3c41a3b47b3ac7571"
+  },
+  {
+   "path": "neurocuda/backends/loihi2_lava.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "baa8ab8deb8c339f7e2b906c8e2d192890c42190d31a874087c68a8369e5e745",
+   "sha256_after": "f45f7d5d99bfcd6173a09aac981da7868685ef60203e1b15d5b0a4a13c572fc1"
+  },
+  {
+   "path": "neurocuda/backends/spinnaker.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "be28ca7605a02391406af355604ca958599b782fc9c8143158daba1c150aca6e",
+   "sha256_after": "03fc9393f2af2421e832ba6929c55d5d75447ad45ff5fc74cb9284922723f05d"
+  },
+  {
+   "path": "neurocuda/converter.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "826ece9f3db12a7ff735e852b95cbeedae5c591e3022eea59f7127b466b7f99e",
+   "sha256_after": "adebe9e974273f4b332389621dd8ed65d13fe1141fd9c726dc91ae79bcb9b231"
+  },
+  {
+   "path": "neurocuda/export/fpga_pipeline.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "ac144f51ec3ad19e3d7dd58cb8c24aa6c90b9b581af43a8189d80ed49a490b31",
+   "sha256_after": "406ed4b78803ea08a718e5f5dcf3bb35345c006646d819824431cfca516e60e0"
+  },
+  {
+   "path": "neurocuda/export/nir_exporter.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "88d4ba288af75a1c993852536c795bec30774209c32fa98ba78deb2d795a715e",
+   "sha256_after": "9e546f5647047e469cb5482b89573c63dcce2e9a59805368dfabce13ff114bfa"
+  },
+  {
+   "path": "neurocuda/hub.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "d06b75017a0b868dec9ee3d1350c80a4bd6947581818a046ea876e9e89a8554c",
+   "sha256_after": "43274357e5e2e4fcf65be10cf8a64df5a9f45d27ebb4a63b4052baa4c343d027"
+  },
+  {
+   "path": "neurocuda/neurobench.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "8c5acda25de3710dc5f3160561a179bd97fe3ab7f54aec33fb90f4e6c03f0999",
+   "sha256_after": "1495c8257763d3e7e76604b1084e63d5247cff2c93abfbbe78632c156751a7fa"
+  },
+  {
+   "path": "neurocuda/utils.py",
+   "change": "modified",
+   "category": "source text only (docstrings, comments, print text)",
+   "sha256_before": "1459786254106119060ef4bb602bcf9ea8b0874549170d719f57828b43d47968",
+   "sha256_after": "dd04b440bec0f22b5db17c71b2686f458e0b916fa40483777f0982ae17ba16b9"
+  },
+  {
+   "path": "pyproject.toml",
+   "change": "modified",
+   "category": "package-metadata (project URLs only)",
+   "sha256_before": "e295e0a0873c4dc9f022ffbd180bd3279f7f6dd756ac91865675b6d5f2e04af7",
+   "sha256_after": "f78c0f90df38a28ce266c0720e0f65585b8a8fd513b15a2d1df80e0d6f6ea524"
+  },
+  {
+   "path": "tests/test_console_output.py",
+   "change": "added",
+   "category": "tests",
+   "sha256_before": null,
+   "sha256_after": "2a1bab3f73a5c49288d29216b91c8cf05f8c96660e04ec761b52dc10a999a24b"
+  },
+  {
+   "path": "tests/test_export_public_tree.py",
+   "change": "modified",
+   "category": "tests",
+   "sha256_before": "b287f5b7c38cf2c9b27c5d9eb27293071ac0f2bc9ce2cf58e7cb181113cb1e76",
+   "sha256_after": "47c933474e4fbbc1af8621c9d420a8c39136d09b31a64ae6ae1661e2ebdc2099"
+  }
+ ]
+}
