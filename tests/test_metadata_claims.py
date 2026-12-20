@@ -91,6 +91,7 @@ def test_brainscales_notes_do_not_claim_measurements(tiny):
 
 
 def test_loihi2_hw_metadata_labels_the_actual_execution_mode(tiny):
+    pytest.importorskip("nir", reason="loihi2 compile exports NIR; install the nir extra")
     result = nc.compile(copy.deepcopy(tiny), target="loihi2_hw", T=T_STEPS)
     mode = result["compiled_model"].execution_mode
     assert mode in ("neurocuda_loihi_sim", "lava_loihi2_sim", "lava_loihi2_hw")

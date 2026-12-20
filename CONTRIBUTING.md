@@ -22,9 +22,7 @@ dataset, use a GPU, or contact a hardware service.
 
 ## Platforms checked
 The engineering tests were run on Windows 11 with Python 3.12 (CPU). Linux and Python 3.10/3.11 have not been checked yet;
-please report what you see. Windows needs no special privileges for this test set. Known issue: on Windows one test
-(`test_no_repository_caller_passes_test_data_to_convert`) fails because the test compares a path written with backslashes against a
-forward-slash string; the library is not involved, and the test has not been changed yet.
+please report what you see. Windows needs no special privileges for this test set.
 
 ## Ground rules
 - **Claims need evidence.** Describe what a change was tested with. Label hardware precisely: a simulator is a simulator.
