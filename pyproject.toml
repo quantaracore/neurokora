@@ -41,6 +41,7 @@ all = [
     "gymnasium>=1.0",
     "torchvision>=0.15",
     "huggingface_hub",
+    "safetensors",
 ]
 nir = ["nir>=1.0", "nirtorch>=2.6"]
 lava = ["nir>=1.0", "nirtorch>=2.6"]  # lava-nc: install separately on Py3.10 INRC Linux
@@ -53,8 +54,8 @@ data = ["torchvision>=0.15"]
 # (examples/demo_a_perception.py, examples/prep_nmnist.py); no package module imports it.
 # See docs/THIRD_PARTY_LICENSES.md before installing it or redistributing an environment that contains it.
 tonic = ["tonic>=1.0"]
-hub = ["huggingface_hub"]  # neurokora.hub.load() can download from the HuggingFace Hub
-dev = ["pytest>=7"]
+hub = ["huggingface_hub", "safetensors"]  # neurokora.hub.load(allow_download=True) and .safetensors checkpoints
+dev = ["pytest>=7", "huggingface_hub", "safetensors"]  # the last two let the hub tests run in full
 
 [project.urls]
 Homepage = "https://github.com/quantaracore/neurokora"
