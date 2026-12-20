@@ -2,6 +2,7 @@
 # Everything else in the repository (docs, results, scripts, tests, examples, assets, internal notes) stays out
 # of the sdist. scripts/ci/check_dist_contents.py fails the build if anything on its denylist appears.
 include README.md
+include README.pypi.md
 include LICENSE
 include NOTICE
 include requirements.txt
@@ -12,3 +13,4 @@ prune scripts
 prune docs
 prune results
 prune examples
+prune packaging

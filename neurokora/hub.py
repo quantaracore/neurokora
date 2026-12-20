@@ -5,7 +5,7 @@ The per-model fields `hardware_validated`, `status` and any accuracy, sparsity o
 from earlier records. They are not validation results, and no model card or weight file is part of this repository.
 
 Usage:
-    import neurocuda as nc
+    import neurokora as nc
 
     # List available models
     print(nc.hub.list())

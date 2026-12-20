@@ -1,5 +1,5 @@
 """
-Portable tests for neurocuda.compile() and the gpu / cpu / loihi backends.
+Portable tests for neurokora.compile() and the gpu / cpu / loihi backends.
 
 These cover the package code that scripts/experiments/compiler_multibackend_cifar.py
 exercises (list_backends, compile, backend.run, backend.benchmark, Loihi weight
@@ -17,8 +17,8 @@ import torch
 import torch.nn as nn
 from snntorch import surrogate
 
-import neurocuda as nc
-from neurocuda.models import IFNeuron
+import neurokora as nc
+from neurokora.models import IFNeuron
 
 T_STEPS = 4
 
@@ -177,7 +177,7 @@ def test_compile_does_not_modify_caller_model(target, train_mode):
 
 @pytest.mark.parametrize("target", ["gpu", "cpu", "loihi"])
 def test_backend_compile_called_directly_does_not_modify_model(target):
-    from neurocuda.backends import get_backend
+    from neurokora.backends import get_backend
     model = IFNet().train()
     sd, dev, modes, _ = _snapshot(model)
     get_backend(target).compile(model)

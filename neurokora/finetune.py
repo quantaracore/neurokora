@@ -1,7 +1,7 @@
 """Post-conversion SNN fine-tuning with surrogate gradients (BPTT).
 
 Each batch is one independent sequence:
-  * neuron state is reset before the sequence (neurocuda.temporal.run_snn);
+  * neuron state is reset before the sequence (neurokora.temporal.run_snn);
   * static input runs for exactly T steps, 5-D input (B, T, C, H, W) frame by
     frame; the autograd graph is kept across all steps of the sequence, so
     gradients flow back through time (IF membrane recurrence, surrogate spike);
@@ -32,7 +32,7 @@ class FineTuner:
         train_loader: training data.
         device: torch device (default: CUDA if available, else CPU).
         T: timesteps per static sample (default 16).
-        encoding: "analog" or "rate" (see neurocuda.temporal).
+        encoding: "analog" or "rate" (see neurokora.temporal).
         val_loader: optional validation data; when given, the epoch with the
             best validation accuracy is restored at the end. Never pass test data.
         threshold_lr: learning rate for trainable threshold parameters

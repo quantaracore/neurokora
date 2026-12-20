@@ -63,11 +63,11 @@ def snn_to_nir_graph(
     Build an official nir.NIRGraph from a NeuroCUDA SNN (Linear + IF/LIF).
 
     Supports feed-forward MLP-style models. Conv2d chains require manual
-    NIR export via neurocuda.to_nir() until Conv NIR nodes are wired here.
+    NIR export via neurokora.to_nir() until Conv NIR nodes are wired here.
     """
     if nir is None:
         raise ImportError(
-            "nir package required. Install with: pip install neurocuda[nir]"
+            "nir package required. Install with: pip install neurokora[nir]"
         )
 
     layers = _extract_ordered_layers(model)

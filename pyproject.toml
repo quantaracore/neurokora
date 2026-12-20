@@ -3,10 +3,10 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "neurocuda"
-version = "0.2.0"
+name = "neurokora"
+version = "0.3.0rc2"
 description = "Experimental PyTorch ANN-to-SNN conversion toolkit with software backends and offline deployment tooling"
-readme = "README.md"
+readme = "README.pypi.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
 authors = [
@@ -21,16 +21,16 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "torch>=2.0.0",
-    "numpy>=1.24.0",
-    "snntorch>=0.9.0",  # imported at package load (neurocuda.finetune)
+    # Release minimums (NC-MIG-07B-4). torch 2.14.0 is the oldest version on which the unmodified test suite passes; before it, torch.clamp passes
+    # gradient at its bounds and QCFS training gradients differ (docs/RELEASE_NOTES_0.3.0.md). Tested on Python 3.12 only.
+    "torch>=2.14.0",
+    "numpy>=1.26.0",
+    "snntorch>=0.9.0",  # imported at package load (neurokora.finetune)
 ]
 
 [project.optional-dependencies]
@@ -53,7 +53,7 @@ data = ["torchvision>=0.15"]
 # (examples/demo_a_perception.py, examples/prep_nmnist.py); no package module imports it.
 # See docs/THIRD_PARTY_LICENSES.md before installing it or redistributing an environment that contains it.
 tonic = ["tonic>=1.0"]
-hub = ["huggingface_hub"]  # neurocuda.hub.load() downloads from the HuggingFace Hub
+hub = ["huggingface_hub"]  # neurokora.hub.load() can download from the HuggingFace Hub
 dev = ["pytest>=7"]
 
 [project.urls]
@@ -61,9 +61,10 @@ Homepage = "https://github.com/quantaracore/neurokora"
 Documentation = "https://github.com/quantaracore/neurokora#readme"
 Repository = "https://github.com/quantaracore/neurokora.git"
 Issues = "https://github.com/quantaracore/neurokora/issues"
+Changelog = "https://github.com/quantaracore/neurokora/blob/master/docs/RELEASE_NOTES_0.3.0.md"
 
 [tool.setuptools.packages.find]
-include = ["neurocuda", "neurocuda.*"]
+include = ["neurokora", "neurokora.*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

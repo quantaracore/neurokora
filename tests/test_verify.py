@@ -10,9 +10,9 @@ from torch.utils.data import DataLoader, TensorDataset
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from neurocuda.models import IFNeuron, reset_spiking
-import neurocuda as nc
-from neurocuda.verify import verify, GATE_L2_MAX_GAP_PCT
+from neurokora.models import IFNeuron, reset_spiking
+import neurokora as nc
+from neurokora.verify import verify, GATE_L2_MAX_GAP_PCT
 
 
 class TinyMLP(nn.Module):

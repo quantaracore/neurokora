@@ -10,7 +10,7 @@ docstring came from historical, unvalidated records (subsets, single seeds, test
 docs/EVIDENCE_STATUS.md and results/LEDGER.md for the audit record.
 
 API:
-    from neurocuda import convert
+    from neurokora import convert
     snn, stats = convert(ann_model, train_loader, val_loader=val_loader)
 """
 import copy
@@ -282,7 +282,7 @@ def _snn_forward(if_model, data, T, encoding, grad):
 
     5-D data (B, T_data, C, H, W) is genuine temporal input and is run frame by
     frame with the existing 4-D/5-D-native handling (state reset first).
-    Static data (2-D/4-D) runs for exactly T steps via neurocuda.temporal.run_snn.
+    Static data (2-D/4-D) runs for exactly T steps via neurokora.temporal.run_snn.
     """
     if data.dim() == 5:
         reset_spiking(if_model)
@@ -379,7 +379,7 @@ def convert(ann_model, train_loader, *legacy_positional, val_loader=None,
         val_loader: Optional validation DataLoader (keyword-only). Used only to select the best
            QCFS and IF epochs. Must be disjoint from the training data; never
            pass the final test set (evaluate it once, separately, with
-           neurocuda.evaluation.evaluate()).
+           neurokora.evaluation.evaluate()).
         qcfs_epochs: QCFS calibration epochs (5)
         if_epochs: IF fine-tuning epochs (5)
         strategy: "auto" | "qcfs_if_ft" | "qcfs_direct"
@@ -391,7 +391,7 @@ def convert(ann_model, train_loader, *legacy_positional, val_loader=None,
            5-D temporal data uses its own frame count. Default 16.
         encoding: Static input encoding for the IF stages: "analog" (constant
            current) or "rate" (deterministic rate code, inputs in [0, 1]).
-           See neurocuda.temporal.
+           See neurokora.temporal.
         example_input: Optional input batch for the operation-contract probe;
            default: the first two samples of train_loader.dataset.
         qcfs_lr: QCFS-stage learning rate for weights (default 1e-3).
@@ -406,7 +406,7 @@ def convert(ann_model, train_loader, *legacy_positional, val_loader=None,
            test_loader / qcfs_epochs ...), or test_loader was given. It used to select checkpoints on test
            data and has been removed; pass validation data as val_loader.
         UnsupportedOperationError: the model is outside the conversion contract
-           (neurocuda.contract): unsupported modules, shared or functional
+           (neurokora.contract): unsupported modules, shared or functional
            activations, non-foldable BatchNorm.
 
     Returns:
@@ -424,18 +424,18 @@ def convert(ann_model, train_loader, *legacy_positional, val_loader=None,
             "never reinterpreted as validation data. Pass a validation loader that is disjoint "
             "from both training and test data as val_loader=..., pass every other option by "
             "keyword, and evaluate the test set once, separately "
-            "(neurocuda.converter.evaluate_converted or neurocuda.evaluation.evaluate).")
+            "(neurokora.converter.evaluate_converted or neurokora.evaluation.evaluate).")
     if test_loader is not None:
         raise TypeError(
             "convert(test_loader=...) was removed: it selected checkpoints on test data. "
             "Pass validation data as val_loader and evaluate the test set once, separately "
-            "(neurocuda.evaluation.evaluate).")
+            "(neurokora.evaluation.evaluate).")
     if device is None: device = _device
     if strategy == "auto": strategy = _detect_strategy(ann_model)
 
     if verbose:
         cs_label = "CS-" if channel_wise else ""
-        print(f"neurocuda.convert: strategy={cs_label}{strategy}, "
+        print(f"neurokora.convert: strategy={cs_label}{strategy}, "
               f"qcfs_ep={qcfs_epochs}, if_ep={if_epochs}")
 
     stats = {"strategy": strategy, "channel_wise": channel_wise, "T": T, "encoding": encoding,
@@ -549,7 +549,7 @@ def _example_input(train_loader, example_input, device):
 
 
 def _check_contract(model, x):
-    """Apply the conversion contract (neurocuda.contract). 5-D data: probe the
+    """Apply the conversion contract (neurokora.contract). 5-D data: probe the
     model the way _forward_temporal calls it (4-D-native first, then 5-D)."""
     if x.dim() == 5:
         try:

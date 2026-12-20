@@ -41,7 +41,7 @@ def _accuracy_on_loader(
 ) -> Dict[str, float]:
     """Evaluate classification accuracy with explicit timestep semantics.
 
-    Spiking models run for exactly T steps per batch (neurocuda.temporal.run_snn),
+    Spiking models run for exactly T steps per batch (neurokora.temporal.run_snn),
     with neuron state reset before and after every batch. Backends are compiled
     from a copy, so the caller's model is never modified.
     """

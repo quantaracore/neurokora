@@ -11,15 +11,15 @@ from pathlib import Path
 
 import pytest
 
-import neurocuda
+import neurokora
 
-PKG = Path(neurocuda.__file__).resolve().parent
+PKG = Path(neurokora.__file__).resolve().parent
 EXAMPLES = PKG.parent / "examples"
 
 CODE = """
 import torch, torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
-import neurocuda as nc
+import neurokora as nc
 torch.manual_seed(0)
 ann = nn.Sequential(nn.Flatten(), nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 4))
 x, y = torch.rand(128, 1, 8, 8), torch.randint(0, 4, (128,))

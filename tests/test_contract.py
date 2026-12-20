@@ -12,12 +12,12 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, TensorDataset
 
-import neurocuda as nc
-from neurocuda.contract import (UnsupportedOperationError, assert_structure_preserved,
+import neurokora as nc
+from neurokora.contract import (UnsupportedOperationError, assert_structure_preserved,
                                 check_convertible, check_target_profile)
-from neurocuda.converter import _transfer_qcfs_to_if
-from neurocuda.models import QCFS, IFNeuron
-from neurocuda.temporal import run_snn
+from neurokora.converter import _transfer_qcfs_to_if
+from neurokora.models import QCFS, IFNeuron
+from neurokora.temporal import run_snn
 
 
 def _loader(shape, n=16, classes=3, seed=0):

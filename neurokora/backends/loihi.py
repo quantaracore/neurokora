@@ -90,7 +90,7 @@ class LoihiBackend:
         return 10
 
     def run(self, compiled_model, input_data, T=None, **run_kwargs):
-        """Run the weight-quantised model for T timesteps (see neurocuda.temporal).
+        """Run the weight-quantised model for T timesteps (see neurokora.temporal).
 
         Static input of any shape (2-D vectors or 4-D images) runs for exactly T
         steps. T defaults to the value given to nc.compile().

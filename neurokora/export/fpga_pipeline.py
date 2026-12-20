@@ -11,7 +11,7 @@ Generates:
   4. FPGA synthesis report (estimates)
   5. C-simulation functional verification
 
-Run: python -m neurocuda.export.fpga_pipeline
+Run: python -m neurokora.export.fpga_pipeline
 """
 
 import json

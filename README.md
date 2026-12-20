@@ -7,14 +7,15 @@
 
 # Neurokora
 
-> **Neurokora was formerly NeuroCUDA.** The repository is now `quantaracore/neurokora`. For now the Python package and the import name remain
-> `neurocuda` (`import neurocuda`); renaming them is a later, separate change.
+> **Neurokora was formerly NeuroCUDA.** The repository is `quantaracore/neurokora`, the distribution is `neurokora` and the package is imported as `neurokora`.
+> Code that still says `import neurocuda` keeps working if you also install the optional compatibility distribution `neurocuda` (see below). Coming from
+> `neurocuda` 0.2.0? Read [docs/MIGRATION.md](docs/MIGRATION.md) before upgrading.
 
 **Experimental research software.** A Python toolkit that converts trained PyTorch models to spiking neural networks (SNNs) and runs
 them on software backends (GPU, CPU, and an in-house Loihi-style fixed-point simulator), plus experimental generators of
 deployment scripts for neuromorphic platforms.
 
-> **Status: alpha (version 0.2.0 in `pyproject.toml`).** Interfaces can change without notice. Nothing in this repository is a
+> **Status: alpha, release candidate 0.3.0rc2 (`pyproject.toml`).** Interfaces can change without notice. Nothing in this repository is a
 > validated benchmark. **No hardware validation result, hardware performance figure or energy figure is published here.** Read
 > [Backend targets](#backend-targets-capability-is-not-validation) before drawing any conclusion about hardware.
 
@@ -22,7 +23,7 @@ deployment scripts for neuromorphic platforms.
 [Installation](#installation) · [Quick start](#quick-start) · [Backend targets](#backend-targets-capability-is-not-validation) · [Optional extras and licences](#optional-extras-and-licences) · [Examples](#examples) · [Tests](#tests) · [Layout](#repository-layout) · [Known limitations](#known-limitations) · [Documents](#documents) · [Licence](#licence)
 
 ## Installation
-Python 3.10, 3.11 or 3.12. From a clone of this repository (CPU-only PyTorch is enough):
+Tested on Python 3.12 only (Windows 11, CPU); other Python versions are not tested. Requires `torch>=2.14.0`, `numpy>=1.26.0` and `snntorch>=0.9.0`. From a clone of this repository (CPU-only PyTorch is enough):
 
 ```bash
 git clone https://github.com/quantaracore/neurokora.git
@@ -31,8 +32,13 @@ python -m venv .venv            # then activate it
 python -m pip install --upgrade pip
 python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e ".[nir,dev]"
-python -c "import neurocuda; print(sorted(neurocuda.list_backends()))"
+python -c "import neurokora; print(sorted(neurokora.list_backends()))"
 ```
+
+Nothing has been published to a package index yet. When the release candidate is published it will be installed with `pip install neurokora==0.3.0rc2`
+(name the version: a release candidate is a pre-release). Two distributions exist, and they never share a file: **`neurokora`** (the implementation, works alone) and the
+optional **`neurocuda`** compatibility distribution (`pip install neurocuda==0.3.0rc2`), which only makes `import neurocuda` return the `neurokora` module.
+The old `neurocuda` 0.2.0 on PyPI is a different, earlier implementation (see [docs/MIGRATION.md](docs/MIGRATION.md)).
 
 The only core dependencies are `torch`, `numpy` and `snntorch`. **Do not install `neurocuda` 0.2.0 from PyPI:** that release predates this
 source tree, lacks modules described here, and its metadata is incomplete. Use the source installation.
@@ -43,7 +49,7 @@ This runs on random synthetic data. It shows the calls; it is **not** an experim
 ```python
 import torch, torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
-import neurocuda as nc
+import neurokora as nc
 
 torch.manual_seed(0)
 ann = nn.Sequential(nn.Flatten(), nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 4))
@@ -57,7 +63,7 @@ out = result["backend"].run(result["compiled_model"], x[:8])                    
 
 Other public functions: `nc.measure_sparsity`, `nc.to_nir` (experimental dict-based graph export), `nc.verify`, `nc.finetune`,
 `nc.list_backends`. `convert()` takes the model and a calibration/training loader positionally; test data is deliberately not a parameter.
-Select with a validation split, measure the test set once at the end (see `neurocuda.evaluation`).
+Select with a validation split, measure the test set once at the end (see `neurokora.evaluation`).
 
 ## Backend targets: capability is not validation
 `nc.list_backends()` describes what a *target* is. It does not say that this repository has validated the target.
@@ -90,7 +96,7 @@ redistributed here.
 
 ## Examples
 `examples/` holds eight research scripts. They need datasets or packages you obtain yourself, several train models for a long time, and **none is run by the tests**.
-They import `models.py` at the repository root, a compatibility shim that re-exports `neurocuda.models`.
+They import `models.py` at the repository root, a compatibility shim that re-exports `neurokora.models`.
 `demo_a_multiseed.py` (N-MNIST conversion), `demo_b_conversion.py` and `_v2`–`_v4` (CartPole), `debug_cartpole_gap.py`, `test_converter_5d.py`, `prep_nmnist.py` (needs `tonic`).
 The accuracy figures these scripts print are not validated results.
 
@@ -98,25 +104,29 @@ The accuracy figures these scripts print are not validated results.
 ```bash
 python -m pytest tests/ -ra
 ```
-Synthetic data, CPU only, no network, nothing is trained for a result. Checked so far: Windows 11 with Python 3.12 on CPU. Linux and Python 3.10/3.11 have not
+Synthetic data, CPU only, no network, nothing is trained for a result. Checked so far: Windows 11 with Python 3.12 on CPU. Linux, macOS, GPUs and Python versions other than 3.12 have not
 been checked. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Repository layout
-`neurocuda/` package (converter, temporal semantics, evaluation helpers, backends, NIR bridge, a small model registry `hub.py`) ·
-`tests/` · `examples/` · `models.py` shim · `scripts/ci/` release and privacy guards · `docs/` · `results/LEDGER.md`.
+`neurokora/` package (converter, temporal semantics, evaluation helpers, backends, NIR bridge, a small model registry `hub.py`) ·
+`packaging/legacy-neurocuda/` the optional `neurocuda` compatibility distribution (one file) · `tests/` · `examples/` · `models.py` shim · `scripts/ci/` release and privacy guards ·
+`docs/` · `results/LEDGER.md`.
 
 ## Known limitations
 - Converted-model accuracy depends on the model and data; no accuracy claim is made here.
 - The Loihi-style simulator is a software model; the energy estimate is analytical.
 - Generated SpiNNaker and BrainScaleS-2 scripts are experimental and not equivalent to the converted model.
 - `hub.py` lists historical model entries; their model cards and weights are **not** in this repository and the entries are not validated benchmarks.
-- On Windows, `convert()` with the default `verbose=True` can raise `UnicodeEncodeError` if the console code page cannot print "→"; pass `verbose=False` or use a UTF-8 console.
-- One test (`test_no_repository_caller_passes_test_data_to_convert`) was known to fail on Windows because of a path-separator assumption; see CONTRIBUTING.
+- With the compatibility distribution installed, `neurocuda.__name__` is `"neurokora"` (the two names are one module). Models saved by this release record `neurokora.*` paths.
+- QCFS training gradients differ between PyTorch up to 2.13 and 2.14 or later (`torch.clamp` at its bounds); the release requires 2.14.0 or later. See docs/RELEASE_NOTES_0.3.0.md.
+- `hub.load()` is offline by default. A download needs an explicit opt-in and a registry entry with a pinned commit and SHA-256; no entry has one yet, so downloads are refused.
+  Model entries and their figures are historical and unverified.
 
 ## Documents
 - [docs/EVIDENCE_STATUS.md](docs/EVIDENCE_STATUS.md) and [results/LEDGER.md](results/LEDGER.md): a ledger of claims made earlier in this project and what supports them. It is historical; records it names
   as "not in this public tree" are held privately. Read it as an audit of claims (verified, unverified, withdrawn), not as validated results.
 - [DATASETS.md](DATASETS.md), [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md): licence status (drafts; unresolved items are listed).
+- [docs/MIGRATION.md](docs/MIGRATION.md) (install, upgrade from `neurocuda`, uninstall, recovery) and [docs/RELEASE_NOTES_0.3.0.md](docs/RELEASE_NOTES_0.3.0.md) (changes, API-visible corrections, known limitations).
 - [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence

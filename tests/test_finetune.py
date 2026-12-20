@@ -11,10 +11,10 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 
-import neurocuda as nc
-from neurocuda.models import IFNeuron, QCFS, surrogate_spike
-from neurocuda.qcfs import QCFSActivation
-from neurocuda.temporal import run_snn
+import neurokora as nc
+from neurokora.models import IFNeuron, QCFS, surrogate_spike
+from neurokora.qcfs import QCFSActivation
+from neurokora.temporal import run_snn
 
 
 class IFMLP(nn.Module):

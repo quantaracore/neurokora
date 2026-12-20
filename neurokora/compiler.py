@@ -3,9 +3,9 @@ NeuroCUDA Compiler — Unified Multi-Backend Deployment
 ======================================================
 One API. Any model. Any chip.
 
-neurocuda.compile(model, target="loihi")
-neurocuda.compile(model, target="gpu")
-neurocuda.compile(model, target="cpu")
+neurokora.compile(model, target="loihi")
+neurokora.compile(model, target="gpu")
+neurokora.compile(model, target="cpu")
 """
 import copy
 from typing import Any, Dict
@@ -43,13 +43,13 @@ def compile(
     (parameters, buffers, device and train/eval mode of ``model`` stay as they were).
 
     Args:
-        model: Converted SNN model (from neurocuda.convert()).
-        target: Backend name, see neurocuda.list_backends().
+        model: Converted SNN model (from neurokora.convert()).
+        target: Backend name, see neurokora.list_backends().
         T: Inference timesteps. Forwarded to the backend and recorded on the
            compiled model, where it becomes the default T of backend.run().
            ``None``: static input runs DEFAULT_T (64) steps, temporal input its
            own length. For a model that runs its own time loop (see
-           neurocuda.temporal) T must be None or equal model.neurocuda_timesteps.
+           neurokora.temporal) T must be None or equal model.neurocuda_timesteps.
         calibrate: Backend weight calibration. Supported only by "loihi"
            (8-bit weight quantisation; default True there). Any explicit value
            for another backend raises ValueError.

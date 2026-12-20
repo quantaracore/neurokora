@@ -44,7 +44,7 @@ State and reset
     a call, samples in a batch are independent because neuron state is
     element-wise. ``IFNeuron`` starts each sequence at ``v = threshold / 2``.
 
-IF neuron (``neurocuda.models.IFNeuron``, eval mode), per step::
+IF neuron (``neurokora.models.IFNeuron``, eval mode), per step::
 
         v <- v + I(t);   s(t) = 1[v >= theta];   v <- v - theta * s(t)
         output y(t) = theta * s(t)      (graded: the next layer sees theta * s)

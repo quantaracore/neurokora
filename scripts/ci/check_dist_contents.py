@@ -5,7 +5,7 @@ It reads archives only (never extracts them). It checks member names against a d
 evidence paths, and, for a wheel, that the only top-level entries are the package and its dist-info.
 
 Usage
-  python scripts/ci/check_dist_contents.py dist/*.tar.gz dist/*.whl [--package neurocuda] [--require LICENSE NOTICE]
+  python scripts/ci/check_dist_contents.py dist/*.tar.gz dist/*.whl [--package neurokora]  (legacy distribution: --package neurocuda) [--require LICENSE NOTICE]
 
 Exit status: 0 = clean, 1 = findings, 2 = usage or archive error.
 """
@@ -43,7 +43,7 @@ def members(path: str) -> list[str]:
     raise ValueError(f"unsupported archive type: {path}")
 
 
-def check(path: str, package: str, required: list[str]) -> list[str]:
+def check(path: str, packages: list[str], required: list[str]) -> list[str]:
     problems = []
     names = members(path)
     for n in names:
@@ -53,7 +53,7 @@ def check(path: str, package: str, required: list[str]) -> list[str]:
                 break
     if path.endswith(".whl"):
         top = {PurePosixPath(n).parts[0] for n in names}
-        extra = {t for t in top if t != package and not t.endswith(".dist-info")}
+        extra = {t for t in top if t not in packages and not t.endswith(".dist-info")}
         if extra:
             problems.append(f"{path}: unexpected top-level entries {sorted(extra)}")
     if path.endswith((".tar.gz", ".tgz")):
@@ -66,7 +66,7 @@ def check(path: str, package: str, required: list[str]) -> list[str]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("archives", nargs="+")
-    ap.add_argument("--package", default="neurocuda", help="the only allowed top-level package in a wheel")
+    ap.add_argument("--package", nargs="+", default=["neurokora"], help="the only allowed top-level packages in a wheel (default: neurokora; use --package neurocuda for the legacy distribution)")
     ap.add_argument("--require", nargs="*", default=[], help="files that must be present in an sdist")
     a = ap.parse_args(argv)
     problems = []

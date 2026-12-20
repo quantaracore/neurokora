@@ -9,11 +9,11 @@ import re
 import pytest
 import torch
 
-import neurocuda as nc
-from neurocuda import hub
-from neurocuda.backends import get_backend
-from neurocuda.export import fpga_pipeline
-from neurocuda.neurobench import NeuroBenchReport
+import neurokora as nc
+from neurokora import hub
+from neurokora.backends import get_backend
+from neurokora.export import fpga_pipeline
+from neurokora.neurobench import NeuroBenchReport
 
 from test_compile_backends import T_STEPS, TinyLeakySNN
 

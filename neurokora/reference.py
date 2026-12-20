@@ -1,7 +1,7 @@
 """
 Independent NumPy reference for feed-forward IF networks (no torch import).
 
-Used to cross-check the PyTorch execution path (``neurocuda.temporal.run_snn``)
+Used to cross-check the PyTorch execution path (``neurokora.temporal.run_snn``)
 spike for spike, and later as the yardstick for hardware runs.
 
 Network: ``x -> W_1 -> IF_1 -> W_2 -> IF_2 -> ... -> W_L -> (decoded output)``
@@ -9,7 +9,7 @@ with fully connected layers ``W_l`` of shape (out, in), optional biases ``b_l``,
 IF thresholds ``theta_l`` (scalar or one per neuron) for every hidden layer, and
 a final non-spiking layer.
 
-Mathematics, per timestep t = 0 .. T-1 (identical to neurocuda.temporal docs):
+Mathematics, per timestep t = 0 .. T-1 (identical to neurokora.temporal docs):
 
     input   a_0(t) = x                                     (analog), or
             a_0(t) = floor((t+1) p + 1/2) - floor(t p + 1/2)  (rate, p = x in [0, 1])

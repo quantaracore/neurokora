@@ -82,7 +82,7 @@ class Loihi2LavaBackend:
         if not nir_available():
             raise ImportError(
                 "nir package required for loihi2_lava backend. "
-                "pip install neurocuda[nir]"
+                "pip install neurokora[nir]"
             )
 
         model = snn_model

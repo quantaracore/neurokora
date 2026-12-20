@@ -14,14 +14,14 @@ from torch.utils.data import DataLoader, TensorDataset
 import sys, os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from neurocuda import convert
-from neurocuda.converter import (
+from neurokora import convert
+from neurokora.converter import (
     _replace_activations,
     _replace_activations_cs,
     _transfer_qcfs_to_if,
     _fold_batchnorms,
 )
-from neurocuda.models import QCFS, IFNeuron, LIFNeuron
+from neurokora.models import QCFS, IFNeuron, LIFNeuron
 
 # Model definitions for test independence
 class SimpleCNN4D(nn.Module):

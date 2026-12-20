@@ -20,9 +20,9 @@ import torch, torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from neurocuda import convert, measure_sparsity
-from neurocuda.converter import evaluate_converted
-from neurocuda.evaluation import train_val_split
+from neurokora import convert, measure_sparsity
+from neurokora.converter import evaluate_converted
+from neurokora.evaluation import train_val_split
 from models import QCFS, IFNeuron, reset_spiking, build_snn_from_qcfs
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -159,8 +159,8 @@ def run_seed(seed, train_loader, val_loader, test_loader):
     ann_acc = measure_accuracy(ann_model, test_loader, is_spiking=False)
     print(f"  ANN accuracy: {ann_acc:.2f}%")
 
-    # --- 2. Convert via neurocuda.convert() ---
-    print("\n[2/3] neurocuda.convert() — CS-QCFS + IF + BPTT...")
+    # --- 2. Convert via neurokora.convert() ---
+    print("\n[2/3] neurokora.convert() — CS-QCFS + IF + BPTT...")
     t0 = time.time()
 
     # Wrap the 4D-native CNN for 5D temporal input

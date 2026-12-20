@@ -1,9 +1,9 @@
 """
-C1 — explicit temporal execution (neurocuda.temporal) and the NumPy reference.
+C1 — explicit temporal execution (neurokora.temporal) and the NumPy reference.
 
 Checks exact executed step counts, spike traces, state reset between calls,
 sample independence, the deterministic rate code, temporal input, and the
-spike-for-spike agreement between the PyTorch path and neurocuda.reference.
+spike-for-spike agreement between the PyTorch path and neurokora.reference.
 """
 import math
 
@@ -13,10 +13,10 @@ import snntorch as snn
 import torch
 import torch.nn as nn
 
-from neurocuda.backends import get_backend
-from neurocuda.models import IFNeuron
-from neurocuda.reference import simulate_if_network
-from neurocuda.temporal import execution_kind, rate_spikes, run_snn
+from neurokora.backends import get_backend
+from neurokora.models import IFNeuron
+from neurokora.reference import simulate_if_network
+from neurokora.temporal import execution_kind, rate_spikes, run_snn
 
 
 class IFMLP(nn.Module):

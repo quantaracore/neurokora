@@ -30,10 +30,10 @@ class CPUBackend:
         return compiled
 
     def run(self, compiled_model, input_data, T=None, **run_kwargs):
-        """Run SNN inference on CPU for T timesteps (see neurocuda.temporal).
+        """Run SNN inference on CPU for T timesteps (see neurokora.temporal).
 
         T defaults to the value given to nc.compile(). run_kwargs (encoding,
-        input_mode, clip) are passed to neurocuda.temporal.run_snn.
+        input_mode, clip) are passed to neurokora.temporal.run_snn.
         """
         return run_snn(compiled_model, input_data.to(self.device),
                        resolve_T(compiled_model, T), **run_kwargs).output

@@ -1,9 +1,9 @@
 """
 Packaging and import tests.
 
-- Importing neurocuda must not change sys.path or claim the generic top-level
+- Importing neurokora must not change sys.path or claim the generic top-level
   module name ``models`` (earlier versions did both).
-- Every third-party package imported at module level inside neurocuda/ must be a
+- Every third-party package imported at module level inside neurokora/ must be a
   declared core dependency (earlier versions imported snntorch without declaring it).
 """
 import ast
@@ -16,9 +16,9 @@ from pathlib import Path
 
 import pytest
 
-import neurocuda
+import neurokora
 
-PKG_DIR = Path(neurocuda.__file__).resolve().parent
+PKG_DIR = Path(neurokora.__file__).resolve().parent
 
 
 def _run_python(code, cwd, isolated=True):
@@ -32,10 +32,10 @@ def test_import_from_outside_repository_has_no_global_side_effects(tmp_path):
         """
         import sys
         before = list(sys.path)
-        import neurocuda
-        assert sys.path == before, "import neurocuda modified sys.path"
-        assert "models" not in sys.modules, "import neurocuda imported a top-level 'models' module"
-        print(neurocuda.__file__)
+        import neurokora
+        assert sys.path == before, "import neurokora modified sys.path"
+        assert "models" not in sys.modules, "import neurokora imported a top-level 'models' module"
+        print(neurokora.__file__)
         """,
         cwd=tmp_path,
     )
@@ -46,7 +46,7 @@ def test_user_models_module_is_not_shadowed(tmp_path):
     (tmp_path / "models.py").write_text("USER_MODELS = True\n")
     proc = _run_python(
         """
-        import neurocuda
+        import neurokora
         import models
         assert getattr(models, "USER_MODELS", False), models.__file__
         """,
@@ -69,16 +69,16 @@ def _module_level_third_party_imports():
                 names = [node.module]
             for name in names:
                 root = name.split(".")[0]
-                if root not in stdlib and root != "neurocuda":
+                if root not in stdlib and root != "neurokora":
                     found.setdefault(root, []).append(f"{path.relative_to(PKG_DIR.parent)}:{node.lineno}")
     return found
 
 
 def _declared_core_requirements():
     try:
-        reqs = metadata.requires("neurocuda") or []
+        reqs = metadata.requires("neurokora") or []
     except metadata.PackageNotFoundError:
-        pytest.skip("neurocuda is not installed (pip install -e .); distribution metadata unavailable")
+        pytest.skip("neurokora is not installed (pip install -e .); distribution metadata unavailable")
     core = set()
     for req in reqs:
         if "extra ==" in req:

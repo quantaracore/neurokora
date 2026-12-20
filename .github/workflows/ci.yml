@@ -37,7 +37,7 @@ jobs:
           python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -e ".[nir,dev]"
       - name: Smoke import
-        run: python -c "import neurocuda as nc; print(nc.__version__, sorted(nc.list_backends()))"
+        run: python -c "import neurokora as nc; print(nc.__version__, sorted(nc.list_backends()))"
       - name: Tests
         run: python -m pytest tests/ -ra --tb=short
 
@@ -67,7 +67,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install flake8
       - name: flake8 (syntax errors, undefined names)
-        run: flake8 neurocuda/ tests/ scripts/ examples/ --count --select=E9,F63,F7,F82 --show-source --statistics
+        run: flake8 neurokora/ packaging/ tests/ scripts/ examples/ --count --select=E9,F63,F7,F82 --show-source --statistics
 
   package:
     name: Package build and clean install
@@ -77,20 +77,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build and check
+      - name: Build both distributions and check them
         run: |
           python -m pip install build twine
-          python -m build
-          twine check --strict dist/*
+          python -m build --outdir dist .
+          python -m build --outdir dist-legacy packaging/legacy-neurocuda
+          twine check --strict dist/* dist-legacy/*
           python scripts/ci/check_dist_contents.py dist/* --require LICENSE NOTICE README.md pyproject.toml
-      - name: Install the wheel in a clean environment and import it outside the checkout
+          python scripts/ci/check_dist_contents.py dist-legacy/* --package neurocuda --require LICENSE NOTICE
+          python scripts/ci/check_dist_ownership.py dist/*.whl dist-legacy/*.whl --expect neurokora=neurokora --expect neurocuda=neurocuda
+      - name: neurokora alone, in a clean environment, outside the checkout
         run: |
           python -m venv /tmp/wheel-env
           /tmp/wheel-env/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
           /tmp/wheel-env/bin/pip install dist/*.whl
           /tmp/wheel-env/bin/pip check
           cd "$(mktemp -d)"
-          /tmp/wheel-env/bin/python -I -c "import neurocuda as nc; assert 'site-packages' in nc.__file__; print(nc.__version__)"
+          /tmp/wheel-env/bin/python -I -c "import neurokora as nc, importlib.util; assert 'site-packages' in nc.__file__; assert importlib.util.find_spec('neurocuda') is None; print(nc.__version__)"
+      - name: Add the legacy compatibility distribution
+        run: |
+          /tmp/wheel-env/bin/pip install --no-index --find-links dist dist-legacy/*.whl
+          /tmp/wheel-env/bin/pip check
+          cd "$(mktemp -d)"
+          /tmp/wheel-env/bin/python -I -c "import neurocuda, neurokora; assert neurocuda is neurokora; assert callable(neurocuda.finetune)"
 
   extras:
     name: Optional dependencies (${{ matrix.extra }})
@@ -108,7 +117,7 @@ jobs:
         run: |
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -e .
-          python -c "import neurocuda"
+          python -c "import neurokora"
       - name: Install the extra and import its module
         run: |
           python -m pip install -e ".[${{ matrix.extra }}]"

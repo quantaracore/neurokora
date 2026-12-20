@@ -16,8 +16,8 @@ from torch.utils.data import DataLoader, TensorDataset
 import sys, os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from neurocuda import convert, measure_sparsity
-from neurocuda.converter import (
+from neurokora import convert, measure_sparsity
+from neurokora.converter import (
     _forward_temporal,
     _forward_spiking,
     _replace_activations,
@@ -25,7 +25,7 @@ from neurocuda.converter import (
     _fold_batchnorms,
     evaluate_converted,
 )
-from neurocuda.models import QCFS, IFNeuron, LIFNeuron, reset_spiking
+from neurokora.models import QCFS, IFNeuron, LIFNeuron, reset_spiking
 
 # Model definitions (duplicated from conftest for test independence)
 class SimpleCNN4D(nn.Module):

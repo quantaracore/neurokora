@@ -8,10 +8,10 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, Dataset, TensorDataset
 
-import neurocuda as nc
-from neurocuda.evaluation import (assert_disjoint, dataset_fingerprint, evaluate, index_hash, provenance,
+import neurokora as nc
+from neurokora.evaluation import (assert_disjoint, dataset_fingerprint, evaluate, index_hash, provenance,
                                   set_seed, split_indices, train_val_split)
-from neurocuda.models import IFNeuron
+from neurokora.models import IFNeuron
 
 
 class _Indexed(Dataset):
@@ -121,7 +121,7 @@ def test_convert_options_are_keyword_only():
 
 def test_finetune_val_loader_is_keyword_only():
     import inspect
-    from neurocuda.finetune import FineTuner, finetune
+    from neurokora.finetune import FineTuner, finetune
     for fn in (FineTuner.__init__, finetune):
         assert inspect.signature(fn).parameters["val_loader"].kind is inspect.Parameter.KEYWORD_ONLY
     snn = nn.Sequential(nn.Linear(4, 4), IFNeuron(1.0), nn.Linear(4, 2))

@@ -145,8 +145,8 @@ def _git(args, cwd):
 
 def provenance(extra: Optional[Dict] = None) -> Dict:
     """Software, hardware and git state for a result record."""
-    import neurocuda
-    repo = Path(neurocuda.__file__).resolve().parents[1]
+    import neurokora
+    repo = Path(neurokora.__file__).resolve().parents[1]
     sha = _git(["rev-parse", "HEAD"], repo)
     dirty = _git(["status", "--porcelain", "--untracked-files=no"], repo)
     try:
@@ -158,7 +158,8 @@ def provenance(extra: Optional[Dict] = None) -> Dict:
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "git_commit": sha,
         "git_dirty": None if dirty is None else bool(dirty),
-        "neurocuda": neurocuda.__version__,
+        "neurokora": neurokora.__version__,
+        "neurocuda": neurokora.__version__,  # kept for consumers of the earlier record layout
         "python": platform.python_version(),
         "torch": torch.__version__,
         "numpy": np.__version__,

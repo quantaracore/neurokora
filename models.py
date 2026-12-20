@@ -1,10 +1,10 @@
 """Compatibility shim for scripts and examples run from the repository root.
 
-The model definitions live in ``neurocuda.models``. This file re-exports them so
+The model definitions live in ``neurokora.models``. This file re-exports them so
 that existing ``from models import ...`` statements keep working when a script
 is run from a checkout. It is not installed with the package.
 """
-from neurocuda.models import (  # noqa: F401
+from neurokora.models import (  # noqa: F401
     GradFloor,
     QCFS,
     IFNeuron,

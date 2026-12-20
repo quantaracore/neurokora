@@ -1,5 +1,5 @@
 """
-Test neurocuda.convert() on 5D temporal NMNIST data.
+Test neurokora.convert() on 5D temporal NMNIST data.
 Verifies the per-frame forward wrapping fix (June 21, 2026).
 
 Key fix: _forward_spiking auto-detects whether model expects 4D or 5D input,
@@ -17,7 +17,7 @@ from torch.utils.data import TensorDataset, DataLoader
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from neurocuda.converter import (
+from neurokora.converter import (
     convert, measure_sparsity,
     _forward_temporal, _forward_spiking,
     _fold_batchnorms, _replace_activations
@@ -63,7 +63,7 @@ train_data = torch.load("./data/nmnist_train.pt", map_location="cpu", weights_on
 # Use small subsets for fast test
 # Validation (selection inside the converter) is a disjoint 500-sample split of
 # the training subset; the test subset is only measured, never used for selection.
-from neurocuda.evaluation import train_val_split
+from neurokora.evaluation import train_val_split
 train_subset, val_subset, _ = train_val_split(
     TensorDataset(train_data["data"][:5000], train_data["targets"][:5000]), 500, seed=0)
 test_subset = TensorDataset(test_data["data"][:2000], test_data["targets"][:2000])
@@ -111,7 +111,7 @@ qcfs_raw.to(device)
 
 # Quick QCFS calibration (1 epoch on subset)
 print("  Running 1-epoch QCFS calibration...")
-from neurocuda.converter import _fine_tune_qcfs
+from neurokora.converter import _fine_tune_qcfs
 qcfs_raw, qcfs_acc = _fine_tune_qcfs(
     qcfs_raw, train_loader, val_loader, epochs=1,
     lr_weight=1e-3, lr_lambda=5e-2, device=device, verbose=False)
@@ -145,9 +145,9 @@ same = (out1.argmax(1) == out2.argmax(1)).float().mean().item()
 print(f"  Determinism check (same preds both runs): {same*100:.1f}% (expect 100%)")
 
 # ===========================================================================
-# 4. Run neurocuda.convert() end-to-end
+# 4. Run neurokora.convert() end-to-end
 # ===========================================================================
-print("\n[4/4] Running neurocuda.convert() end-to-end (2+2 epochs)...")
+print("\n[4/4] Running neurokora.convert() end-to-end (2+2 epochs)...")
 t0 = time.time()
 
 snn_model, stats = convert(
@@ -162,7 +162,7 @@ snn_model, stats = convert(
 )
 
 elapsed = time.time() - t0
-from neurocuda.converter import evaluate_converted
+from neurokora.converter import evaluate_converted
 if_acc = evaluate_converted(snn_model, test_loader, T=stats["T"], encoding=stats["encoding"], device=device)
 print(f"\n  Conversion completed in {elapsed:.1f}s")
 

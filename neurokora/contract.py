@@ -1,5 +1,5 @@
 """
-Supported-operation contract for ANN -> SNN conversion (``neurocuda.convert``).
+Supported-operation contract for ANN -> SNN conversion (``neurokora.convert``).
 
 A model is convertible when one probe forward pass on a real input shows:
 

@@ -1,10 +1,10 @@
 """
-NeuroCUDA — Multi-Backend Neuromorphic Compiler
-=================================================
+Neurokora (formerly NeuroCUDA): Multi-Backend Neuromorphic Compiler
+===================================================================
 Experimental toolkit for PyTorch → spiking-network conversion, with software backends and experimental deployment-script generators.
 
 Usage:
-    import neurocuda as nc
+    import neurokora as nc
 
     # Convert trained ANN to SNN
     snn, meta = nc.convert(model, calib_loader)
@@ -23,6 +23,10 @@ Targets (names accepted by compile(); the README says what is and is not validat
   gpu, cpu, loihi, loihi2_lava, loihi2_hw, spinnaker, brainscales2
 """
 
+from ._conflicts import warn_if_old_neurocuda
+
+warn_if_old_neurocuda()
+
 from .converter import convert, Calibrator, measure_sparsity
 from .finetune import finetune, FineTuner
 from .compiler import compile, list_backends, benchmark
@@ -32,7 +36,7 @@ from .export.nir_exporter import to_nir, to_sc_neurocore, to_hls_cpp
 from . import backends
 from . import hub
 
-__version__ = "0.2.0"
+__version__ = "0.3.0rc2"
 __all__ = [
     "convert", "finetune", "compile", "list_backends", "benchmark",
     "verify", "verify_to_json",

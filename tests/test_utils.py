@@ -15,8 +15,8 @@ from torch.utils.data import DataLoader, TensorDataset
 import sys, os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from neurocuda import measure_sparsity, fold_batchnorm, energy_estimate, validate_snn
-from neurocuda.models import QCFS, IFNeuron, LIFNeuron, reset_spiking
+from neurokora import measure_sparsity, fold_batchnorm, energy_estimate, validate_snn
+from neurokora.models import QCFS, IFNeuron, LIFNeuron, reset_spiking
 
 # Model definitions (duplicated from conftest for test independence)
 class SimpleCNN4D(nn.Module):
@@ -174,7 +174,7 @@ class TestEnergyEstimate:
 # ===========================================================================
 
 class TestFoldBatchnormUtility:
-    """Test the standalone fold_batchnorm utility from neurocuda.utils."""
+    """Test the standalone fold_batchnorm utility from neurokora.utils."""
 
     def test_fold_runs_without_crash(self, device):
         """fold_batchnorm runs on a model with BN."""

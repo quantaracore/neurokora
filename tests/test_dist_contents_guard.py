@@ -37,8 +37,8 @@ def make_wheel(tmp_path, names):
     return str(p)
 
 
-CLEAN_SDIST = ["README.md", "LICENSE", "NOTICE", "pyproject.toml", "requirements.txt", "neurocuda/__init__.py", "neurocuda/compiler.py"]
-CLEAN_WHEEL = ["neurocuda/__init__.py", "neurocuda/compiler.py", "pkg-1.0.dist-info/METADATA", "pkg-1.0.dist-info/licenses/LICENSE"]
+CLEAN_SDIST = ["README.md", "LICENSE", "NOTICE", "pyproject.toml", "requirements.txt", "neurokora/__init__.py", "neurokora/compiler.py"]
+CLEAN_WHEEL = ["neurokora/__init__.py", "neurokora/compiler.py", "pkg-1.0.dist-info/METADATA", "pkg-1.0.dist-info/licenses/LICENSE"]
 
 
 def test_clean_sdist_and_wheel_pass(tmp_path, capsys):
@@ -51,7 +51,7 @@ def test_clean_sdist_and_wheel_pass(tmp_path, capsys):
     "CLAUDE.md", "STRATEGY.md", "Krishnav1_README.md", "results/LEDGER.md", "scripts/experiments/x.py", "tests/test_x.py",
     "docs/EVIDENCE_STATUS.md", "examples/demo.py", "assets/logo.png", "weights/model.npz", "notes/SEED0_MOBILE.md",
     "notes/job_ACCEPTANCE.md", "docs/INRC_x.md", "cfg/.env", "keys/server.pem", ".github/workflows/ci.yml",
-    "data/run.sqlite3", "neurocuda/net.pt",
+    "data/run.sqlite3", "neurokora/net.pt",
 ])
 def test_each_denylist_entry_fires_in_an_sdist(tmp_path, capsys, bad):
     s = make_sdist(tmp_path, CLEAN_SDIST + [bad])
@@ -79,3 +79,22 @@ def test_unsupported_archive_is_an_error(tmp_path):
 
 def test_missing_archive_is_an_error(tmp_path):
     assert guard.main([str(tmp_path / "nope.whl")]) == 2
+
+
+def test_wheel_with_both_import_names_is_rejected_by_default(tmp_path, capsys):
+    # Architecture B: the neurokora distribution must never ship a neurocuda/ directory (that directory belongs to the legacy distribution).
+    w = make_wheel(tmp_path, CLEAN_WHEEL + ["neurocuda/__init__.py"])
+    assert guard.main([w]) == 1
+    assert "['neurocuda']" in capsys.readouterr().out
+
+
+def test_legacy_wheel_is_checked_with_its_own_package_name(tmp_path, capsys):
+    w = make_wheel(tmp_path, ["neurocuda/__init__.py", "pkg-1.0.dist-info/METADATA", "pkg-1.0.dist-info/licenses/LICENSE"])
+    assert guard.main([w, "--package", "neurocuda"]) == 0
+    assert guard.main([w]) == 1          # the default package is neurokora
+    assert "['neurocuda']" in capsys.readouterr().out
+
+
+def test_wheel_with_only_dist_info_passes(tmp_path):
+    w = make_wheel(tmp_path, ["pkg-1.0.dist-info/METADATA", "pkg-1.0.dist-info/licenses/LICENSE"])
+    assert guard.main([w]) == 0

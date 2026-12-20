@@ -30,7 +30,7 @@ class GPUBackend:
         return compiled
 
     def run(self, compiled_model, input_data, T=None, **run_kwargs):
-        """Run SNN inference for T timesteps (see neurocuda.temporal).
+        """Run SNN inference for T timesteps (see neurokora.temporal).
 
         Uses CUDA when available, otherwise CPU (the device is reported in
         nc.compile() metadata). T defaults to the value given to nc.compile().

@@ -1,0 +1,42 @@
+# Legacy compatibility distribution: it owns the `neurocuda/` directory (one small file) and nothing else. The implementation is in the
+# `neurokora` distribution, which does not install anything named `neurocuda`. Build it from this directory.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurocuda"
+version = "0.3.0rc2"
+description = "Legacy import name for neurokora: makes 'import neurocuda' return the neurokora module. Contains no implementation."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    {name = "Krishna Varma"}
+]
+requires-python = ">=3.10"
+dependencies = ["neurokora>=0.3.0rc2,<0.4"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.optional-dependencies]
+all = ["neurokora[all]>=0.3.0rc2,<0.4"]
+nir = ["neurokora[nir]>=0.3.0rc2,<0.4"]
+lava = ["neurokora[lava]>=0.3.0rc2,<0.4"]
+neurobench = ["neurokora[neurobench]>=0.3.0rc2,<0.4"]
+rl = ["neurokora[rl]>=0.3.0rc2,<0.4"]
+data = ["neurokora[data]>=0.3.0rc2,<0.4"]
+tonic = ["neurokora[tonic]>=0.3.0rc2,<0.4"]
+hub = ["neurokora[hub]>=0.3.0rc2,<0.4"]
+
+[project.urls]
+Homepage = "https://github.com/quantaracore/neurokora"
+Repository = "https://github.com/quantaracore/neurokora.git"
+Issues = "https://github.com/quantaracore/neurokora/issues"
+
+[tool.setuptools.packages.find]
+include = ["neurocuda"]
