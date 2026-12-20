@@ -1,22 +1,54 @@
-# Release notes: 0.3.0rc1 (release candidate of 0.3.0)
+# Release notes: 0.3.0rc2 (release candidate of 0.3.0)
 
 Neurokora was formerly NeuroCUDA. This is an alpha release of experimental research software. Nothing here is a validated benchmark, and no hardware
 validation result, hardware performance figure or energy figure is published.
 
 ## What changed
-**Naming (Phase 1 of the rename).** The distribution is named `neurokora`. Both `import neurokora` and `import neurocuda` work and are the *same module*: classes,
-functions and submodules are identical objects, `isinstance` checks and pickles behave the same under both names, and no warning is raised. The code still lives in the
-`neurocuda` package; `neurokora.__name__` therefore reports `neurocuda`. A later release will move the code and keep `neurocuda` as the alias. A metadata-only
-distribution named `neurocuda` is prepared for the transition (it contains no code and depends on `neurokora`).
+**Naming and package layout.** The implementation now lives in the **`neurokora`** package and is published as the distribution `neurokora`; it works on its own.
+An optional second distribution, **`neurocuda`** 0.3.0rc2, contains one small file and nothing else. With it installed, `import neurocuda` returns the very same module object as
+`import neurokora`, `neurocuda.<x>` is `neurokora.<x>`, classes and `isinstance` checks are identical, and `finetune()` and `verify()` stay callable. The two distributions never install the
+same file (checked on the wheel `RECORD` files and on installed environments), and no `.pth` or other start-up hook is used. With the compatibility package installed `neurocuda.__name__` is `"neurokora"`.
+Importing `neurokora` while an older independent `neurocuda` (0.2.x) is installed prints a `UserWarning`, because `import neurocuda` would then load that old code. Upgrade, uninstall and
+recovery instructions: [MIGRATION.md](MIGRATION.md).
 
-**Packaging.** Core dependencies are `torch`, `numpy` and `snntorch` (the old `neurocuda` 0.2.0 on PyPI omitted `snntorch` and failed at import on a plain install).
-`neurobench` (its NOTICE lists a non-commercial component) and `tonic` (GPL-3.0) are separate extras and are **not** part of `all`. Project URLs point to
-`github.com/quantaracore/neurokora`.
+**Serialization.** Models, pickles and `state_dict`s written by this release record `neurokora.*` module paths and load with `neurokora` alone. Files written by `neurocuda` 0.2.0 reference a top-level module
+`models`; for files you created yourself they load inside `with neurokora.legacy.trusted_legacy_modules():` (migration guide, section 4).
 
-**Windows consoles.** Human-readable console output is ASCII-safe; `convert(verbose=True)` no longer raises `UnicodeEncodeError` on a cp1252 console. Generated-script
-success markers and environment variables are unchanged.
+**Packaging and dependencies.** Core dependencies: `torch>=2.14.0`, `numpy>=1.26.0`, `snntorch>=0.9.0` (the 0.2.0 release on PyPI omitted `snntorch` and failed at import on a plain install).
+`neurobench` (its NOTICE lists a non-commercial component) and `tonic` (GPL-3.0) are separate extras and are **not** part of `all`. The `hub` extra now includes `safetensors`.
+Project URLs point to `github.com/quantaracore/neurokora`. Only Python 3.12 is listed in the classifiers because only 3.12 was tested.
+
+**Hub loading is offline by default.** `hub.load()` no longer contacts Hugging Face unless `allow_download=True` (`use_hf=True` remains an explicit opt-in and raises a `DeprecationWarning`).
+A download needs a registry entry that pins the repository, a plain `.safetensors` file name, a 40-character commit hash and a SHA-256; it is refused before any network access if any of these is
+missing or malformed, and pickle containers are never downloaded. The checksum is verified before the file is opened, the verified file is installed in a per-user cache by an atomic rename and re-verified on every load,
+state dicts load strictly, `HF_TOKEN` and `HUGGINGFACE_TOKEN` are no longer forwarded (pass `token=`), and nothing is written next to the installed package. **No registry entry pins a source yet, so every
+download is refused.** Load weights you generated yourself with `weights_path=`. Every accuracy, sparsity or energy figure in the registry is a historical record and is labelled
+`metrics_status = "historical, unverified"`.
+
+**Windows consoles.** Human-readable console output is ASCII-safe; `convert(verbose=True)` no longer raises `UnicodeEncodeError` on a cp1252 console. Generated-script success markers and
+`INRC_LOIHI` handling are unchanged.
 
 **Claims corrected.** Docstrings, comments, console text and returned metadata no longer state unsupported performance or validation results (see below).
+
+## Tested combinations
+Python 3.12.14, Windows 11, CPU only. The full public test suite, run against the installed wheel, with these versions:
+| torch | numpy | snntorch | Result |
+|---|---|---|---|
+| 2.14.0 | 1.26.4 | 0.9.0 (installs `nir` 1.0.8) | 438 passed, 5 skipped |
+| 2.14.0 | 2.5.5 | 1.0.0 | 431 passed, 12 skipped |
+| 2.15.0 | 2.5.5 | 1.0.0 | 431 passed, 12 skipped |
+| 2.16.0 | 2.5.5 | 1.0.0 | 431 passed, 12 skipped; with the `nir` extra 438 passed, 5 skipped |
+| 2.13.0 (not supported) | 2.5.5 | 1.0.0 | 430 passed, 12 skipped, **1 failed**: the QCFS gradient test (`pip check` reports the unmet `torch>=2.14.0`) |
+
+The skips are tests that need CUDA or the optional `nir` package. **Not tested:** Python 3.10, 3.11, 3.13 and later; Linux, macOS; CUDA builds; the `lava`, `neurobench`, `tonic`, `rl` and `data` extras;
+installation from a package index; torch 2.3 to 2.12 with this release (an earlier tree: 2.2.0 behaves like 2.13.0).
+
+## QCFS gradient difference between PyTorch versions (reproducibility)
+`torch.clamp` passes the gradient at its bounds up to PyTorch 2.13 and does not from 2.14. In the QCFS activation, inputs that quantise to level 0 or to the top level reach the clamp exactly at a bound,
+so their gradient, and the gradient of the threshold, differ between the two ranges. Forward values are identical on every version. In a 100-step toy run (a Linear-QCFS-Linear network on synthetic data, fixed seed) the final loss was
+0.695 on PyTorch 2.2.0 and 2.13.0 and 0.726 on 2.14.0. The test `test_qcfs_activation_has_straight_through_gradient` asserts the 2.14 behaviour and is kept strict; that is why the minimum is `torch>=2.14.0`.
+**Implication:** QCFS training run on PyTorch up to 2.13 may not reproduce on 2.14 or later, and the other way round. The effect on a real converted model's accuracy was **not measured**. Record the PyTorch version with every result
+(`neurokora.evaluation.provenance()` does). Details: `NC-MIG-07B-3` QCFS investigation (observed behaviour; the PyTorch release notes were not consulted).
 
 ## API-visible changes (returned metadata)
 Keys and value types are preserved; values and a few additive keys changed.
@@ -28,20 +60,18 @@ Keys and value types are preserved; values and a few additive keys changed.
   check exists. The old meaning moved to the new key `spikes_observed`; `equivalence_checked` is `False`. `method` and `precision` no longer claim bit-equivalence or Loihi 2 precision;
   `pipeline` says files only.
 - **NeuroBench**: the default `conversion_method` is "NeuroCUDA conversion (method not recorded)".
-- **Hub**: every description and note was rewritten without unsupported claims; `hardware_validated` now reads "none (historical record lists: ...)"; every entry and `list()`/`search()` row has
-  `validation_status`; `status` values are unchanged and defined in `CATALOGUE_LABELS` (historical catalogue labels, not verification); `flagship` is a catalogue label only. Accuracy, gap and
-  sparsity numbers are historical records and are not validated benchmarks.
+- **Hub**: every description and note was rewritten without unsupported claims; `hardware_validated` now reads "none (historical record lists: ...)"; every entry and `info()`/`list()`/`search()` row has
+  `validation_status` and `metrics_status`; `status` values are unchanged and defined in `CATALOGUE_LABELS` (historical catalogue labels, not verification); `flagship` is a catalogue label only.
+  `hub.load()` returns the new keys `integrity_verified`, `weights_source`, `defaulted_keys` and `metrics_note`.
+- **Provenance records** (`evaluation.provenance()`) gain the key `neurokora` next to `neurocuda` (same value).
 
 ## Known limitations
-- Experimental software; interfaces can change. Verified so far: Python 3.12 on Windows 11 (CPU). **Not verified:** Linux, macOS, Python 3.10 and 3.11, GPU/CUDA paths, the `lava` and
-  `neurobench` extras.
-- **Dependency minimums are not what the metadata says.** `torch>=2.0.0` and `numpy>=1.24.0` cannot be installed on Python 3.12, and every tested `torch` from 2.2.0 to 2.13.0 fails the QCFS
-  straight-through gradient test (so conversion fine-tuning may behave differently); `torch` 2.14.0 to 2.16.0 pass it. Full suites were run only with `torch` 2.16.0. See the migration guide, section 8.
+- Experimental software; interfaces can change. Only the combinations in the table above were tested.
 - The Loihi-style simulator is a software model with analytical energy estimates. Generated SpiNNaker and BrainScaleS-2 scripts are experimental and not equivalent to the converted model.
-- **Hub:** `nc.hub.load()` downloads weights by default from a personal Hugging Face namespace, without revision pinning or checksum verification, loads with `strict=False`, and writes into the
-  package directory. Do not load remote weights until this is reviewed and fixed; load only checkpoints you created yourself.
-- `neurokora.__name__` reports `neurocuda` (one module, two names).
-- Upgrading over an existing `neurocuda` 0.2.0 needs the steps in the migration guide; installing over it without uninstalling first can damage the installation.
+- Hub: no model can be downloaded until the maintainer pins reviewed files; the figures in the registry are historical and unverified.
+- A neurokora import warns about an old independent `neurocuda`; a process that only imports the old `neurocuda` 0.2.0 cannot be warned.
+- `neurocuda.__name__` is `"neurokora"` when the compatibility package is installed.
+- Hosted CI has never run; the workflow file in `.github/workflows` is untested.
 
 ## Upgrade and uninstall
 See [MIGRATION.md](MIGRATION.md).

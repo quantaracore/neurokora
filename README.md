@@ -40,8 +40,8 @@ Nothing has been published to a package index yet. When the release candidate is
 optional **`neurocuda`** compatibility distribution (`pip install neurocuda==0.3.0rc2`), which only makes `import neurocuda` return the `neurokora` module.
 The old `neurocuda` 0.2.0 on PyPI is a different, earlier implementation (see [docs/MIGRATION.md](docs/MIGRATION.md)).
 
-The only core dependencies are `torch`, `numpy` and `snntorch`. **Do not install `neurocuda` 0.2.0 from PyPI:** that release predates this
-source tree, lacks modules described here, and its metadata is incomplete. Use the source installation.
+The only core dependencies are `torch`, `numpy` and `snntorch`. **Do not install `neurocuda` 0.2.0 from PyPI** (a plain `pip install neurocuda` selects it): that release
+predates this source tree, lacks modules described here, and its metadata is incomplete. Use the source installation, or the pinned `neurokora` and `neurocuda` 0.3.0rc2 once published.
 
 ## Quick start
 This runs on random synthetic data. It shows the calls; it is **not** an experiment and the numbers it could print mean nothing.
