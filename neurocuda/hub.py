@@ -1,5 +1,5 @@
 """
-NeuroCUDA Model Hub — Pre-converted, pre-validated spiking neural networks.
+NeuroCUDA Model Hub — registry of spiking models with their historical records (not validated benchmarks).
 
 Usage:
     import neurocuda as nc
@@ -10,7 +10,7 @@ Usage:
     # Load a pre-converted SNN
     snn, info = nc.hub.load("neurocuda/cnn-nmnist-snn")
     snn.eval()
-    output = snn(event_camera_data)  # Binary spikes, 92% sparse
+    output = snn(event_camera_data)  # Binary spikes
 
     # Search models
     models = nc.hub.search("vision")
@@ -52,9 +52,8 @@ MODEL_REGISTRY = {
         "nir_exportable": True,
         "status": "production",
         "tags": ["vision", "event-camera", "n-mnist", "classification", "robotics", "flagship"],
-        "description": "Event-camera object classification SNN. Beats the original ANN by 0.18%. "
-                       "92% sparse — only 8% of neurons fire. Best-in-class conversion. "
-                       "Our flagship model.",
+        "description": "Event-camera object classification SNN. Recorded figures are historical (2,000-image subset, "
+                       "test-selected) and are not validated benchmarks.",
     },
     "neurocuda/robotics-perception-snn": {
         "task": "robotics-perception",
@@ -285,7 +284,7 @@ def list(category=None, status=None):
 
     Args:
         category: Filter by category ('vision', 'control', 'audio', 'industrial')
-        status: Filter by status ('production', 'beta', 'planned')
+        status: Filter by release label ('production', 'beta', 'planned'). The label is historical and is NOT a verification status
 
     Returns:
         list of dicts: Each with name, task, accuracy, size, and tags.

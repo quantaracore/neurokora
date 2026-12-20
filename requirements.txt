@@ -8,7 +8,8 @@ nir>=1.0
 nirtorch>=2.6
 neurobench>=2.3
 gymnasium>=1.0
-tonic>=1.0
+# tonic (GPL-3.0-only) is deliberately not listed: see docs/THIRD_PARTY_LICENSES.md; install it separately
+# only if you run the two event-camera example scripts:  pip install tonic
 torchvision>=0.15
 
 # Development

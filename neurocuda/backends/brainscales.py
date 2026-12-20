@@ -83,7 +83,7 @@ class BrainScaleS2Backend:
 
     name = "brainscales2"
     description = "BrainScaleS-2 analog neuromorphic silicon (Heidelberg, 512 neurons/chip)"
-    is_simulator = False   # Real analog silicon — confirmed 2026-06-28 chip 57
+    is_simulator = False   # describes the TARGET (analog silicon); no hardware run of this generator is evidenced in the repository
     hardware_type = "physical_silicon"
 
     # =========================================================================

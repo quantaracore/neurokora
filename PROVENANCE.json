@@ -1,0 +1,471 @@
+{
+ "counts_by_disposition": {
+  "archive": 564,
+  "derived": 6,
+  "public": 70
+ },
+ "exported_files": 76,
+ "files": [
+  {
+   "category": "packaging",
+   "derived": false,
+   "path": ".dockerignore",
+   "sha256": "d12ecfb76d34d285fbf93d91c1b10a2a4a38fbacc41048e563a47ed263c0d6e9"
+  },
+  {
+   "category": "ci-workflows",
+   "derived": false,
+   "path": ".github/workflows/ci.yml",
+   "sha256": "6b2ac8b5fe1cbfd7b6d00e4abacd16db9454fa4174b9bcd92aaab5af2f877479"
+  },
+  {
+   "category": "packaging",
+   "derived": false,
+   "path": ".gitignore",
+   "sha256": "d13472a334d55c42d0ec4e1b17fb6eeb9af6a07d98e5813bfc37a9d9d5f72e29"
+  },
+  {
+   "category": "documentation",
+   "derived": false,
+   "path": "CONTRIBUTING.md",
+   "sha256": "83fb85e6d202541bd9563c7f8e686e1e265bf282b497fa2373a35f71ba8b3d2a"
+  },
+  {
+   "category": "third-party-notices",
+   "derived": true,
+   "path": "DATASETS.md",
+   "sha256": "e65e133206f314402ee8776555cf484a9296868db9a46e2f13620e508cc9b121"
+  },
+  {
+   "category": "third-party-notices",
+   "derived": false,
+   "path": "LICENSE",
+   "sha256": "22e83bed2295762d840641a45e9b2fae818a99e6ca68d6083249d84e2071a9cb"
+  },
+  {
+   "category": "packaging",
+   "derived": false,
+   "path": "MANIFEST.in",
+   "sha256": "c670613785dd3092fda75953a59edc48e543e43ac2008655b802fb10070e36be"
+  },
+  {
+   "category": "third-party-notices",
+   "derived": true,
+   "path": "NOTICE",
+   "sha256": "949915df2704527b3ae8fb33ba95e51b50ef1813aa6650041da2becaa49e03a8"
+  },
+  {
+   "category": "documentation",
+   "derived": true,
+   "path": "README.md",
+   "sha256": "ba9cd8e78e6502b169d2f1fb02511d61a5ff37721397960e6972f1c2cc246de1"
+  },
+  {
+   "category": "documentation",
+   "derived": true,
+   "path": "docs/EVIDENCE_STATUS.md",
+   "sha256": "f91141665afb1fb5b2f89ae0fa1d23fd732b24492cd8c394a4b766d15f2e8881"
+  },
+  {
+   "category": "third-party-notices",
+   "derived": true,
+   "path": "docs/THIRD_PARTY_LICENSES.md",
+   "sha256": "0994c57f6c6247c55906ac5db2eb7e6481b7330f24da5e7c9c0514cc15ce8f96"
+  },
+  {
+   "category": "examples",
+   "derived": false,
+   "path": "examples/debug_cartpole_gap.py",
+   "sha256": "1c3ed50dcd777164b765edeba727f6cacbd1b9eed5bd47f4ce332c732f461f92"
+  },
+  {
+   "category": "examples",
+   "derived": false,
+   "path": "examples/demo_a_multiseed.py",
+   "sha256": "197192c53b5d52fd61ccf4f635175f856bd6e78819e2cca3eb628176268d4536"
+  },
+  {
+   "category": "examples",
+   "derived": false,
+   "path": "examples/demo_b_conversion.py",
+   "sha256": "c8705ec8ad476b3b6fb18288fab87936eaef0498da9edd1e4f7ab4856a4419ed"
+  },
+  {
+   "category": "examples",
+   "derived": false,
+   "path": "examples/demo_b_conversion_v2.py",
+   "sha256": "a558252bc4defb7c2daa227b4b24e7d564e2deb789e0597908e1cc0f162b0a8e"
+  },
+  {
+   "category": "examples",
+   "derived": false,
+   "path": "examples/demo_b_conversion_v3.py",
+   "sha256": "69a33968694bdf13842743c69521f4f5d24f5c8dcbf20c7d63d03576c5a6ea87"
+  },
+  {
+   "category": "examples",
+   "derived": false,
+   "path": "examples/demo_b_conversion_v4.py",
+   "sha256": "1dd26cf694d04dd3c44cbd4ab5f1821afbe511a0ea7b69601b943082f4741016"
+  },
+  {
+   "category": "examples",
+   "derived": false,
+   "path": "examples/prep_nmnist.py",
+   "sha256": "69c4f1b410e70c0d0618c4939dad6c533a6ef6d749beb34e54056fb3c521df52"
+  },
+  {
+   "category": "examples",
+   "derived": false,
+   "path": "examples/test_converter_5d.py",
+   "sha256": "c4feaaae46d4164275fa0ad8cd0af835926fb37059c0604099db55cc465c6c37"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "models.py",
+   "sha256": "dd1ed16ec2d3096a3a6ec3e16e0678dde81a069a28654e1ae5312f889bfc15fd"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/__init__.py",
+   "sha256": "87475e9918a536e16fc0d4a7e8166d627e528354c642bcdc741f7c20da5b1c2c"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/_safe_io.py",
+   "sha256": "9ed50b4e7106c0e7723df389de8308a541c42595bf63280f9fc8612dff7091ad"
+  },
+  {
+   "category": "backends",
+   "derived": false,
+   "path": "neurocuda/backends/__init__.py",
+   "sha256": "001404757cbccc7caf8f20359e187cd6feece78a8980315b28ca270c4b70a792"
+  },
+  {
+   "category": "backends",
+   "derived": false,
+   "path": "neurocuda/backends/brainscales.py",
+   "sha256": "1b83fab3ad3de386b5346f22af4af50bdfc7712f45c5b95fc13d7f50bc3ad95d"
+  },
+  {
+   "category": "backends",
+   "derived": false,
+   "path": "neurocuda/backends/cpu.py",
+   "sha256": "811256ef6fb4ec329f7f5be37552dede7a40a0c42ad6abb07593cc6464265810"
+  },
+  {
+   "category": "backends",
+   "derived": false,
+   "path": "neurocuda/backends/gpu.py",
+   "sha256": "4ce27f4ab4aa34c4446ed16c2e76c9a9c1bb630f9354890b3dff48d97012d761"
+  },
+  {
+   "category": "backends",
+   "derived": false,
+   "path": "neurocuda/backends/lava_utils.py",
+   "sha256": "4deaf0e5477af5ec6af1d919f9f42ecdb95dcb3c1a5a9cff2d35d61b5e36cc38"
+  },
+  {
+   "category": "backends",
+   "derived": false,
+   "path": "neurocuda/backends/loihi.py",
+   "sha256": "931555d0463c22babdea75b73fa20da67b7cbe47d16e1ea58f7354b14b161ae8"
+  },
+  {
+   "category": "backends",
+   "derived": false,
+   "path": "neurocuda/backends/loihi2_lava.py",
+   "sha256": "baa8ab8deb8c339f7e2b906c8e2d192890c42190d31a874087c68a8369e5e745"
+  },
+  {
+   "category": "backends",
+   "derived": false,
+   "path": "neurocuda/backends/nir_bridge.py",
+   "sha256": "66220a240beef12c6acc81c5d2da8023584197a2db7107fab74ec401dc5e90e7"
+  },
+  {
+   "category": "backends",
+   "derived": false,
+   "path": "neurocuda/backends/spinnaker.py",
+   "sha256": "be28ca7605a02391406af355604ca958599b782fc9c8143158daba1c150aca6e"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/compiler.py",
+   "sha256": "17b86d31de1fdaff30d7a29198a1eada8ed7b2632bdd7cba818c4361e6638518"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/contract.py",
+   "sha256": "d78758bb8eb0a16871befc08dcb602a4925fc4cbe1b92b0d1d537d407ac32c11"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/converter.py",
+   "sha256": "826ece9f3db12a7ff735e852b95cbeedae5c591e3022eea59f7127b466b7f99e"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/evaluation.py",
+   "sha256": "36801ed766348ea8de3863bac6d1f2c4598b10e9fcafb0c235273ed39c22c65f"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/export/__init__.py",
+   "sha256": "e333d3df3259a26e50a7ab1ba02469d749ace41bd847605dca03b580dc399d04"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/export/fpga_pipeline.py",
+   "sha256": "ac144f51ec3ad19e3d7dd58cb8c24aa6c90b9b581af43a8189d80ed49a490b31"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/export/nir_exporter.py",
+   "sha256": "88d4ba288af75a1c993852536c795bec30774209c32fa98ba78deb2d795a715e"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/export/verilog_export.py",
+   "sha256": "ee931e53be4a928c5ef35de5e95d3ddb433f06f845411471055f960b28929202"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/finetune.py",
+   "sha256": "b8e8e88c0e611371bc165baffeb622e5a124d8fc024a36fb5a8c6d9275232b70"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/hub.py",
+   "sha256": "d06b75017a0b868dec9ee3d1350c80a4bd6947581818a046ea876e9e89a8554c"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/ir.py",
+   "sha256": "0976645c56cf0726429fba706aee1b8a035c5dd4d58021f00aa5d741aeb6daea"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/models.py",
+   "sha256": "bd778158eb0f0ea84ec5e67dba7a39872bb1349b327516a19438995732f31dfa"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/neurobench.py",
+   "sha256": "8c5acda25de3710dc5f3160561a179bd97fe3ab7f54aec33fb90f4e6c03f0999"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/qcfs.py",
+   "sha256": "019704c0d1f3f16a794caf4cd20059d57b9b4084c6d30308854a05b43518fb2f"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/reference.py",
+   "sha256": "87f3f3d423691662e90464da7c62a1de11b1ccb009cf776a776c49826b4541a2"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/temporal.py",
+   "sha256": "8fccf35fd52a634bf5e26d29de4cf8e9111226ee9889b0ca051140c2ce3dc6d7"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/utils.py",
+   "sha256": "1459786254106119060ef4bb602bcf9ea8b0874549170d719f57828b43d47968"
+  },
+  {
+   "category": "core-compiler",
+   "derived": false,
+   "path": "neurocuda/verify.py",
+   "sha256": "1cae0782f5388b811e415c7950bb7063c0f176a33685d43d29e4d3477a961dd7"
+  },
+  {
+   "category": "packaging",
+   "derived": false,
+   "path": "pyproject.toml",
+   "sha256": "e295e0a0873c4dc9f022ffbd180bd3279f7f6dd756ac91865675b6d5f2e04af7"
+  },
+  {
+   "category": "packaging",
+   "derived": false,
+   "path": "requirements.txt",
+   "sha256": "456ab2cdbeba8464cc02da1911da5a944578972a08d226fb47b40f8b71d93ff2"
+  },
+  {
+   "category": "documentation",
+   "derived": true,
+   "path": "results/LEDGER.md",
+   "sha256": "03d40d57cd5bd3410b82de4b817f25c9ba38f2c748f753696beec462a0a9510e"
+  },
+  {
+   "category": "ci-workflows",
+   "derived": false,
+   "path": "scripts/ci/check_dist_contents.py",
+   "sha256": "25b611512942e5e600a2087af43cb1c2d84cfaa7910b87b0f772d9560c642627"
+  },
+  {
+   "category": "ci-workflows",
+   "derived": false,
+   "path": "scripts/ci/check_public_tree.py",
+   "sha256": "742c167d3c8344b643acf3434dfe94ed105ee3c1fba8ddadf0a4ff3918571740"
+  },
+  {
+   "category": "ci-workflows",
+   "derived": false,
+   "path": "scripts/ci/export_public_tree.py",
+   "sha256": "b26daf59abc8922eb95714e0475501279f8d90cc14274fb7ea37b24f71e7cc22"
+  },
+  {
+   "category": "ci-workflows",
+   "derived": false,
+   "path": "scripts/ci/scan_credentials.py",
+   "sha256": "88ba99152be6110ea6bf33648266f1797903f3c6ecad71ea777e8001f87fe5f4"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/conftest.py",
+   "sha256": "e24e5a85e6a313a6b89d43a2e37af1ddc64c2803961b6d0961b5912631cd77e5"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_compile_backends.py",
+   "sha256": "6187601eb0138e156556e863219ab7b2af432d1e20520f7135dccfb2024f3beb"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_contract.py",
+   "sha256": "9b71f3139de6014830454522517bf6c287aaa15bb2b72b9886f68fbbaa40d1d7"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_converter.py",
+   "sha256": "43e6c46aff6078d3984fb3b932ba323024bb3f2d2586a241352e695773a1f8d5"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_device.py",
+   "sha256": "7755d3d7d344313d32126ac65944d2b7396aa3f090bc21981d475c0f0516009f"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_dist_contents_guard.py",
+   "sha256": "6979340a291c7951d98a8f6487beb815c0040cdd771d73b40533ba0c4b2f4688"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_evaluation.py",
+   "sha256": "60f6018402f0af4f584cb0910716a7bd31116730564d86451b848be274690c10"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_export_public_tree.py",
+   "sha256": "b287f5b7c38cf2c9b27c5d9eb27293071ac0f2bc9ce2cf58e7cb181113cb1e76"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_finetune.py",
+   "sha256": "ff74f52b8efa0b12be12b0d89754b000d93aa54edd38b0faef88b2f4492753cb"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_fixture_determinism.py",
+   "sha256": "4de34fcebb6eaf24f4dfa8b674a699ba876475c8101033a8c99c13ee704d6440"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_lava_equivalence.py",
+   "sha256": "c1b62716e62a53dbe46fa80ab584e12f48050ad959f70a2120d5c51645d259ad"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_lava_integration.py",
+   "sha256": "44020750e4de6cee7c45cdead45e1918a0cbfb7bd00386f69bd7f61569e5bf19"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_models.py",
+   "sha256": "68f093db8e0d534dedc8fe6cd1d3b488a7181fa0ffb58c32dae45422fbd0529b"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_nir.py",
+   "sha256": "5dc07138e564cda995f06d1c14c295c67c221e967112fbbbbc88d54710205524"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_packaging.py",
+   "sha256": "6533203f0cd3088e0f5a8d7d46fd2beb0de51c31c11964b4ed8562bb78d32f35"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_public_tree_guard.py",
+   "sha256": "d2ecfa6f7cec0f61cf5dd5de007a7f9695592555e0b11747e617f4d0409dba68"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_scan_credentials.py",
+   "sha256": "db3dd08eafafc170e6d207b8d627306180b16266d7abd7988054004632ed7cae"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_temporal.py",
+   "sha256": "05f7efdcf9744b2724b0ab95c4b215b190913f097860d85db8756732712f6ec5"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_utils.py",
+   "sha256": "022ff933f0cb29139d383a124403ef1bf154a17b72e14c28ecd1fd3c84736499"
+  },
+  {
+   "category": "tests",
+   "derived": false,
+   "path": "tests/test_verify.py",
+   "sha256": "1fa162ad80bb5b93bf95d5c69c723c7824d04ca89ef8465da79f838e67ea98a9"
+  }
+ ],
+ "manifest_sha256": "43b0891317faa7a849f65bc46e881616f78345339c44e58bb9b632bec8deced6",
+ "policy": "B1-A (D-05): no hardware job identifiers, internal service addresses, private storage names, unreleased numerical results, private operational instructions or restricted artifacts in a public tree. Archived originals are never edited; public derivatives are written separately.",
+ "schema": "public-provenance/1",
+ "tool": "export_public_tree/1",
+ "tracked_paths_classified": 640
+}

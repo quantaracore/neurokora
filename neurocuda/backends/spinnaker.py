@@ -60,7 +60,7 @@ class SpiNNakerBackend:
 
     name = "spinnaker"
     description = "SpiNNaker-1 digital neuromorphic silicon (Manchester, 1M ARM cores)"
-    is_simulator = False   # Real silicon when hardware run confirmed
+    is_simulator = False   # describes the TARGET (physical silicon); it says nothing about whether this generator was validated
     hardware_type = "physical_silicon"
 
     # =========================================================================

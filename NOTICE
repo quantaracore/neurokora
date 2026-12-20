@@ -1,0 +1,30 @@
+NOTICE (DRAFT — ownership and licence statements pending confirmation; see DATASETS.md and docs/THIRD_PARTY_LICENSES.md)
+
+This repository's original code is distributed under the MIT License (file LICENSE).
+The intended copyright holder is QuantaraCore Technologies LLP, subject to confirmation of the
+applicable rights. Until that confirmation the LICENSE file is unchanged.
+
+Third-party material that travels with the source tree
+------------------------------------------------------
+1. sPyNNaker excerpts (Apache License 2.0), Copyright (c) 2014 and 2017 The University of Manchester.
+   Modified excerpts and one reused test case, with the modifications described, are in the
+   experiment tooling (not in the installable Python package):
+     - an excerpt in the memory-analyzer tooling (file header names the copyright holder);
+     - an excerpt in the slot-inflation analysis script (file header names the copyright holder);
+     - a test that reuses an upstream test case.
+   The full licence text and a description of every change are in the third-party notice files that
+   sit next to those files. Whether the upstream project distributes a NOTICE file whose text must be
+   reproduced here has NOT been verified (unresolved; see docs/THIRD_PARTY_LICENSES.md).
+
+2. MNIST-derived content. Notices for MNIST-derived hardware-job inputs are kept with the files that
+   contain them. The licence status of MNIST and of models trained on it is under verification;
+   no MNIST-derived weights file is part of a public distribution until that is resolved.
+
+Optional dependencies with their own licences
+---------------------------------------------
+Installing optional extras pulls packages under their own licences (for example a GPL-3.0 package
+for event-camera datasets, installed only by its own extra). See docs/THIRD_PARTY_LICENSES.md.
+
+Trademarks
+----------
+Product and company names are trademarks of their owners. Their use here is descriptive.

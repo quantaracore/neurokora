@@ -1,15 +1,14 @@
+# Distribution contents: the package (picked up from pyproject.toml), plus only the files below.
+# Everything else in the repository (docs, results, scripts, tests, examples, assets, internal notes) stays out
+# of the sdist. scripts/ci/check_dist_contents.py fails the build if anything on its denylist appears.
 include README.md
 include LICENSE
+include NOTICE
 include requirements.txt
-include CLAUDE.md
-include reproduce.py
-recursive-include examples *.py
-recursive-include tests *.py
-recursive-include results *.md *.csv *.json
-prune .venv
-prune __pycache__
-prune .git
-prune .claude
-prune checkpoints
-prune data
-prune cache
+global-exclude CLAUDE.md STRATEGY.md *.pyc __pycache__
+# setuptools adds tests/test*.py to an sdist by default; the repository's tests are not distributed.
+prune tests
+prune scripts
+prune docs
+prune results
+prune examples

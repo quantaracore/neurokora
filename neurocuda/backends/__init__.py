@@ -3,7 +3,7 @@
 Backends:
     gpu        — snnTorch CUDA-accelerated simulator (default)
     cpu        — Pure PyTorch CPU inference
-    loihi      — Loihi 2 bit-accurate simulator (8-bit weights, validated vs Lava)
+    loihi      — Loihi-style fixed-point simulator (8-bit weights; not validated vs Lava or hardware)
     loihi2_lava — Loihi 2 via Lava NIR import (Loihi2SimCfg; INRC for Hw)
     loihi2_hw   — Physical Loihi 2 via Lava Loihi2HwCfg (INRC required)
     spinnaker   — SpiNNaker-1 digital silicon (Manchester, NMPI queue)   [PHYSICAL]
@@ -21,11 +21,11 @@ BACKENDS = {
     "gpu": GPUBackend,
     "cpu": CPUBackend,
     "loihi": LoihiBackend,
-    "loihi3": LoihiBackend,
+    "loihi3": LoihiBackend,   # legacy name kept for compatibility: there is no Loihi 3; this is the Loihi-style simulator
     "loihi2_lava": Loihi2LavaBackend,
     "loihi2_hw": Loihi2HwBackend,
     "simulator": GPUBackend,
-    # Physical silicon
+    # Targets for physical silicon (script generation; capability labels, not validation status)
     "spinnaker": SpiNNakerBackend,
     "spinnaker1": SpiNNakerBackend,
     "brainscales2": BrainScaleS2Backend,

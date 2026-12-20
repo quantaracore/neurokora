@@ -92,20 +92,34 @@ def model_5d():
     return SimpleCNN5D(act_factory=nn.ReLU)
 
 
+# The random draws below always use the CPU global generator (the stream seeded by _seed_everything) and the
+# tensors are moved to `device` afterwards. Drawing directly on CUDA would use the CUDA generator, a different
+# stream, so a CUDA machine would see different data than a CPU machine (GPU-R1). On CPU the values are
+# bit-identical to the former `device=device` draws (same calls, same order, same generator).
+def draw_synthetic_4d(device):
+    """(x, y) of synthetic_4d_data: drawn on the CPU global generator, then moved to `device`."""
+    x = torch.randn(16, 1, 32, 32)
+    y = torch.randint(0, 5, (16,))
+    return x.to(device), y.to(device)
+
+
+def draw_synthetic_5d(device):
+    """(x, y) of synthetic_5d_data: drawn on the CPU global generator, then moved to `device`."""
+    x = torch.randn(8, 4, 1, 32, 32)
+    y = torch.randint(0, 5, (8,))
+    return x.to(device), y.to(device)
+
+
 @pytest.fixture(scope="function")
 def synthetic_4d_data(device):
-    """Synthetic 4D data: (B, C, H, W) with 2 classes."""
-    x = torch.randn(16, 1, 32, 32, device=device)
-    y = torch.randint(0, 5, (16,), device=device)
-    return x, y
+    """Synthetic 4D data: (B, C, H, W), 5 classes; same values on every device."""
+    return draw_synthetic_4d(device)
 
 
 @pytest.fixture(scope="function")
 def synthetic_5d_data(device):
-    """Synthetic 5D data: (B, T, C, H, W) with 2 classes."""
-    x = torch.randn(8, 4, 1, 32, 32, device=device)
-    y = torch.randint(0, 5, (8,), device=device)
-    return x, y
+    """Synthetic 5D data: (B, T, C, H, W), 5 classes; same values on every device."""
+    return draw_synthetic_5d(device)
 
 
 @pytest.fixture(scope="function")

@@ -3,7 +3,7 @@ NeuroCUDA Compiler — Unified Multi-Backend Deployment
 ======================================================
 One API. Any model. Any chip.
 
-neurocuda.compile(model, target="loihi3")
+neurocuda.compile(model, target="loihi")
 neurocuda.compile(model, target="gpu")
 neurocuda.compile(model, target="cpu")
 """

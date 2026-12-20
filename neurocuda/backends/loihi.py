@@ -1,5 +1,5 @@
 """
-Loihi 2 Backend — Bit-Accurate Simulation + Energy Estimation.
+Loihi-style Backend — fixed-point simulation + analytical energy estimate (not validated against Lava or Loihi hardware).
 =================================================================
 Runs SNN with Loihi 2 hardware constraints:
   - 8-bit signed weights (per-channel scaling)
@@ -24,10 +24,10 @@ from ..temporal import run_snn, resolve_T
 
 
 class LoihiBackend:
-    """Bit-accurate Loihi 2 simulator with energy estimation."""
+    """Loihi-style fixed-point simulator (8-bit weights, 24-bit membrane) with an analytical energy estimate."""
 
     name = "loihi"
-    description = "Loihi 2 bit-accurate simulator (8-bit weights, 24-bit V, validated)"
+    description = "Loihi-style fixed-point simulator (8-bit weights, 24-bit V); not validated against Lava or Loihi hardware"
     is_simulator = True  # Set to False when running on physical Loihi
 
     # Loihi 2 energy constants (from Intel docs)

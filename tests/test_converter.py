@@ -23,6 +23,7 @@ from neurocuda.converter import (
     _replace_activations,
     _replace_activations_cs,
     _fold_batchnorms,
+    evaluate_converted,
 )
 from neurocuda.models import QCFS, IFNeuron, LIFNeuron, reset_spiking
 
@@ -59,6 +60,70 @@ class SimpleCNN5D(nn.Module):
         x = self.flatten(x)
         x = self.fc(x)
         return x.reshape(B, T, -1).mean(dim=1)
+
+
+# ===========================================================================
+# Deterministic learnable data for TestConvert.test_convert_accuracy_improves_over_epochs (GPU-R1 / P2)
+# ===========================================================================
+# Implements the design frozen before any run (P2_FROZEN_TEST_DESIGN.md, SHA-256
+# 11c790695592c29eca2c9e472a9be1d60c18aa3de55784688b7725fd867de9c8). Configuration s = 0 is the test; s = 0..49
+# is the recorded CPU sweep. A failure is reported, never fixed by changing A, n, seeds, bounds or epochs.
+# These are unit-test bounds, not scientific acceptance thresholds.
+P2_K = 5                    # classes
+P2_N_TRAIN = 250            # 50 per class
+P2_N_VAL = 250              # 50 per class, independent noise
+P2_AMPLITUDE = 1.0          # template amplitude A; noise is standard normal
+P2_MIN_IF_ACC = 40.0        # assertion 3 (chance 20 %)
+P2_MIN_GAIN_PP = 15.0       # assertion 4: A_if >= A0 + 15 pp
+P2_CONSISTENCY_PP = 0.5     # assertion 5: |evaluate_converted - A_if| <= 0.5 pp
+
+
+def build_learnable_loaders(s, device):
+    """Train / validation loaders of configuration s: K class templates (unit std) plus standard-normal noise.
+
+    Generated on the CPU with explicit generators (template 1000+10s, train 1001+10s, val 1002+10s,
+    shuffle 1003+10s), so every device gets the same data bit for bit; tensors are then moved to `device`.
+    Labels are arange(n) % K (exactly n/K per class).
+    """
+    gt = torch.Generator().manual_seed(1000 + 10 * s)
+    raw = torch.randn(P2_K, 1, 32, 32, generator=gt)
+    templates = torch.stack([t / t.std() for t in raw])
+
+    def split(n, seed):
+        g = torch.Generator().manual_seed(seed)
+        y = torch.arange(n) % P2_K
+        x = P2_AMPLITUDE * templates[y] + torch.randn(n, 1, 32, 32, generator=g)
+        return x.to(device), y.to(device)
+
+    xt, yt = split(P2_N_TRAIN, 1001 + 10 * s)
+    xv, yv = split(P2_N_VAL, 1002 + 10 * s)
+    train = DataLoader(TensorDataset(xt, yt), batch_size=32, shuffle=True,
+                       generator=torch.Generator().manual_seed(1003 + 10 * s))
+    val = DataLoader(TensorDataset(xv, yv), batch_size=50, shuffle=False)
+    return train, val
+
+
+def build_learnable_case(s, device):
+    """(untrained model, train_loader, val_loader) of configuration s; the model is built on the CPU after
+    torch.manual_seed(s) (for s = 0 the same state the autouse seed fixture sets), then moved to `device`."""
+    train, val = build_learnable_loaders(s, device)
+    torch.manual_seed(s)
+    model = SimpleCNN4D(act_factory=nn.ReLU).to(device)
+    return model, train, val
+
+
+def ann_accuracy(model, loader, device):
+    """Accuracy (%) of an ANN in eval mode under no_grad (argmax of logits); restores the previous mode."""
+    was_training = model.training
+    model.eval()
+    correct = total = 0
+    with torch.no_grad():
+        for x, y in loader:
+            x, y = x.to(device), y.to(device)
+            correct += (model(x).argmax(1) == y).sum().item()
+            total += y.numel()
+    model.train(was_training)
+    return 100.0 * correct / total
 
 
 # ===========================================================================
@@ -313,10 +378,15 @@ class TestConvert:
                 break
         assert has_spiking, "Converted model should have IF/LIF activations"
 
-    def test_convert_accuracy_improves_over_epochs(self, device, train_loader, val_loader):
-        """IF accuracy should be non-random (above chance) after conversion."""
-        model = SimpleCNN4D(act_factory=nn.ReLU).to(device)
-        _, stats = convert(
+    def test_convert_accuracy_improves_over_epochs(self, device):
+        """The converted, fine-tuned IF model learns deterministic, learnable data (frozen design P2, s = 0).
+
+        Replaces the former random-label version (16 noise images, assert IF > 15 %), which measured chance.
+        No per-epoch monotonicity is required.
+        """
+        model, train_loader, val_loader = build_learnable_case(0, device)
+        a0 = ann_accuracy(model, val_loader, device)               # 1. untrained baseline on validation
+        snn, stats = convert(
             model,
             train_loader,
             val_loader=val_loader,
@@ -327,6 +397,9 @@ class TestConvert:
             device=device,
             verbose=False,
         )
-        # With 5 classes, chance = 20%. Even minimal fine-tuning should beat this.
-        if_acc = stats.get("if_accuracy", 0)
-        assert if_acc > 15.0, f"IF accuracy {if_acc:.1f}% should be above random chance ~20%"
+        a_if = stats["if_accuracy"]                                 # 2. validation-selected IF accuracy
+        a_eval = evaluate_converted(snn, val_loader, device=device)
+        msg = f"A0={a0:.2f}% A_if={a_if:.2f}% evaluate_converted={a_eval:.2f}%"
+        assert a_if >= P2_MIN_IF_ACC, msg                           # 3.
+        assert a_if >= a0 + P2_MIN_GAIN_PP, msg                     # 4.
+        assert abs(a_eval - a_if) <= P2_CONSISTENCY_PP, msg         # 5.

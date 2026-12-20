@@ -156,7 +156,7 @@ def test_no_repository_caller_passes_test_data_to_convert():
     allowed = {"tests/test_evaluation.py"}
     calls = list(_convert_calls_in_repo())
     assert len(calls) >= 10  # the scan really finds the callers
-    bad = [f"{p}:{n.lineno}" for p, n in calls if str(p) not in allowed and (
+    bad = [f"{p}:{n.lineno}" for p, n in calls if p.as_posix() not in allowed and (
         len(n.args) > 2 or any(k.arg == "test_loader" for k in n.keywords))]
     assert bad == []
 

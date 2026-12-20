@@ -5,16 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "neurocuda"
 version = "0.2.0"
-description = "One-line API for PyTorch → Neuromorphic deployment (GPU, CPU, Loihi 2, FPGA)"
+description = "Experimental PyTorch ANN-to-SNN conversion toolkit with software backends and offline deployment tooling"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 authors = [
     {name = "Krishna Varma"}
 ]
 keywords = [
-    "neuromorphic", "spiking-neural-networks", "snn", "loihi",
-    "fpga", "pytorch", "compiler", "nir", "neurobench"
+    "neuromorphic", "spiking-neural-networks", "snn",
+    "pytorch", "ann-to-snn", "nir", "neurobench"
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -25,7 +25,6 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
-    "Topic :: System :: Hardware",
 ]
 requires-python = ">=3.10"
 dependencies = [
@@ -39,17 +38,21 @@ all = [
     "snntorch>=0.9.0",
     "nir>=1.0",
     "nirtorch>=2.6",
-    "neurobench>=2.3",
     "gymnasium>=1.0",
-    "tonic>=1.0",
     "torchvision>=0.15",
     "huggingface_hub",
 ]
 nir = ["nir>=1.0", "nirtorch>=2.6"]
 lava = ["nir>=1.0", "nirtorch>=2.6"]  # lava-nc: install separately on Py3.10 INRC Linux
+# NOT part of "all". The neurobench package is Apache-2.0, but its NOTICE lists an optional pre-processing component under a
+# proprietary, non-commercial licence. This project does not import it. See docs/THIRD_PARTY_LICENSES.md before installing it.
 neurobench = ["neurobench>=2.3"]
 rl = ["gymnasium>=1.0"]
-data = ["tonic>=1.0", "torchvision>=0.15"]
+data = ["torchvision>=0.15"]
+# tonic declares GPL-3.0-only. It is NOT part of "all". Only two example scripts use it
+# (examples/demo_a_perception.py, examples/prep_nmnist.py); no package module imports it.
+# See docs/THIRD_PARTY_LICENSES.md before installing it or redistributing an environment that contains it.
+tonic = ["tonic>=1.0"]
 hub = ["huggingface_hub"]  # neurocuda.hub.load() downloads from the HuggingFace Hub
 dev = ["pytest>=7"]
 

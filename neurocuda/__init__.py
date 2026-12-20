@@ -13,7 +13,7 @@ Usage:
     snn = nc.finetune(snn, train_loader, epochs=3)
 
     # Compile for target hardware
-    result = nc.compile(snn, target="loihi3")
+    result = nc.compile(snn, target="loihi")
     output = result["backend"].run(result["compiled_model"], input_data)
 
     # Check all available targets
