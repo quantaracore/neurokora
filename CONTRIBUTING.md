@@ -3,7 +3,7 @@
 Thank you for looking at this project. It is a compiler/tooling project; it does not aim to beat published accuracy numbers.
 
 ## Install from source
-Python 3.10, 3.11 or 3.12.
+Python 3.12 or later is required (`requires-python >=3.12`). Only Python 3.12 has been validated.
 
     python -m venv .venv
     # activate it, then
@@ -21,7 +21,7 @@ The tests use synthetic data, run on CPU, need no network and train nothing. Ple
 dataset, use a GPU, or contact a hardware service.
 
 ## Platforms checked
-The engineering tests were run on Windows 11 with Python 3.12 (CPU). Linux and Python 3.10/3.11 have not been checked yet;
+The engineering tests were run on Windows 11 with Python 3.12 (CPU). Linux and Python versions other than 3.12 have not been checked yet;
 please report what you see. Windows needs no special privileges for this test set.
 
 ## Ground rules

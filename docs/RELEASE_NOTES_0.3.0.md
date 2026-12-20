@@ -16,7 +16,8 @@ recovery instructions: [MIGRATION.md](MIGRATION.md).
 
 **Packaging and dependencies.** Core dependencies: `torch>=2.14.0`, `numpy>=1.26.0`, `snntorch>=0.9.0` (the 0.2.0 release on PyPI omitted `snntorch` and failed at import on a plain install).
 `neurobench` (its NOTICE lists a non-commercial component) and `tonic` (GPL-3.0) are separate extras and are **not** part of `all`. The `hub` extra now includes `safetensors`.
-Project URLs point to `github.com/quantaracore/neurokora`. Only Python 3.12 is listed in the classifiers because only 3.12 was tested.
+Project URLs point to `github.com/quantaracore/neurokora`. **Python >=3.12 is required** (`requires-python`, both distributions); versions 3.10 and 3.11 are not supported. Only Python 3.12 on Windows (CPU) has been validated, and only 3.12 is listed in the classifiers;
+3.13 and later are allowed by the metadata but untested. Broader Python and platform support will be added after it is validated.
 
 **Hub loading is offline by default.** `hub.load()` no longer contacts Hugging Face unless `allow_download=True` (`use_hf=True` remains an explicit opt-in and raises a `DeprecationWarning`).
 A download needs a registry entry that pins the repository, a plain `.safetensors` file name, a 40-character commit hash and a SHA-256; it is refused before any network access if any of these is
@@ -40,7 +41,7 @@ Python 3.12.14, Windows 11, CPU only. The full public test suite, run against th
 | 2.16.0 | 2.5.5 | 1.0.0 | 431 passed, 12 skipped; with the `nir` extra 438 passed, 5 skipped |
 | 2.13.0 (not supported) | 2.5.5 | 1.0.0 | 430 passed, 12 skipped, **1 failed**: the QCFS gradient test (`pip check` reports the unmet `torch>=2.14.0`) |
 
-The skips are tests that need CUDA or the optional `nir` package. **Not tested:** Python 3.10, 3.11, 3.13 and later; Linux, macOS; CUDA builds; the `lava`, `neurobench`, `tonic`, `rl` and `data` extras;
+The skips are tests that need CUDA or the optional `nir` package. **Not tested:** Python 3.13 and later (allowed by `requires-python>=3.12`); Linux, macOS; CUDA builds; the `lava`, `neurobench`, `tonic`, `rl` and `data` extras;
 installation from a package index; torch 2.3 to 2.12 with this release (an earlier tree: 2.2.0 behaves like 2.13.0).
 
 ## QCFS gradient difference between PyTorch versions (reproducibility)

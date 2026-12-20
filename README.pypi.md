@@ -14,7 +14,7 @@ backends (GPU, CPU, and an in-house Loihi-style fixed-point simulator), plus exp
 > validation result, hardware performance figure or energy figure is published.**
 
 ## Install
-Tested on Python 3.12 only (Windows 11, CPU); requires `torch>=2.14.0`, `numpy>=1.26.0`, `snntorch>=0.9.0`. Install PyTorch first if you want the CPU-only build (`pip install torch --index-url https://download.pytorch.org/whl/cpu`).
+Requires Python 3.12 or later; only Python 3.12 on Windows 11 (CPU) has been validated; requires `torch>=2.14.0`, `numpy>=1.26.0`, `snntorch>=0.9.0`. Install PyTorch first if you want the CPU-only build (`pip install torch --index-url https://download.pytorch.org/whl/cpu`).
 
 ```bash
 pip install neurokora==0.3.0rc2       # a release candidate is a pre-release, so name the version; core dependencies: torch, numpy, snntorch

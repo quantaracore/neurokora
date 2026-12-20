@@ -72,5 +72,5 @@ The package reads no `NEUROCUDA_*` or `NEUROKORA_*` variable. `INRC_LOIHI` (hard
 
 ## 7. Supported and unsupported combinations
 Release minimums: `torch>=2.14.0`, `numpy>=1.26.0`, `snntorch>=0.9.0`. Tested with the full public suite (Python 3.12.14, Windows 11, CPU): see the "Tested combinations" table in
-[RELEASE_NOTES_0.3.0.md](RELEASE_NOTES_0.3.0.md). Not tested at all: Python 3.10, 3.11 and 3.13 or later, Linux, macOS, CUDA, the `lava`, `neurobench`, `tonic`, `rl` and `data` extras.
+[RELEASE_NOTES_0.3.0.md](RELEASE_NOTES_0.3.0.md). Python 3.10 and 3.11 are not supported (`requires-python>=3.12`). Python 3.13 or later is allowed by the metadata but was not tested. Not tested at all: Linux, macOS, CUDA, the `lava`, `neurobench`, `tonic`, `rl` and `data` extras.
 PyTorch 2.2.0 to 2.13.0 are not supported: the library imports and runs, but the QCFS gradient differs (release notes).

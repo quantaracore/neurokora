@@ -32,6 +32,23 @@ def test_release_minimums_and_tested_python_classifiers():
     assert versions == ["Programming Language :: Python :: 3.12"]
 
 
+def test_both_distributions_require_python_312_or_later():
+    # NC-MIG-07B-5 (D-40): only Python 3.12 has been validated; older versions are refused at install time.
+    assert _toml("pyproject.toml")["project"]["requires-python"] == ">=3.12"
+    assert _toml("packaging/legacy-neurocuda/pyproject.toml")["project"]["requires-python"] == ">=3.12"
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert 'python-version: ["3.12"]' in ci and '"3.10"' not in ci and '"3.11"' not in ci
+
+
+def test_brand_notice_uses_the_approved_wording_and_claims_no_trademark_status():
+    # NC-MIG-07B-5 (D-39)
+    text = (ROOT / "assets" / "brand" / "README.md").read_text(encoding="utf-8")
+    assert "Neurokora is a project of QuantaraCore Technologies LLP." in text
+    assert "The software's MIT licence does not constitute a grant of trademark rights." in text
+    assert "(Wording to be confirmed" not in text and "draft" not in text.lower()
+    assert "registered trademark" not in text.lower() and "\u00ae" not in text
+
+
 def test_neurokora_distribution_ships_only_the_neurokora_package():
     inc = _toml("pyproject.toml")["tool"]["setuptools"]["packages"]["find"]["include"]
     assert set(inc) == {"neurokora", "neurokora.*"}

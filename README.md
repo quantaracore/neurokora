@@ -23,7 +23,7 @@ deployment scripts for neuromorphic platforms.
 [Installation](#installation) · [Quick start](#quick-start) · [Backend targets](#backend-targets-capability-is-not-validation) · [Optional extras and licences](#optional-extras-and-licences) · [Examples](#examples) · [Tests](#tests) · [Layout](#repository-layout) · [Known limitations](#known-limitations) · [Documents](#documents) · [Licence](#licence)
 
 ## Installation
-Tested on Python 3.12 only (Windows 11, CPU); other Python versions are not tested. Requires `torch>=2.14.0`, `numpy>=1.26.0` and `snntorch>=0.9.0`. From a clone of this repository (CPU-only PyTorch is enough):
+Requires Python 3.12 or later; only Python 3.12 on Windows 11 (CPU) has been validated, and other Python versions and platforms are not tested. Dependencies: `torch>=2.14.0`, `numpy>=1.26.0` and `snntorch>=0.9.0`. From a clone of this repository (CPU-only PyTorch is enough):
 
 ```bash
 git clone https://github.com/quantaracore/neurokora.git

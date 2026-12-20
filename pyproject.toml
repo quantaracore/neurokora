@@ -24,10 +24,10 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
     # Release minimums (NC-MIG-07B-4). torch 2.14.0 is the oldest version on which the unmodified test suite passes; before it, torch.clamp passes
-    # gradient at its bounds and QCFS training gradients differ (docs/RELEASE_NOTES_0.3.0.md). Tested on Python 3.12 only.
+    # gradient at its bounds and QCFS training gradients differ (docs/RELEASE_NOTES_0.3.0.md). Python >=3.12 is required; only 3.12 was tested.
     "torch>=2.14.0",
     "numpy>=1.26.0",
     "snntorch>=0.9.0",  # imported at package load (neurokora.finetune)
@@ -44,7 +44,7 @@ all = [
     "safetensors",
 ]
 nir = ["nir>=1.0", "nirtorch>=2.6"]
-lava = ["nir>=1.0", "nirtorch>=2.6"]  # lava-nc: install separately on Py3.10 INRC Linux
+lava = ["nir>=1.0", "nirtorch>=2.6"]  # only the NIR dependencies; the Lava SDK itself is documented as needing Python <3.11 and cannot be installed alongside this release (>=3.12)
 # NOT part of "all". The neurobench package is Apache-2.0, but its NOTICE lists an optional pre-processing component under a
 # proprietary, non-commercial licence. This project does not import it. See docs/THIRD_PARTY_LICENSES.md before installing it.
 neurobench = ["neurobench>=2.3"]
