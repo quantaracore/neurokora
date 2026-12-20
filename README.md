@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/neurokora-logo-on-white.png">
+    <img src="assets/brand/neurokora-logo.png" alt="Neurokora" width="360">
+  </picture>
+</p>
+
 # Neurokora
 
 > **Neurokora was formerly NeuroCUDA.** The repository is now `quantaracore/neurokora`. For now the Python package and the import name remain
