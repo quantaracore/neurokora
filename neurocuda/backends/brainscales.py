@@ -81,7 +81,7 @@ class BrainScaleS2Backend:
     """
 
     name = "brainscales2"
-    description = "BrainScaleS-2 analog neuromorphic silicon (Heidelberg, 512 neurons/chip)"
+    description = "BrainScaleS-2 target (analog neuromorphic silicon, Heidelberg): experimental script generator; not validated here"
     is_simulator = False   # describes the TARGET (analog silicon); no hardware run of this generator is evidenced in the repository
     hardware_type = "physical_silicon"
 
@@ -193,7 +193,7 @@ class BrainScaleS2Backend:
                 "1. Open EBRAINS Lab (JupyterLab) in your Collab",
                 "2. Select EBRAINS-experimental kernel",
                 "3. Copy the 'script' field into a notebook cell",
-                "4. Run. Output: spike trains from real analog silicon.",
+                "4. Run. The output is the spike trains recorded by the job, if it completes.",
             ],
         }
 
@@ -239,9 +239,9 @@ class BrainScaleS2Backend:
             "chip_id": compiled_model.chip_id or "auto-assigned",
             "acceleration_factor": self.ACCELERATION_FACTOR,
             "latency_ms_estimated": round(latency_ms, 2),
-            "latency_note": "Includes ~50ms I/O overhead. Hardware time is <1µs for ms-scale sims.",
+            "latency_note": "Estimate: includes an assumed ~50 ms I/O overhead; hardware time is not measured here.",
             "energy_uj_per_inference": round(energy_pj_per_inf / 1e6, 3),
-            "energy_note": "Analog circuits. Measured at system level (includes ADC + FPGA).",
+            "energy_note": "Analytical estimate from assumed constants; not measured.",
             "static_power_mw": self.STATIC_POWER_MW,
             "total_synapses": total_synapses,
             "total_neurons": total_neurons,

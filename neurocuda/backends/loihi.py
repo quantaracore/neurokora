@@ -135,7 +135,8 @@ class LoihiBackend:
         gpu_energy_pj = gpu_flops * 50  # assumed ~50 pJ per FLOP on a GPU (not measured)
 
         return {
-            "hardware": "Loihi 2 (estimated)",
+            "hardware": "Loihi-style simulator (estimates from assumed constants; not Loihi 2 hardware)",
+            "estimate_basis": "analytical estimate from assumed constants; not measured",
             "total_synapses": total_synapses,
             "total_neurons": total_neurons,
             "spike_rate": spike_rate,
@@ -161,7 +162,7 @@ class LoihiBackend:
 
         energy_info = self.estimate_energy(compiled_model, input_shape, T if T is not None else 0)
         return {
-            "device": "Loihi 2 (simulated)",
+            "device": "Loihi-style simulator (not Loihi 2 hardware)",
             "latency_ms_estimated": (elapsed / iterations) * 1000,
             "throughput_ips": iterations / elapsed,
             "iterations": iterations,

@@ -51,7 +51,8 @@ MODEL_REGISTRY = {
         "size_kb": 576,
         "num_seeds": 3,
         "t": 16,
-        "hardware_validated": "GPU, CPU, Loihi 2 simulator",
+        "hardware_validated": "none (historical record lists: GPU, CPU, Loihi 2 simulator)",
+        "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": True,
         "status": "production",
         "tags": ["vision", "event-camera", "n-mnist", "classification", "robotics", "flagship"],
@@ -73,13 +74,12 @@ MODEL_REGISTRY = {
         "params": 147466,
         "size_kb": 576,
         "t": 16,
-        "hardware_validated": "GPU, CPU, Loihi 2 simulator, NIR-exported",
+        "hardware_validated": "none (historical record lists: GPU, CPU, Loihi 2 simulator, NIR-exported)",
+        "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": True,
         "status": "production",
         "tags": ["vision", "robotics", "event-camera", "n-mnist", "perception", "energy"],
-        "description": "Full robotics perception pipeline — event camera → SNN → deploy. "
-                       "99.95% accuracy (beats ANN). 92% sparse. 49% energy reduction vs ANN. "
-                       "NIR-exported and ready for Loihi 2 / SpiNNaker / FPGA deployment.",
+        "description": 'Event-camera perception pipeline (event camera to SNN) on N-MNIST. Recorded figures are historical records, not validated benchmarks. NIR export is experimental; no deployment to Loihi 2, SpiNNaker or an FPGA has been validated.',
     },
     # =========================================================================
     # VISION — Standard Image Classification
@@ -100,13 +100,12 @@ MODEL_REGISTRY = {
         "size_mb": 42.6,
         "num_seeds": 3,
         "t": 32,
-        "hardware_validated": "GPU, CPU, Loihi 2 simulator",
+        "hardware_validated": "none (historical record lists: GPU, CPU, Loihi 2 simulator)",
+        "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": True,
         "status": "production",
         "tags": ["vision", "cifar-10", "resnet", "classification", "deep", "residual"],
-        "description": "Deep residual SNN for CIFAR-10 classification. Gap of 0.95% at T=32. "
-                       "Uses direct QCFS→IF replacement without fine-tuning (standard for deep ResNets). "
-                       "Skip connections handled by Kahn's topology sort in NIR executor.",
+        "description": 'Residual SNN for CIFAR-10 using direct QCFS to IF replacement without fine-tuning. Recorded figures are historical records, not validated benchmarks. Skip connections are handled by a topological sort in the NIR executor.',
     },
     "neurocuda/strongcnn-cifar10-snn": {
         "task": "image-classification",
@@ -121,13 +120,12 @@ MODEL_REGISTRY = {
         "size_mb": 18.3,
         "num_seeds": 1,
         "t": 16,
-        "hardware_validated": "GPU, CPU",
+        "hardware_validated": "none (historical record lists: GPU, CPU)",
+        "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": True,
         "status": "beta",
         "tags": ["vision", "cifar-10", "strongcnn", "classification", "medium"],
-        "description": "7-layer CNN SNN for CIFAR-10. Gap of 6% with conversion + fine-tuning. "
-                       "Larger gap than ResNet-18 due to higher non-linearity. "
-                       "Good for studying conversion challenges in medium-depth networks.",
+        "description": '7-layer CNN SNN for CIFAR-10, converted with fine-tuning. Recorded figures are historical single-seed records, not validated benchmarks. Useful for studying conversion in medium-depth networks.',
         "note": "Single seed result. Multi-seed verification pending.",
     },
     "neurocuda/mlp-mnist-snn": {
@@ -142,13 +140,12 @@ MODEL_REGISTRY = {
         "params": 269322,
         "size_kb": 1052,
         "t": 16,
-        "hardware_validated": "GPU, CPU",
+        "hardware_validated": "none (historical record lists: GPU, CPU)",
+        "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": True,
         "status": "production",
         "tags": ["vision", "digit", "mnist", "classification", "quickstart", "beginner"],
-        "description": "Simple MLP SNN for MNIST digit classification. "
-                       "The classic beginner example — great for learning the conversion pipeline. "
-                       "Converts in under 1 minute on CPU.",
+        "description": 'Simple MLP SNN for MNIST digit classification, an introductory example of the conversion pipeline. Recorded figures are historical records, not validated benchmarks.',
     },
     # =========================================================================
     # CONTROL — Reinforcement Learning
@@ -169,15 +166,13 @@ MODEL_REGISTRY = {
         "size_kb": 70,
         "num_seeds": 7,
         "t": 16,
-        "hardware_validated": "GPU, CPU",
+        "hardware_validated": "none (historical record lists: GPU, CPU)",
+        "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": False,
         "status": "beta",
         "tags": ["control", "reinforcement-learning", "cartpole", "dqn", "rl", "conversion"],
-        "description": "DQN policy network converted to LIF SNN for CartPole control. "
-                       "Best seed reaches 100% solved. ~29% seed success rate — DQN training "
-                       "produces policies with varying robustness to ReLU→LIF transfer. "
-                       "Use direct LIF training for 100% reliability.",
-        "note": "Stochastic benchmark. See neurocuda/lif-dqn-cartpole-snn for the reliable version.",
+        "description": 'DQN policy network converted to a LIF SNN for CartPole control. Recorded outcomes are historical, stochastic (seed-dependent) records, not validated benchmarks.',
+        "note": 'Stochastic historical record. See neurocuda/lif-dqn-cartpole-snn for the directly trained variant.',
     },
     "neurocuda/lif-dqn-cartpole-snn": {
         "task": "reinforcement-learning",
@@ -190,13 +185,12 @@ MODEL_REGISTRY = {
         "params": 17922,
         "size_kb": 70,
         "t": 16,
-        "hardware_validated": "GPU, CPU",
+        "hardware_validated": "none (historical record lists: GPU, CPU)",
+        "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": False,
         "status": "production",
         "tags": ["control", "reinforcement-learning", "cartpole", "dqn", "rl", "direct-training"],
-        "description": "LIF SNN DQN trained from scratch via BPTT with surrogate gradients. "
-                       "100% reliable — always reaches 100% solved. The recommended approach for "
-                       "spiking reinforcement learning. No conversion needed — native SNN training.",
+        "description": 'LIF SNN DQN trained from scratch via BPTT with surrogate gradients (no conversion). Recorded outcomes are historical records, not validated benchmarks.',
     },
     "neurocuda/sew-resnet-cifar10-snn": {
         "task": "image-classification",
@@ -209,14 +203,13 @@ MODEL_REGISTRY = {
         "size_mb": 42.6,
         "num_seeds": 1,
         "t": 8,
-        "hardware_validated": "GPU, CPU",
+        "hardware_validated": "none (historical record lists: GPU, CPU)",
+        "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": True,
         "status": "beta",
         "tags": ["vision", "cifar-10", "sew-resnet", "classification", "direct-training", "deep"],
-        "description": "SEW-ResNet trained directly as an SNN from scratch (no ANN→SNN conversion). "
-                       "67.7% at T=8 timesteps. Demonstrates direct SNN training with surrogate "
-                       "gradients. Accuracy improves with more timesteps and training epochs.",
-        "note": "Single seed, 50 epochs. Extended training (200+ epochs) expected to reach 85%+.",
+        "description": 'SEW-ResNet trained directly as an SNN from scratch (no ANN->SNN conversion). Recorded figures are historical single-seed records (50 epochs), not validated benchmarks.',
+        "note": 'Single seed, 50 epochs. No result for longer training is recorded.',
     },
     # =========================================================================
     # COMING SOON — Planned Models
@@ -230,13 +223,12 @@ MODEL_REGISTRY = {
         "params": 500000,
         "size_kb": 2000,
         "t": 16,
-        "hardware_validated": "Planned: GPU, CPU, Loihi 2 simulator",
+        "hardware_validated": "none (planned targets: GPU, CPU, Loihi 2 simulator)",
+        "validation_status": "not available (planned entry)",
         "nir_exportable": True,
         "status": "planned",
         "tags": ["vision", "gesture", "dvs128", "event-camera", "classification"],
-        "description": "Hand gesture recognition from DVS event camera data. "
-                       "11 gesture classes, 122 subjects. Key application for AR/VR "
-                       "and human-robot interaction. Coming Q3 2026.",
+        "description": 'Planned model: gesture recognition from DVS event-camera data. Not available.',
     },
     "neurocuda/keyword-spotting-snn": {
         "task": "keyword-spotting",
@@ -247,13 +239,12 @@ MODEL_REGISTRY = {
         "params": 250000,
         "size_kb": 1000,
         "t": 16,
-        "hardware_validated": "Planned: GPU, CPU, Loihi 2 simulator",
+        "hardware_validated": "none (planned targets: GPU, CPU, Loihi 2 simulator)",
+        "validation_status": "not available (planned entry)",
         "nir_exportable": True,
         "status": "planned",
         "tags": ["audio", "keyword-spotting", "gsc", "speech", "edge", "always-on"],
-        "description": "Always-on keyword spotting with spiking networks. "
-                       "35 keywords. Target: <1mW on neuromorphic hardware. "
-                       "Key commercial use case for edge AI. Coming Q3 2026.",
+        "description": 'Planned model: keyword spotting with spiking networks. Not available; no power or hardware target has been demonstrated.',
     },
     "neurocuda/anomaly-detection-snn": {
         "task": "anomaly-detection",
@@ -264,14 +255,27 @@ MODEL_REGISTRY = {
         "params": 2000000,
         "size_mb": 8,
         "t": 16,
-        "hardware_validated": "Planned: GPU, CPU, Loihi 2 simulator",
+        "hardware_validated": "none (planned targets: GPU, CPU, Loihi 2 simulator)",
+        "validation_status": "not available (planned entry)",
         "nir_exportable": True,
         "status": "planned",
         "tags": ["industrial", "anomaly-detection", "autoencoder", "quality-control", "manufacturing"],
-        "description": "Spiking autoencoder for industrial anomaly detection. "
-                       "Detect defects in manufacturing without frame-based cameras. "
-                       "Continuous event-driven monitoring for Industry 4.0. Coming Q4 2026.",
+        "description": 'Planned model: spiking autoencoder for anomaly detection. Not available.',
     },
+}
+
+# Catalogue labels. These are labels of this catalogue, not verification statuses or quality claims.
+CATALOGUE_LABELS = {
+    "status": {
+        "production": "historical catalogue label (entry was once listed as released); not a validation or quality statement",
+        "beta": "historical catalogue label (entry listed with a caveat, for example single seed); not a validation statement",
+        "planned": "entry is a placeholder; no model or weights are available",
+    },
+    "tags": {
+        "flagship": "catalogue label only: the entry that is listed first in the original catalogue; it makes no claim about quality, accuracy or validation",
+    },
+    "validation_status": "every entry is 'not validated (historical catalogue entry)' or 'not available (planned entry)'; "
+                         "accuracy, sparsity and energy figures are historical records and are not validated benchmarks",
 }
 
 # HuggingFace namespace — where models are actually hosted
@@ -309,6 +313,7 @@ def list(category=None, status=None):
             "params": info["params"],
             "size": info.get("size_kb", info.get("size_mb", 0)),
             "tags": info["tags"],
+            "validation_status": info.get("validation_status", "not validated"),
         })
     return models
 
@@ -359,6 +364,7 @@ def search(query):
                 "task": meta["task"],
                 "snn_accuracy": meta.get("snn_accuracy", meta.get("snn_solved_best", "N/A")),
                 "description": meta["description"],
+                "validation_status": meta.get("validation_status", "not validated"),
             })
     return results
 

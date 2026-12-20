@@ -59,7 +59,7 @@ class SpiNNakerBackend:
     """
 
     name = "spinnaker"
-    description = "SpiNNaker-1 digital neuromorphic silicon (Manchester, 1M ARM cores)"
+    description = "SpiNNaker-1 target (digital neuromorphic silicon, Manchester): experimental PyNN script generator; not validated here"
     is_simulator = False   # describes the TARGET (physical silicon); it says nothing about whether this generator was validated
     hardware_type = "physical_silicon"
 
@@ -264,6 +264,7 @@ class SpiNNakerBackend:
             "latency_note": "Estimated. SpiNNaker runs at biological real-time "
                            "(1 ms/timestep). Queue submission adds 60-300s.",
             "throughput_ips": round(1000.0 / latency_ms, 2),
+            "estimate_basis": "analytical estimate from assumed constants; not measured",
             "energy_uj_per_inference": round(energy_uj, 3),
             "power_mw": round(power_mw, 3),
             "energy_vs_gpu_ratio": round(gpu_energy_uj / max(energy_uj, 1e-6), 1),

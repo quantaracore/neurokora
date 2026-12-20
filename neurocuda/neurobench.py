@@ -52,7 +52,7 @@ class NeuroBenchReport:
     dataset: str = ""
     algorithm: AlgorithmMetrics = field(default_factory=AlgorithmMetrics)
     system: SystemMetrics = field(default_factory=SystemMetrics)
-    conversion_method: str = "NeuroCUDA percentile (95%)"
+    conversion_method: str = "NeuroCUDA conversion (method not recorded)"
     date: str = ""
     notes: str = ""
 

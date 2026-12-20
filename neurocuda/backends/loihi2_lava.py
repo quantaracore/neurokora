@@ -50,8 +50,8 @@ class Loihi2LavaBackend:
 
     name = "loihi2_lava"
     description = (
-        "Loihi 2 via Lava NIR import (Loihi2SimCfg / Loihi2HwCfg). "
-        "Falls back to NeuroCUDA Loihi quant sim when Lava SDK not installed."
+        "Loihi 2 target via Lava NIR import (Loihi2SimCfg / Loihi2HwCfg). Without the Lava SDK it falls back to the "
+        "NeuroCUDA Loihi-style quant simulator. No Lava or Loihi hardware execution is validated here."
     )
     is_simulator = True
     hardware_type = "emulator"
@@ -245,6 +245,10 @@ class Loihi2HwBackend(Loihi2LavaBackend):
     """Alias: physical Loihi 2 via Lava (INRC cloud)."""
 
     name = "loihi2_hw"
+    description = (
+        "Physical Loihi 2 target via Lava (INRC access required). Without Lava or access it runs the NeuroCUDA Loihi-style "
+        "simulator instead (see metadata['execution_mode']); no hardware execution is validated here."
+    )
 
     def __init__(self, **kwargs):
         super().__init__(on_chip=True, **kwargs)

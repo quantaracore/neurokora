@@ -67,7 +67,7 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
         graph = build_sample_snn_graph(T=T)
 
     report = {
-        "pipeline": "NeuroCUDA → NIR → SC-NeuroCore → HLS → FPGA",
+        "pipeline": "NeuroCUDA -> NIR -> SC-NeuroCore -> HLS -> FPGA (files only; nothing is synthesized or run on an FPGA)",
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
         "model": graph.name,
         "T": T,
@@ -156,13 +156,15 @@ def run_fpga_validation(graph: SNNGraph = None, T: int = 64) -> dict:
         equations = imported.equations if "imported" in dir() else {}
         sim_result = _run_c_simulation(equations, T=T)
         report["simulation"] = {
-            "method": "Python C-model (bit-equivalent to HLS C++)",
+            "method": "Python fixed-point (Q8.8) model on random input; not verified equivalent to the HLS C++ or to hardware",
             "timesteps": T,
             "active_neurons": sim_result.get("active", 0),
             "total_spikes": sim_result.get("spikes", 0),
-            "verified": sim_result.get("verified", False),
+            "verified": sim_result.get("verified", False),  # equivalence is never established by this check: always False
+            "spikes_observed": sim_result.get("spikes_observed", False),
+            "equivalence_checked": False,
         }
-        status = "OK (spikes observed; not an equivalence check)" if sim_result.get("verified") else "WARNING (no spikes)"
+        status = "OK (spikes observed; not an equivalence check)" if sim_result.get("spikes_observed") else "WARNING (no spikes)"
         print(f"  {status} | {sim_result.get('spikes', 0)} spikes at T={T}")
     except Exception as e:
         report["simulation"] = {"error": str(e)}
@@ -204,7 +206,7 @@ def _run_c_simulation(equations: dict, T: int = 64) -> dict:
     spike-presence check only; it does not verify functional equivalence with the SNN or with generated hardware.
     """
     if not equations:
-        return {"verified": True, "spikes": 0, "active": 0, "note": "No equations to simulate (empty graph)"}
+        return {"verified": False, "spikes_observed": False, "spikes": 0, "active": 0, "note": "No equations to simulate (empty graph)"}
 
     # Fixed-point Q8.8 simulation
     scale = 256  # 2^8 for Q8.8
@@ -234,10 +236,11 @@ def _run_c_simulation(equations: dict, T: int = 64) -> dict:
             active_neurons += 1
 
     return {
-        "verified": total_spikes > 0,  # spikes were produced on random input (not an equivalence check)
+        "verified": False,  # equivalence with the SNN or with generated hardware is not established by this check
+        "spikes_observed": total_spikes > 0,  # spikes were produced on random input
         "spikes": total_spikes,
         "active": active_neurons,
-        "precision": "Q8.8 (16-bit fixed-point, matches Loihi 2 precision)",
+        "precision": "Q8.8 (16-bit fixed-point) in this Python model",
     }
 
 
