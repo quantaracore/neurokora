@@ -50,15 +50,15 @@ download is refused.** Load weights you generated yourself with `weights_path=`.
 **Claims corrected.** Docstrings, comments, console text and returned metadata no longer state unsupported performance or validation results (see below).
 
 ## Tested combinations
-Python 3.12.14, Windows 11, CPU only. The full public test suite, run against the installed 0.3.0rc3 wheel, with these versions (rc3 measurements; the rc4 corner results are recorded when the rc4 artifacts are built):
+Python 3.12.14, Windows 11, CPU only. The full public test suite, run against the installed 0.3.0rc4 wheel, with these versions. **Measured** (all three rows were run for this release):
 | torch | numpy | snntorch | Result |
 |---|---|---|---|
-| 2.14.0 (the minimum) | 1.26.4 | 0.9.0 (installs `nir` 1.0.8) | 455 passed, 5 skipped |
-| 2.16.0 | 2.5.5 | 1.0.0 | 448 passed, 12 skipped |
-| 2.13.0 (not supported) | 2.5.5 | 1.0.0 | 447 passed, 12 skipped, **1 failed**: the QCFS gradient test (`pip check` reports the unmet `torch>=2.14.0`) |
+| 2.14.0 (the minimum) | 1.26.4 | 0.9.0 (installs `nir` 1.0.8) | 521 passed, 5 skipped |
+| 2.16.0 | 2.5.5 | 1.0.0 | 514 passed, 12 skipped |
+| 2.13.0 (not supported) | 2.5.5 | 1.0.0 | 513 passed, 12 skipped, **1 failed**: the QCFS gradient test (`pip check` reports the unmet `torch>=2.14.0`) |
 
-The skips are tests that need CUDA (2), the private release manifest (2), symbolic-link privileges (1) or the optional `nir` package (7, only in environments without it). **Not tested:** Python 3.13 and later (allowed by `requires-python>=3.12`); Linux, macOS; CUDA builds; the `lava`, `neurobench`, `tonic`, `rl` and `data` extras;
-installation from a package index; torch 2.15.0 and torch 2.3 to 2.12 with this release (the 2.15.0 row of the rc2 table was not re-run for rc3 or rc4).
+The skips are tests that need CUDA (2), the private release manifest (2), symbolic-link privileges (1) or the optional `nir` package (7, only in environments without it). **Not tested (no measurement exists for them):** Python 3.13 and later (allowed by `requires-python>=3.12`); Linux, macOS; CUDA builds; the `lava`, `neurobench`, `tonic`, `rl` and `data` extras;
+installation from a package index; torch 2.15.0 and torch 2.3 to 2.12 with this release (the 2.15.0 row of the rc2 table was not re-run for rc3 or rc4). The install and upgrade statements in MIGRATION.md were re-run for rc4 on the locally built wheels and the real 0.2.0 wheel.
 
 ## QCFS gradient difference between PyTorch versions (reproducibility)
 `torch.clamp` passes the gradient at its bounds up to PyTorch 2.13 and does not from 2.14. In the QCFS activation, inputs that quantise to level 0 or to the top level reach the clamp exactly at a bound,
