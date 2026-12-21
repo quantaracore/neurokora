@@ -1,23 +1,23 @@
-# Migration guide: neurocuda to neurokora (release candidate 0.3.0rc2)
+# Migration guide: neurocuda to neurokora (release candidate 0.3.0rc3)
 
 Neurokora was formerly NeuroCUDA. The statements below were each tested on Windows 11 with Python 3.12 (CPU) in fresh virtual environments, including with the real
-`neurocuda` 0.2.0 wheel from PyPI; where something is **not** tested it says so. Nothing has been published to a package index yet: until it is, install from a source
-checkout (see the README) or from locally built wheels.
+`neurocuda` 0.2.0 wheel from PyPI; where something is **not** tested it says so. The install commands below use whichever package index pip is configured for; they do not say whether a release is currently
+available there. If pip answers "No matching distribution", install from a source checkout (see the README) or from wheels you built.
 
 ## 1. What you need to know
 - Two distributions exist and they **never install the same file**:
   - **`neurokora`** contains the whole implementation (`import neurokora`). It works on its own.
-  - **`neurocuda`** (version 0.3.0rc2) is an optional compatibility distribution. It contains one small file and nothing else; with it installed, `import neurocuda`
+  - **`neurocuda`** (version 0.3.0rc3) is an optional compatibility distribution. It contains one small file and nothing else; with it installed, `import neurocuda`
     returns the same module object as `import neurokora`, and `neurocuda.<x>` is `neurokora.<x>` (same classes, functions, submodules; `isinstance` works across the two names).
-    It depends on a compatible `neurokora` (`>=0.3.0rc2,<0.4`). No `.pth` file or other start-up hook is used.
+    It depends on a compatible `neurokora` (`>=0.3.0rc3,<0.4`). No `.pth` file or other start-up hook is used.
 - `neurocuda` **0.2.0** (published earlier on PyPI) is a different, older implementation. It is not this code.
 - With the compatibility distribution installed, `neurocuda.__name__` is `"neurokora"`.
 
 ## 2. New installation
 ```bash
-pip install neurokora==0.3.0rc2              # core: torch>=2.14.0, numpy>=1.26.0, snntorch>=0.9.0
-pip install "neurokora[nir]==0.3.0rc2"       # with NIR export/import
-pip install neurocuda==0.3.0rc2              # only if existing code still says "import neurocuda"
+pip install neurokora==0.3.0rc3              # core: torch>=2.14.0, numpy>=1.26.0, snntorch>=0.9.0
+pip install "neurokora[nir]==0.3.0rc3"       # with NIR export/import
+pip install neurocuda==0.3.0rc3              # only if existing code still says "import neurocuda"
 ```
 Name the version. Do **not** use `--pre`: it also allows pre-release versions of every dependency (a test install once pulled `numpy 2.6.0rc1`).
 `neurobench` and `tonic` are separate extras and are not part of `all` (licence notes in the README).
@@ -25,23 +25,23 @@ Name the version. Do **not** use `--pre`: it also allows pre-release versions of
 ## 3. Upgrading from `neurocuda` 0.2.0
 **Recommended (keeps `import neurocuda` working):**
 ```bash
-pip install neurocuda==0.3.0rc2
+pip install neurocuda==0.3.0rc3
 ```
 pip treats this as an upgrade of the same distribution: it removes the 0.2.0 files (including the top-level `models.py`), installs the compatibility file and installs `neurokora`.
 
 **If you only want the new name:**
 ```bash
 pip uninstall neurocuda
-pip install neurokora==0.3.0rc2
+pip install neurokora==0.3.0rc3
 ```
-Tested outcomes (fresh environments, real 0.2.0 wheel, locally built 0.3.0rc2 wheels; "no shared files" was checked on the installed `RECORD` files):
+Tested outcomes (fresh environments, real 0.2.0 wheel, locally built 0.3.0rc3 wheels; "no shared files" was checked on the installed `RECORD` files):
 | What you do | Result |
 |---|---|
-| `pip install neurocuda==0.3.0rc2` over 0.2.0 | clean; no shared files; `models.py` and all 0.2.0 modules removed; both names import; `pip check` clean |
+| `pip install neurocuda==0.3.0rc3` over 0.2.0 | clean; no shared files; `models.py` and all 0.2.0 modules removed; both names import; `pip check` clean |
 | `pip uninstall neurocuda` afterwards | `neurokora` is untouched and works |
-| `pip install neurokora==0.3.0rc2` over 0.2.0 (without touching `neurocuda`) | no shared files and `pip check` clean, **but 0.2.0 stays installed**: `import neurocuda` still loads the old 0.2.0 code, and `import neurokora` prints a warning that says so. Finish with either command above |
+| `pip install neurokora==0.3.0rc3` over 0.2.0 (without touching `neurocuda`) | no shared files and `pip check` clean, **but 0.2.0 stays installed**: `import neurocuda` still loads the old 0.2.0 code, and `import neurokora` prints a warning that says so. Finish with either command above |
 | `pip uninstall neurocuda` (the 0.2.0 one) after that | `neurokora` is untouched and works |
-| uninstall `neurokora` while the compatibility `neurocuda` remains | `import neurocuda` fails and `pip check` reports "neurocuda requires neurokora, which is not installed"; `pip install neurokora==0.3.0rc2` repairs it |
+| uninstall `neurokora` while the compatibility `neurocuda` remains | `import neurocuda` fails and `pip check` reports "neurocuda requires neurokora, which is not installed"; `pip install neurokora==0.3.0rc3` repairs it |
 | uninstall, then reinstall either distribution | clean |
 
 If a neurokora import prints the warning "An older, independent 'neurocuda' distribution (0.2.0) is installed next to neurokora", run one of the two commands above. The warning
@@ -49,7 +49,7 @@ cannot be shown to people who only ever import the old `neurocuda` 0.2.0, becaus
 
 ## 4. Saved models and pickles (serialization paths)
 - **Written by this release:** pickles, whole models saved with `torch.save(model)` and `state_dict`s record the **`neurokora.*`** module paths (for example `neurokora.models.IFNeuron`). They load with
-  `neurokora` alone; the compatibility distribution is not needed. A file written by 0.3.0rc2 cannot be loaded by 0.2.0.
+  `neurokora` alone; the compatibility distribution is not needed. A file written by 0.3.0rc3 cannot be loaded by 0.2.0.
 - **Written by 0.2.0:** a `state_dict` loads with `torch.load(path, weights_only=True)` (same tensor names). A whole-model file or pickle references the old top-level module
   `models` and fails with `No module named 'models'`. For files **you created yourself**:
   ```python
@@ -72,5 +72,11 @@ The package reads no `NEUROCUDA_*` or `NEUROKORA_*` variable. `INRC_LOIHI` (hard
 
 ## 7. Supported and unsupported combinations
 Release minimums: `torch>=2.14.0`, `numpy>=1.26.0`, `snntorch>=0.9.0`. Tested with the full public suite (Python 3.12.14, Windows 11, CPU): see the "Tested combinations" table in
-[RELEASE_NOTES_0.3.0.md](RELEASE_NOTES_0.3.0.md). Python 3.10 and 3.11 are not supported (`requires-python>=3.12`). Python 3.13 or later is allowed by the metadata but was not tested. Not tested at all: Linux, macOS, CUDA, the `lava`, `neurobench`, `tonic`, `rl` and `data` extras.
+[RELEASE_NOTES_0.3.0.md](RELEASE_NOTES_0.3.0.md). Python 3.10 and 3.11 are not supported (`requires-python>=3.12`): see section 8. Python 3.13 or later is allowed by the metadata but was not tested. Not tested at all: Linux, macOS, CUDA, the `lava`, `neurobench`, `tonic`, `rl` and `data` extras.
 PyTorch 2.2.0 to 2.13.0 are not supported: the library imports and runs, but the QCFS gradient differs (release notes).
+
+## 8. Python 3.10 and 3.11, and what pip does with a pre-release
+- Both distributions declare `Requires-Python >=3.12`. On Python 3.10 or 3.11 pip ignores them. `pip install -U neurocuda` there finds only 0.2.0 and reports it as already satisfied: **you stay on 0.2.0 without an error.**
+  The same happens after a final 0.3.0 exists. To move to 0.3.x, use Python 3.12 or later.
+- While only pre-releases of 0.3 exist, even on Python 3.12 a plain `pip install -U neurocuda` stays on 0.2.0, because pip prefers a final release over a pre-release. Name the version (`neurocuda==0.3.0rc3`) as in section 3.
+- `--pre` is not recommended: it applies to every dependency, not only to the package you name.

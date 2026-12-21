@@ -19,7 +19,7 @@ def _toml(path):
 
 def test_main_distribution_metadata():
     p = _toml("pyproject.toml")["project"]
-    assert p["name"] == "neurokora" and p["version"] == neurokora.__version__ == "0.3.0rc2"
+    assert p["name"] == "neurokora" and p["version"] == neurokora.__version__ == "0.3.0rc3"
     assert p["license"] == "MIT" and p["license-files"] == ["LICENSE", "NOTICE"] and p["readme"] == "README.pypi.md"
     assert all("quantaracore/neurokora" in u for u in p["urls"].values()) and not any("Krishnav1" in u for u in p["urls"].values())
 
@@ -66,12 +66,12 @@ def test_legacy_distribution_owns_only_the_neurocuda_directory_and_depends_on_ne
     main, legacy = _toml("pyproject.toml")["project"], _toml("packaging/legacy-neurocuda/pyproject.toml")
     t = legacy["project"]
     assert t["name"] == "neurocuda" and t["version"] == main["version"]
-    assert t["dependencies"] == ["neurokora>=0.3.0rc2,<0.4"]
+    assert t["dependencies"] == ["neurokora>=0.3.0rc3,<0.4"]
     assert legacy["tool"]["setuptools"]["packages"]["find"]["include"] == ["neurocuda"]
     want = {k for k in main["optional-dependencies"] if k != "dev"}
     assert set(t["optional-dependencies"]) == want
     for k, v in t["optional-dependencies"].items():
-        assert v == [f"neurokora[{k}]>=0.3.0rc2,<0.4"]
+        assert v == [f"neurokora[{k}]>=0.3.0rc3,<0.4"]
     for f in ("LICENSE", "NOTICE"):
         assert (LEGACY / f).read_bytes() == (ROOT / f).read_bytes()
     assert sorted(p.relative_to(LEGACY).as_posix() for p in (LEGACY / "neurocuda").rglob("*.py")) == ["neurocuda/__init__.py"]
@@ -105,3 +105,75 @@ def test_relative_links_in_the_readme_and_docs_resolve():
             if t.startswith(("http://", "https://", "mailto:")):
                 continue
             assert (base / t).exists(), f"{md.name}: broken link {t}"
+
+
+# ---- NC-MIG-07B-10: documentation is checked against the package metadata ---------------------------------------------------
+
+def _names(specs):
+    return {re.split(r"[<>=!~\[; ]", s, maxsplit=1)[0].lower() for s in specs}
+
+
+def _documented_all(text):
+    m = re.search(r"The `all` extra installs ((?:`[^`]+`(?:, | and )?)+)", text)
+    assert m, "the documented list of the `all` extra was not found"
+    return set(re.findall(r"`([^`]+)`", m.group(1)))
+
+
+@pytest.mark.parametrize("doc", ["README.md", "README.pypi.md"])
+def test_documented_all_extra_equals_the_metadata(doc):
+    extras = _toml("pyproject.toml")["project"]["optional-dependencies"]
+    assert _documented_all((ROOT / doc).read_text(encoding="utf-8")) == _names(extras["all"])
+    assert "safetensors" in _names(extras["all"])
+
+
+def test_all_extra_excludes_licence_sensitive_packages_and_the_lava_sdk():
+    extras = _toml("pyproject.toml")["project"]["optional-dependencies"]
+    assert not ({"neurobench", "tonic", "lava", "lava-nc"} & _names(extras["all"]))
+    assert not any("lava-nc" in s.lower() for group in extras.values() for s in group)
+
+
+@pytest.mark.parametrize("doc", ["README.md", "README.pypi.md"])
+def test_lava_extra_is_documented_as_the_nir_packages_without_the_lava_sdk(doc):
+    extras = _toml("pyproject.toml")["project"]["optional-dependencies"]
+    assert extras["lava"] == extras["nir"]
+    text = " ".join((ROOT / doc).read_text(encoding="utf-8").split())
+    assert "same packages as `nir`" in text and "does **not** install the Lava SDK" in text and "Python <3.11" in text
+    assert "simulator fallback" in text
+
+
+@pytest.mark.parametrize("doc", ["README.md", "README.pypi.md", "docs/MIGRATION.md", "docs/RELEASE_NOTES_0.3.0.md"])
+def test_install_instructions_do_not_describe_the_state_of_a_package_index(doc):
+    text = " ".join((ROOT / doc).read_text(encoding="utf-8").split()).lower()
+    for phrase in ("nothing has been published", "once published", "when the release candidate is published", "until it is, install"):
+        assert phrase not in text, f"{doc}: {phrase!r}"
+
+
+@pytest.mark.parametrize("doc", ["README.md", "README.pypi.md", "docs/MIGRATION.md"])
+def test_prerelease_commands_name_the_exact_version_and_do_not_recommend_pre(doc):
+    version = _toml("pyproject.toml")["project"]["version"]
+    text = (ROOT / doc).read_text(encoding="utf-8")
+    assert f"pip install neurokora=={version}" in text
+    assert "pip install --pre" not in text and "--extra-index-url" not in text
+
+
+def test_python_312_requirement_and_the_old_release_consequence_are_documented():
+    text = " ".join((ROOT / "docs" / "MIGRATION.md").read_text(encoding="utf-8").split())
+    assert "Python 3.10 and 3.11" in text and "you stay on 0.2.0 without an error" in text
+    for doc in ("README.md", "README.pypi.md", "docs/RELEASE_NOTES_0.3.0.md"):
+        t = " ".join((ROOT / doc).read_text(encoding="utf-8").split())
+        assert "3.10" in t and "0.2.0" in t and ">=3.12" in t, doc
+
+
+def test_both_distributions_share_one_version_and_the_legacy_floor_is_that_version():
+    version = _toml("pyproject.toml")["project"]["version"]
+    legacy = _toml("packaging/legacy-neurocuda/pyproject.toml")["project"]
+    assert legacy["version"] == version == neurokora.__version__
+    assert legacy["dependencies"] == [f"neurokora>={version},<0.4"]
+    for pin in re.findall(r"neurokora(?:\[\w+\])?>=([^,\"]+),<0.4", (LEGACY / "pyproject.toml").read_text(encoding="utf-8")):
+        assert pin == version
+
+
+def test_hub_has_no_unused_namespace_constant_or_personal_account_name():
+    import neurokora.hub as hub
+    source = (ROOT / "neurokora" / "hub.py").read_text(encoding="utf-8")
+    assert not hasattr(hub, "_HF_NAMESPACE") and "_HF_NAMESPACE" not in source and "Krishnav" not in source

@@ -281,10 +281,6 @@ CATALOGUE_LABELS = {
 # Every accuracy, gap, sparsity or energy figure in this registry is a historical record. It was not produced or checked by this software release.
 METRICS_STATUS = "historical, unverified"
 
-# HuggingFace namespace — where models are actually hosted
-_HF_NAMESPACE = "Krishnav1234"
-
-
 # ===========================================================================
 # Public API
 # ===========================================================================

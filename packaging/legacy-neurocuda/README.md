@@ -6,7 +6,7 @@ This distribution is optional. It contains **no implementation**, only a small a
 module object as `import neurokora` (and `neurocuda.<x>` is `neurokora.<x>`), so existing code, `isinstance` checks and pickles keep working.
 It depends on a compatible `neurokora` and owns only the `neurocuda/` directory; `neurokora` works without it.
 
-Upgrading from `neurocuda` 0.2.0 (the earlier, independent release): `pip install neurocuda==0.3.0rc2` replaces the old files and installs `neurokora`.
+Upgrading from `neurocuda` 0.2.0 (the earlier, independent release): `pip install neurocuda==0.3.0rc3` replaces the old files and installs `neurokora`.
 Do not use `pip install --pre`: it also allows pre-releases of every dependency. The migration guide and the list of known limitations:
 https://github.com/quantaracore/neurokora/blob/master/docs/MIGRATION.md
 

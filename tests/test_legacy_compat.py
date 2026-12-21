@@ -38,7 +38,7 @@ def _ok(r):
 def test_neurokora_is_canonical_and_needs_no_legacy_package():
     out = _ok(_run("""
         import neurokora, importlib.util
-        assert neurokora.__name__ == "neurokora" and neurokora.__version__ == "0.3.0rc2"
+        assert neurokora.__name__ == "neurokora" and neurokora.__version__ == "0.3.0rc3"
         assert importlib.util.find_spec("neurocuda") is None, "neurocuda must not be importable without the legacy distribution"
         import neurokora.models as m
         assert m.IFNeuron.__module__ == "neurokora.models"
@@ -97,7 +97,7 @@ def test_inrc_loihi_flag_is_read_the_same_way_with_and_without_the_legacy_packag
 @needs_checkout
 def test_legacy_top_level_object_version_and_name():
     out = _ok(_run("import neurocuda, neurokora; assert neurocuda is neurokora; print(neurocuda.__name__, neurocuda.__version__)"))
-    assert out.split() == ["neurokora", "0.3.0rc2"]
+    assert out.split() == ["neurokora", "0.3.0rc3"]
 
 
 @needs_checkout
@@ -276,17 +276,17 @@ def test_warning_when_neurocuda_020_is_installed_next_to_neurokora(tmp_path):
     out = _ok(_run(WARN_CODE, legacy=False, extra_path=[_fake_dist(tmp_path, "0.2.0")]))
     first, rest = out.split("\n", 1)
     assert first == "1" and rest.startswith("UserWarning |")
-    for needle in ("0.2.0", "import neurocuda", "pip uninstall neurocuda", "pip install neurocuda==0.3.0rc2"):
+    for needle in ("0.2.0", "import neurocuda", "pip uninstall neurocuda", "pip install neurocuda==0.3.0rc3"):
         assert needle in rest
 
 
 @pytest.mark.skipif(any(metadata.distributions(name="neurocuda")), reason="a neurocuda distribution is installed in this environment")
-@pytest.mark.parametrize("version", ["0.3.0rc2", "0.3.0", "0.10.1", "1.0"])
+@pytest.mark.parametrize("version", ["0.3.0rc3", "0.3.0", "0.10.1", "1.0"])
 def test_no_warning_for_the_compatibility_release_or_later(tmp_path, version):
     assert _ok(_run(WARN_CODE, legacy=False, extra_path=[_fake_dist(tmp_path, version)])).split()[0] == "0"
 
 
-@pytest.mark.parametrize("version,old", [("0.2.0", True), ("0.2.1.dev1", True), ("0.1", True), ("0.3.0rc2", False), ("0.3.0", False), ("0.10.0", False), ("1.0", False)])
+@pytest.mark.parametrize("version,old", [("0.2.0", True), ("0.2.1.dev1", True), ("0.1", True), ("0.3.0rc3", False), ("0.3.0", False), ("0.10.0", False), ("1.0", False)])
 def test_version_classification(version, old, monkeypatch):
     from neurokora import _conflicts
     monkeypatch.setattr("importlib.metadata.version", lambda name: version)

@@ -1,11 +1,18 @@
-# Release notes: 0.3.0rc2 (release candidate of 0.3.0)
+# Release notes: 0.3.0rc3 (release candidate of 0.3.0)
 
 Neurokora was formerly NeuroCUDA. This is an alpha release of experimental research software. Nothing here is a validated benchmark, and no hardware
 validation result, hardware performance figure or energy figure is published.
 
+## Changes since the 0.3.0rc2 source state
+0.3.0rc2 was a version in the repository only; no file of it was uploaded to a package index. 0.3.0rc3 changes documentation and metadata, not behaviour:
+the `lava` extra is now documented as installing only the `nir` packages (the Lava SDK needs Python <3.11 and is not installed, so `loihi2_lava` and `loihi2_hw` use the simulator fallback);
+installation instructions no longer describe the state of a package index and use explicit pre-release commands; the documented content of the `all` extra now includes `safetensors`
+and is checked against `pyproject.toml` by a test; the consequence of `requires-python >=3.12` for people on Python 3.10 or 3.11 is documented; and the unused constant `_HF_NAMESPACE` was removed from `neurokora.hub`.
+The `neurocuda` compatibility distribution now requires `neurokora>=0.3.0rc3,<0.4`.
+
 ## What changed
 **Naming and package layout.** The implementation now lives in the **`neurokora`** package and is published as the distribution `neurokora`; it works on its own.
-An optional second distribution, **`neurocuda`** 0.3.0rc2, contains one small file and nothing else. With it installed, `import neurocuda` returns the very same module object as
+An optional second distribution, **`neurocuda`** 0.3.0rc3, contains one small file and nothing else. With it installed, `import neurocuda` returns the very same module object as
 `import neurokora`, `neurocuda.<x>` is `neurokora.<x>`, classes and `isinstance` checks are identical, and `finetune()` and `verify()` stay callable. The two distributions never install the
 same file (checked on the wheel `RECORD` files and on installed environments), and no `.pth` or other start-up hook is used. With the compatibility package installed `neurocuda.__name__` is `"neurokora"`.
 Importing `neurokora` while an older independent `neurocuda` (0.2.x) is installed prints a `UserWarning`, because `import neurocuda` would then load that old code. Upgrade, uninstall and
@@ -18,6 +25,7 @@ recovery instructions: [MIGRATION.md](MIGRATION.md).
 `neurobench` (its NOTICE lists a non-commercial component) and `tonic` (GPL-3.0) are separate extras and are **not** part of `all`. The `hub` extra now includes `safetensors`.
 Project URLs point to `github.com/quantaracore/neurokora`. **Python >=3.12 is required** (`requires-python`, both distributions); versions 3.10 and 3.11 are not supported. Only Python 3.12 on Windows (CPU) has been validated, and only 3.12 is listed in the classifiers;
 3.13 and later are allowed by the metadata but untested. Broader Python and platform support will be added after it is validated.
+**Consequence for 0.2.0 users:** on Python 3.10 or 3.11, `pip install -U neurocuda` finds no compatible 0.3.x and silently stays on 0.2.0 (also on 3.12 while only pre-releases of 0.3 exist).
 
 **Hub loading is offline by default.** `hub.load()` no longer contacts Hugging Face unless `allow_download=True` (`use_hf=True` remains an explicit opt-in and raises a `DeprecationWarning`).
 A download needs a registry entry that pins the repository, a plain `.safetensors` file name, a 40-character commit hash and a SHA-256; it is refused before any network access if any of these is
@@ -72,6 +80,7 @@ Keys and value types are preserved; values and a few additive keys changed.
 - Hub: no model can be downloaded until the maintainer pins reviewed files; the figures in the registry are historical and unverified.
 - A neurokora import warns about an old independent `neurocuda`; a process that only imports the old `neurocuda` 0.2.0 cannot be warned.
 - `neurocuda.__name__` is `"neurokora"` when the compatibility package is installed.
+- The `lava` extra installs only the NIR packages; the Lava SDK is not installable with this release, so `loihi2_lava` and `loihi2_hw` run the software simulator.
 - Hosted CI has never run; the workflow file in `.github/workflows` is untested.
 
 ## Upgrade and uninstall
