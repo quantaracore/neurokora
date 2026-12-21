@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "neurocuda"
-version = "0.3.0rc3"
+version = "0.3.0rc4"
 description = "Legacy import name for neurokora: makes 'import neurocuda' return the neurokora module. Contains no implementation."
 readme = "README.md"
 license = "MIT"
@@ -14,8 +14,11 @@ license-files = ["LICENSE", "NOTICE"]
 authors = [
     {name = "Krishna Varma"}
 ]
+maintainers = [
+    {name = "Krishna Varma"}
+]
 requires-python = ">=3.12"
-dependencies = ["neurokora>=0.3.0rc3,<0.4"]
+dependencies = ["neurokora>=0.3.0rc4,<0.4"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -24,14 +27,14 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-all = ["neurokora[all]>=0.3.0rc3,<0.4"]
-nir = ["neurokora[nir]>=0.3.0rc3,<0.4"]
-lava = ["neurokora[lava]>=0.3.0rc3,<0.4"]
-neurobench = ["neurokora[neurobench]>=0.3.0rc3,<0.4"]
-rl = ["neurokora[rl]>=0.3.0rc3,<0.4"]
-data = ["neurokora[data]>=0.3.0rc3,<0.4"]
-tonic = ["neurokora[tonic]>=0.3.0rc3,<0.4"]
-hub = ["neurokora[hub]>=0.3.0rc3,<0.4"]
+all = ["neurokora[all]>=0.3.0rc4,<0.4"]
+nir = ["neurokora[nir]>=0.3.0rc4,<0.4"]
+lava = ["neurokora[lava]>=0.3.0rc4,<0.4"]
+neurobench = ["neurokora[neurobench]>=0.3.0rc4,<0.4"]
+rl = ["neurokora[rl]>=0.3.0rc4,<0.4"]
+data = ["neurokora[data]>=0.3.0rc4,<0.4"]
+tonic = ["neurokora[tonic]>=0.3.0rc4,<0.4"]
+hub = ["neurokora[hub]>=0.3.0rc4,<0.4"]
 
 [project.urls]
 Homepage = "https://github.com/quantaracore/neurokora"

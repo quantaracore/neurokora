@@ -265,7 +265,7 @@ def test_weights_path_loads_strictly_and_labels_the_integrity_and_metrics(tmp_pa
     torch.save(state, good)
     model, meta = _load(tmp_path, weights_path=str(good))
     assert meta["weights_loaded"] and meta["weights_source"] == "weights_path" and meta["integrity_verified"] is False
-    assert "historical and unverified" in meta["metrics_note"] and meta["metrics_status"] == "historical, unverified"
+    assert "publishes no accuracy" in meta["metrics_note"] and meta["metrics_status"] == "not published"
 
 
 def test_unexpected_missing_and_misshapen_tensors_are_rejected(tmp_path, state):
@@ -308,6 +308,6 @@ def test_nothing_is_written_beside_the_installed_package(tmp_path, state):
 
 
 def test_every_registry_view_labels_the_metrics_as_historical_and_unverified():
-    assert hub.info(NAME)["metrics_status"] == "historical, unverified"
-    assert all(r["metrics_status"] == "historical, unverified" for r in hub.list())
-    assert all(r["metrics_status"] == "historical, unverified" for r in hub.search("snn"))
+    assert hub.info(NAME)["metrics_status"] == "not published"
+    assert all(r["metrics_status"] == "not published" for r in hub.list())
+    assert all(r["metrics_status"] == "not published" for r in hub.search("snn"))

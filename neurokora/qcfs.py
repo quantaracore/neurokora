@@ -12,12 +12,12 @@ Formula:
 
 After training: λ = LIF threshold, L = quantization levels = timesteps
 
-Reference: github.com/putshua/SNN_conversion_QCFS
+Method: Bu et al., ICLR 2022 (see docs/PROVENANCE_QCFS.md for how this module was written).
 """
 import torch
 import torch.nn as nn
 
-from .models import myfloor
+from ._straight_through import straight_through_floor
 
 
 class QCFSActivation(nn.Module):
@@ -42,7 +42,7 @@ class QCFSActivation(nn.Module):
         # Quantize: round to nearest integer (floor + 0.5 shift). Straight-through
         # estimator: forward = floor, backward = identity. torch.floor alone has
         # zero gradient everywhere, which blocked all upstream learning (NC-00 P12).
-        x_quant = myfloor(x_scaled + 0.5)
+        x_quant = straight_through_floor(x_scaled + 0.5)
 
         # Clip to [0, L] then normalize back (zero gradient where clipped)
         x_clipped = torch.clamp(x_quant / self.L, 0.0, 1.0)

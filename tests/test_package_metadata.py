@@ -19,7 +19,7 @@ def _toml(path):
 
 def test_main_distribution_metadata():
     p = _toml("pyproject.toml")["project"]
-    assert p["name"] == "neurokora" and p["version"] == neurokora.__version__ == "0.3.0rc3"
+    assert p["name"] == "neurokora" and p["version"] == neurokora.__version__ == "0.3.0rc4"
     assert p["license"] == "MIT" and p["license-files"] == ["LICENSE", "NOTICE"] and p["readme"] == "README.pypi.md"
     assert all("quantaracore/neurokora" in u for u in p["urls"].values()) and not any("Krishnav1" in u for u in p["urls"].values())
 
@@ -66,12 +66,12 @@ def test_legacy_distribution_owns_only_the_neurocuda_directory_and_depends_on_ne
     main, legacy = _toml("pyproject.toml")["project"], _toml("packaging/legacy-neurocuda/pyproject.toml")
     t = legacy["project"]
     assert t["name"] == "neurocuda" and t["version"] == main["version"]
-    assert t["dependencies"] == ["neurokora>=0.3.0rc3,<0.4"]
+    assert t["dependencies"] == ["neurokora>=0.3.0rc4,<0.4"]
     assert legacy["tool"]["setuptools"]["packages"]["find"]["include"] == ["neurocuda"]
     want = {k for k in main["optional-dependencies"] if k != "dev"}
     assert set(t["optional-dependencies"]) == want
     for k, v in t["optional-dependencies"].items():
-        assert v == [f"neurokora[{k}]>=0.3.0rc3,<0.4"]
+        assert v == [f"neurokora[{k}]>=0.3.0rc4,<0.4"]
     for f in ("LICENSE", "NOTICE"):
         assert (LEGACY / f).read_bytes() == (ROOT / f).read_bytes()
     assert sorted(p.relative_to(LEGACY).as_posix() for p in (LEGACY / "neurocuda").rglob("*.py")) == ["neurocuda/__init__.py"]

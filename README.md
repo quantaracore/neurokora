@@ -15,7 +15,7 @@
 them on software backends (GPU, CPU, and an in-house Loihi-style fixed-point simulator), plus experimental generators of
 deployment scripts for neuromorphic platforms.
 
-> **Status: alpha, release candidate 0.3.0rc3 (`pyproject.toml`).** Interfaces can change without notice. Nothing in this repository is a
+> **Status: alpha, release candidate 0.3.0rc4 (`pyproject.toml`).** Interfaces can change without notice. Nothing in this repository is a
 > validated benchmark. **No hardware validation result, hardware performance figure or energy figure is published here.** Read
 > [Backend targets](#backend-targets-capability-is-not-validation) before drawing any conclusion about hardware.
 
@@ -36,12 +36,12 @@ python -c "import neurokora; print(sorted(neurokora.list_backends()))"
 ```
 
 ### Installing a pre-release from a package index
-Version 0.3.0rc3 is a pre-release, and pip skips pre-releases unless you ask for them, so name the exact version:
+Version 0.3.0rc4 is a pre-release, and pip skips pre-releases unless you ask for them, so name the exact version:
 
 ```bash
-pip install neurokora==0.3.0rc3                 # the implementation; works alone
-pip install "neurokora[nir]==0.3.0rc3"          # with NIR export/import
-pip install neurocuda==0.3.0rc3                 # optional: only if existing code still says "import neurocuda"
+pip install neurokora==0.3.0rc4                 # the implementation; works alone
+pip install "neurokora[nir]==0.3.0rc4"          # with NIR export/import
+pip install neurocuda==0.3.0rc4                 # optional: only if existing code still says "import neurocuda"
 ```
 
 Do not use `--pre`: it also allows pre-release versions of every dependency. These commands describe how to install; they do not say where, or whether, a release is currently
@@ -51,7 +51,7 @@ Two distributions exist, and they never share a file: **`neurokora`** (the imple
 `import neurocuda` return the `neurokora` module. The old `neurocuda` 0.2.0 on PyPI is a different, earlier implementation (see [docs/MIGRATION.md](docs/MIGRATION.md)).
 
 The only core dependencies are `torch`, `numpy` and `snntorch`. **Do not install `neurocuda` 0.2.0 from PyPI** (a plain `pip install neurocuda` selects it): that release
-predates this source tree, lacks modules described here, and its metadata is incomplete. Use the source installation or the pinned 0.3.0rc3 commands above.
+predates this source tree, lacks modules described here, and its metadata is incomplete. Use the source installation or the pinned 0.3.0rc4 commands above.
 
 **Python 3.10 and 3.11.** Both distributions declare `Requires-Python >=3.12`. On Python 3.10 or 3.11 pip cannot install them, and `pip install -U neurocuda` there finds no newer
 compatible release, so it keeps the existing 0.2.0 without any error. Upgrade Python first, or stay on 0.2.0.
@@ -143,4 +143,4 @@ been checked. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
-MIT, see [LICENSE](LICENSE). [NOTICE](NOTICE) is a draft: the copyright holder is intended to be QuantaraCore Technologies LLP, subject to confirmation of the applicable rights.
+MIT, see [LICENSE](LICENSE). Neurokora is an open-source project of QuantaraCore Technologies LLP, maintained by Krishna Varma. Copyright notices are in [LICENSE](LICENSE) and [NOTICE](NOTICE).

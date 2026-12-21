@@ -36,7 +36,7 @@ from .export.nir_exporter import to_nir, to_sc_neurocore, to_hls_cpp
 from . import backends
 from . import hub
 
-__version__ = "0.3.0rc3"
+__version__ = "0.3.0rc4"
 __all__ = [
     "convert", "finetune", "compile", "list_backends", "benchmark",
     "verify", "verify_to_json",

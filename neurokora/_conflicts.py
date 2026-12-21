@@ -8,7 +8,7 @@ import warnings
 _MESSAGE = (
     "An older, independent 'neurocuda' distribution ({version}) is installed next to neurokora. 'import neurocuda' loads that old code, "
     "not neurokora, and its models and files are not compatible with this release. "
-    "To keep the old import name working with neurokora: pip install neurocuda==0.3.0rc3 (the compatibility package). "
+    "To keep the old import name working with neurokora: pip install neurocuda==0.3.0rc4 (the compatibility package). "
     "To drop the old name: pip uninstall neurocuda. See docs/MIGRATION.md."
 )
 

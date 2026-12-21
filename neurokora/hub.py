@@ -1,8 +1,9 @@
 """
 NeuroCUDA Model Hub — registry of spiking models with their historical records (not validated benchmarks).
 
-The per-model fields `hardware_validated`, `status` and any accuracy, sparsity or energy figures are historical metadata carried over
-from earlier records. They are not validation results, and no model card or weight file is part of this repository.
+The registry carries model descriptions, tasks, shapes and evidence-status labels only. It contains no accuracy, sparsity, energy or hardware
+figure: the historical figures of earlier records were never validated and have been removed. The fields `hardware_validated`, `status` and
+`validation_status` are historical catalogue labels, not validation results. No model card or weight file is part of this repository.
 
 Usage:
     import neurokora as nc
@@ -41,23 +42,15 @@ MODEL_REGISTRY = {
         "dataset": "N-MNIST",
         "architecture": "3-layer CNN (2 input channels, 34×34)",
         "training": "ANN → CS-QCFS → IF + BPTT FT (conversion)",
-        "ann_accuracy": 99.70,
-        "snn_accuracy": 99.88,
-        "snn_accuracy_std": 0.02,
-        "gap": -0.18,
-        "sparsity": 91.7,
-        "sparsity_std": 0.5,
         "params": 147466,
         "size_kb": 576,
-        "num_seeds": 3,
         "t": 16,
         "hardware_validated": "none (historical record lists: GPU, CPU, Loihi 2 simulator)",
         "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": True,
         "status": "production",
         "tags": ["vision", "event-camera", "n-mnist", "classification", "robotics", "flagship"],
-        "description": "Event-camera object classification SNN. Recorded figures are historical (2,000-image subset, "
-                       "test-selected) and are not validated benchmarks.",
+        "description": "Event-camera object classification SNN. No result figures are published in this registry.",
     },
     "neurocuda/robotics-perception-snn": {
         "task": "robotics-perception",
@@ -65,12 +58,6 @@ MODEL_REGISTRY = {
         "dataset": "N-MNIST (event camera)",
         "architecture": "3-layer CNN (2 input channels, 34×34), 5D-native",
         "training": "ANN → CS-QCFS → IF + BPTT FT (conversion, 5 epochs, 20K data)",
-        "ann_accuracy": 99.70,
-        "snn_accuracy": 99.95,
-        "gap": -0.25,
-        "sparsity": 92.06,
-        "energy_per_inference_uj": 13.02,
-        "energy_vs_ann_pct": 49,
         "params": 147466,
         "size_kb": 576,
         "t": 16,
@@ -79,7 +66,7 @@ MODEL_REGISTRY = {
         "nir_exportable": True,
         "status": "production",
         "tags": ["vision", "robotics", "event-camera", "n-mnist", "perception", "energy"],
-        "description": 'Event-camera perception pipeline (event camera to SNN) on N-MNIST. Recorded figures are historical records, not validated benchmarks. NIR export is experimental; no deployment to Loihi 2, SpiNNaker or an FPGA has been validated.',
+        "description": 'Event-camera perception pipeline (event camera to SNN) on N-MNIST. No result figures are published in this registry. NIR export is experimental; no deployment to Loihi 2, SpiNNaker or an FPGA has been validated.',
     },
     # =========================================================================
     # VISION — Standard Image Classification
@@ -90,22 +77,15 @@ MODEL_REGISTRY = {
         "dataset": "CIFAR-10",
         "architecture": "ResNet-18 (CIFAR variant, 8 residual blocks, skip connections)",
         "training": "ANN → QCFS → IF (direct conversion, no fine-tune). T=32.",
-        "ann_accuracy": 95.56,
-        "ann_accuracy_std": 0.11,
-        "snn_accuracy": 94.61,
-        "snn_accuracy_std": 0.14,
-        "gap": 0.95,
-        "sparsity": 93.7,
         "params": 11173962,
         "size_mb": 42.6,
-        "num_seeds": 3,
         "t": 32,
         "hardware_validated": "none (historical record lists: GPU, CPU, Loihi 2 simulator)",
         "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": True,
         "status": "production",
         "tags": ["vision", "cifar-10", "resnet", "classification", "deep", "residual"],
-        "description": 'Residual SNN for CIFAR-10 using direct QCFS to IF replacement without fine-tuning. Recorded figures are historical records, not validated benchmarks. Skip connections are handled by a topological sort in the NIR executor.',
+        "description": 'Residual SNN for CIFAR-10 using direct QCFS to IF replacement without fine-tuning. No result figures are published in this registry. Skip connections are handled by a topological sort in the NIR executor.',
     },
     "neurocuda/strongcnn-cifar10-snn": {
         "task": "image-classification",
@@ -113,19 +93,15 @@ MODEL_REGISTRY = {
         "dataset": "CIFAR-10",
         "architecture": "StrongCNN (7-layer, BatchNorm, wider channels)",
         "training": "ANN → QCFS → IF + BPTT FT (conversion + fine-tune)",
-        "ann_accuracy": 80.4,
-        "snn_accuracy": 74.3,
-        "gap": 6.0,
         "params": 4800000,
         "size_mb": 18.3,
-        "num_seeds": 1,
         "t": 16,
         "hardware_validated": "none (historical record lists: GPU, CPU)",
         "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": True,
         "status": "beta",
         "tags": ["vision", "cifar-10", "strongcnn", "classification", "medium"],
-        "description": '7-layer CNN SNN for CIFAR-10, converted with fine-tuning. Recorded figures are historical single-seed records, not validated benchmarks. Useful for studying conversion in medium-depth networks.',
+        "description": '7-layer CNN SNN for CIFAR-10, converted with fine-tuning. No result figures are published in this registry. Useful for studying conversion in medium-depth networks.',
         "note": "Single seed result. Multi-seed verification pending.",
     },
     "neurocuda/mlp-mnist-snn": {
@@ -134,9 +110,6 @@ MODEL_REGISTRY = {
         "dataset": "MNIST",
         "architecture": "3-layer MLP (784→256→256→10)",
         "training": "ANN → QCFS → IF (direct conversion, no FT)",
-        "ann_accuracy": 97.8,
-        "snn_accuracy": 97.4,
-        "gap": 0.4,
         "params": 269322,
         "size_kb": 1052,
         "t": 16,
@@ -145,7 +118,7 @@ MODEL_REGISTRY = {
         "nir_exportable": True,
         "status": "production",
         "tags": ["vision", "digit", "mnist", "classification", "quickstart", "beginner"],
-        "description": 'Simple MLP SNN for MNIST digit classification, an introductory example of the conversion pipeline. Recorded figures are historical records, not validated benchmarks.',
+        "description": 'Simple MLP SNN for MNIST digit classification, an introductory example of the conversion pipeline. No result figures are published in this registry.',
     },
     # =========================================================================
     # CONTROL — Reinforcement Learning
@@ -156,22 +129,15 @@ MODEL_REGISTRY = {
         "dataset": "CartPole-v1",
         "architecture": "3-layer MLP DQN (4→128→128→2) with LIF neurons",
         "training": "ANN weight transfer + BPTT FT (conversion, surrogate gradient)",
-        "ann_solved": "100% (early-stop at Train100≥195)",
-        "snn_solved_best": "100%",
-        "snn_solved_mean": 19.0,
-        "snn_solved_std": 26.0,
-        "sparsity": 74.5,
-        "sparsity_std": 2.1,
         "params": 17922,
         "size_kb": 70,
-        "num_seeds": 7,
         "t": 16,
         "hardware_validated": "none (historical record lists: GPU, CPU)",
         "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": False,
         "status": "beta",
         "tags": ["control", "reinforcement-learning", "cartpole", "dqn", "rl", "conversion"],
-        "description": 'DQN policy network converted to a LIF SNN for CartPole control. Recorded outcomes are historical, stochastic (seed-dependent) records, not validated benchmarks.',
+        "description": 'DQN policy network converted to a LIF SNN for CartPole control. No result figures are published in this registry.',
         "note": 'Stochastic historical record. See neurocuda/lif-dqn-cartpole-snn for the directly trained variant.',
     },
     "neurocuda/lif-dqn-cartpole-snn": {
@@ -180,8 +146,6 @@ MODEL_REGISTRY = {
         "dataset": "CartPole-v1",
         "architecture": "3-layer MLP DQN (4→128→128→2) with LIF neurons",
         "training": "Direct LIF SNN training from scratch (BPTT + surrogate gradient)",
-        "snn_solved": "100% (solved at ~350 episodes)",
-        "sparsity": 68.5,
         "params": 17922,
         "size_kb": 70,
         "t": 16,
@@ -190,7 +154,7 @@ MODEL_REGISTRY = {
         "nir_exportable": False,
         "status": "production",
         "tags": ["control", "reinforcement-learning", "cartpole", "dqn", "rl", "direct-training"],
-        "description": 'LIF SNN DQN trained from scratch via BPTT with surrogate gradients (no conversion). Recorded outcomes are historical records, not validated benchmarks.',
+        "description": 'LIF SNN DQN trained from scratch via BPTT with surrogate gradients (no conversion). No result figures are published in this registry.',
     },
     "neurocuda/sew-resnet-cifar10-snn": {
         "task": "image-classification",
@@ -198,17 +162,15 @@ MODEL_REGISTRY = {
         "dataset": "CIFAR-10",
         "architecture": "SEW-ResNet (Spiking Element-Wise ResNet, 18 layers)",
         "training": "Direct SNN training from scratch (BPTT, surrogate gradient, 50 epochs)",
-        "snn_accuracy": 67.7,
         "params": 11170000,
         "size_mb": 42.6,
-        "num_seeds": 1,
         "t": 8,
         "hardware_validated": "none (historical record lists: GPU, CPU)",
         "validation_status": "not validated (historical catalogue entry)",
         "nir_exportable": True,
         "status": "beta",
         "tags": ["vision", "cifar-10", "sew-resnet", "classification", "direct-training", "deep"],
-        "description": 'SEW-ResNet trained directly as an SNN from scratch (no ANN->SNN conversion). Recorded figures are historical single-seed records (50 epochs), not validated benchmarks.',
+        "description": 'SEW-ResNet trained directly as an SNN from scratch (no ANN->SNN conversion). No result figures are published in this registry.',
         "note": 'Single seed, 50 epochs. No result for longer training is recorded.',
     },
     # =========================================================================
@@ -275,11 +237,11 @@ CATALOGUE_LABELS = {
         "flagship": "catalogue label only: the entry that is listed first in the original catalogue; it makes no claim about quality, accuracy or validation",
     },
     "validation_status": "every entry is 'not validated (historical catalogue entry)' or 'not available (planned entry)'; "
-                         "accuracy, sparsity and energy figures are historical records and are not validated benchmarks",
+                         "the registry publishes no accuracy, sparsity or energy figure",
 }
 
-# Every accuracy, gap, sparsity or energy figure in this registry is a historical record. It was not produced or checked by this software release.
-METRICS_STATUS = "historical, unverified"
+# The registry publishes no accuracy, gap, sparsity or energy figure; historical figures of earlier records were removed because they were never validated.
+METRICS_STATUS = "not published"
 
 # ===========================================================================
 # Public API
@@ -293,7 +255,8 @@ def list(category=None, status=None):
         status: Filter by release label ('production', 'beta', 'planned'). The label is historical and is NOT a verification status
 
     Returns:
-        list of dicts: Each with name, task, accuracy, size, and tags.
+        list of dicts: Each with name, task, category, status, params, size, tags and the evidence labels. The keys `snn_accuracy` and `gap`
+        are kept for compatibility and hold "not published" (or "planned") and None: the registry carries no figures.
     """
     models = []
     for name, info in MODEL_REGISTRY.items():
@@ -306,9 +269,8 @@ def list(category=None, status=None):
             "task": info["task"],
             "category": info.get("category", "other"),
             "status": info.get("status", "unknown"),
-            "snn_accuracy": info.get("snn_accuracy", info.get("snn_solved_best",
-                                info.get("snn_solved", "planned"))),
-            "gap": info.get("gap", None),
+            "snn_accuracy": "planned" if info.get("status") == "planned" else "not published",
+            "gap": None,
             "params": info["params"],
             "size": info.get("size_kb", info.get("size_mb", 0)),
             "tags": info["tags"],
@@ -364,7 +326,7 @@ def search(query):
             results.append({
                 "name": name,
                 "task": meta["task"],
-                "snn_accuracy": meta.get("snn_accuracy", meta.get("snn_solved_best", "N/A")),
+                "snn_accuracy": "planned" if meta.get("status") == "planned" else "not published",
                 "description": meta["description"],
                 "validation_status": meta.get("validation_status", "not validated"),
                 "metrics_status": METRICS_STATUS,
@@ -539,7 +501,7 @@ def load(model_name, device=None, use_hf=None, *, allow_download=False, weights_
 
     Returns:
         (model, info_dict). ``info_dict["weights_loaded"]`` is False when no weights were found. ``info_dict["integrity_verified"]`` is True only when the file
-        matched a pinned SHA-256. Accuracy and similar figures in the registry are historical and unverified; they do not describe the weights just loaded.
+        matched a pinned SHA-256. The registry publishes no accuracy or similar figures; nothing in the registry record describes the weights just loaded.
     """
     import warnings
     if use_hf is not None:
@@ -610,7 +572,7 @@ def load(model_name, device=None, use_hf=None, *, allow_download=False, weights_
     model.load_state_dict(state_dict, strict=True)
     model_info.update(weights_loaded=True, weights_source=source, weights_path=str(path), integrity_verified=verified,
                       defaulted_keys=sorted(report["defaulted"]),
-                      metrics_note="Figures in this record are historical and unverified; they do not describe the weights just loaded.")
+                      metrics_note="The registry publishes no accuracy, sparsity or energy figures; nothing in this record describes the weights just loaded.")
     if verified:
         model_info["weights_sha256"] = _sha256_file(path)
     return model.to(device).eval(), model_info

@@ -1,8 +1,12 @@
-NOTICE (DRAFT — ownership and licence statements pending confirmation; see DATASETS.md and docs/THIRD_PARTY_LICENSES.md)
+NOTICE
 
-This repository's original code is distributed under the MIT License (file LICENSE).
-The intended copyright holder is QuantaraCore Technologies LLP, subject to confirmation of the
-applicable rights. Until that confirmation the LICENSE file is unchanged.
+Neurokora is an open-source project of QuantaraCore Technologies LLP, maintained by Krishna Varma.
+Copyright (c) 2026 Krishna Varma. This software is distributed under the MIT License (file LICENSE).
+
+Parts of the code were written with AI coding assistants (Claude, Cursor) under the maintainer's direction.
+The QCFS activation implements the method of Bu et al., "Optimal ANN-SNN Conversion for High-accuracy and
+Ultra-low-latency Spiking Neural Networks", ICLR 2022. How the QCFS code was written is described in
+docs/PROVENANCE_QCFS.md of the source repository.
 
 Third-party material that travels with the source tree
 ------------------------------------------------------
@@ -27,4 +31,5 @@ for event-camera datasets, installed only by its own extra). See docs/THIRD_PART
 
 Trademarks
 ----------
-Product and company names are trademarks of their owners. Their use here is descriptive.
+Neurokora and the Neurokora logo identify the project of QuantaraCore Technologies LLP; the MIT licence grants no right in names or logos.
+Other product and company names are trademarks of their owners and are used descriptively.

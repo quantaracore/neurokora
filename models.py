@@ -5,7 +5,6 @@ that existing ``from models import ...`` statements keep working when a script
 is run from a checkout. It is not installed with the package.
 """
 from neurokora.models import (  # noqa: F401
-    GradFloor,
     QCFS,
     IFNeuron,
     surrogate_spike,

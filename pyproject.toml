@@ -4,12 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "neurokora"
-version = "0.3.0rc3"
+version = "0.3.0rc4"
 description = "Experimental PyTorch ANN-to-SNN conversion toolkit with software backends and offline deployment tooling"
 readme = "README.pypi.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
 authors = [
+    {name = "Krishna Varma"}
+]
+maintainers = [
     {name = "Krishna Varma"}
 ]
 keywords = [

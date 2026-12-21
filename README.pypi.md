@@ -5,20 +5,20 @@
 # Neurokora
 
 > **Neurokora was formerly NeuroCUDA.** The distribution and the package are now named `neurokora` (`import neurokora`). Code that still says `import neurocuda`
-> keeps working if you also install the optional compatibility distribution `neurocuda` (`pip install neurocuda==0.3.0rc3`).
+> keeps working if you also install the optional compatibility distribution `neurocuda` (`pip install neurocuda==0.3.0rc4`).
 
 **Experimental research software.** A Python toolkit that converts trained PyTorch models to spiking neural networks (SNNs) and runs them on software
 backends (GPU, CPU, and an in-house Loihi-style fixed-point simulator), plus experimental generators of deployment scripts for neuromorphic platforms.
 
-> **Status: alpha, version 0.3.0rc3 (release candidate).** Interfaces can change without notice. Nothing here is a validated benchmark. **No hardware
+> **Status: alpha, version 0.3.0rc4 (release candidate).** Interfaces can change without notice. Nothing here is a validated benchmark. **No hardware
 > validation result, hardware performance figure or energy figure is published.**
 
 ## Install
 Requires Python 3.12 or later; only Python 3.12 on Windows 11 (CPU) has been validated; requires `torch>=2.14.0`, `numpy>=1.26.0`, `snntorch>=0.9.0`. Install PyTorch first if you want the CPU-only build (`pip install torch --index-url https://download.pytorch.org/whl/cpu`).
 
 ```bash
-pip install neurokora==0.3.0rc3        # a release candidate is a pre-release, so name the exact version; core dependencies: torch, numpy, snntorch
-pip install "neurokora[nir]==0.3.0rc3"  # with NIR export/import
+pip install neurokora==0.3.0rc4        # a release candidate is a pre-release, so name the exact version; core dependencies: torch, numpy, snntorch
+pip install "neurokora[nir]==0.3.0rc4"  # with NIR export/import
 python -c "import neurokora; print(neurokora.__version__)"
 ```
 
@@ -27,7 +27,7 @@ Do not use `--pre`: it also allows pre-release versions of every dependency. The
 `pip install -U neurocuda` there keeps the existing 0.2.0 without an error.
 
 **Coming from `neurocuda` 0.2.0?** It is an earlier, separate implementation, and the two distributions never share a file. To keep the old import name:
-`pip install neurocuda==0.3.0rc3` (this replaces the 0.2.0 files and installs `neurokora`). If you only run `pip install neurokora`, an old 0.2.0 stays installed
+`pip install neurocuda==0.3.0rc4` (this replaces the 0.2.0 files and installs `neurokora`). If you only run `pip install neurokora`, an old 0.2.0 stays installed
 and `import neurocuda` still loads the old code; `import neurokora` prints a warning about it. Full instructions, recovery steps and known limits:
 https://github.com/quantaracore/neurokora/blob/master/docs/MIGRATION.md
 
@@ -66,7 +66,7 @@ Windows with Python 3.12: console output is ASCII-safe from this release on. The
 ship with this package and loading weights from a remote hub is not recommended until it has been reviewed. Release notes and limitations: https://github.com/quantaracore/neurokora/blob/master/docs/RELEASE_NOTES_0.3.0.md
 
 ## Licence
-MIT, see the LICENSE file in the distribution. The NOTICE file is a draft: the copyright holder is intended to be QuantaraCore Technologies LLP, subject to
-confirmation of the applicable rights.
+MIT, see the LICENSE file in the distribution. Neurokora is an open-source project of QuantaraCore Technologies LLP, maintained by Krishna Varma.
+Copyright notices are in the LICENSE and NOTICE files of the distribution.
 
 Source and issues: https://github.com/quantaracore/neurokora

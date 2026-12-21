@@ -2,7 +2,7 @@
 models.py — shared definitions for NeuroCUDA Gates 2 & 3.
 
 Contains:
-  - GradFloor: straight-through estimator for floor() so gradients reach lambda.
+  - QCFS uses a floor with a straight-through gradient (neurokora/_straight_through.py) so that gradients reach lambda.
   - QCFS: Quantization Clip-Floor-Shift activation with a LEARNABLE per-layer
           threshold (lambda). This is the activation used to fine-tune the ANN
           before conversion. (Bu et al., 2022, "Optimal ANN-SNN Conversion".)
@@ -20,23 +20,7 @@ import copy
 import torch
 import torch.nn as nn
 
-
-# ---------------------------------------------------------------------------
-# Straight-through floor: forward = floor(x), backward = identity.
-# Without this, the floor() in QCFS blocks gradients and lambda never moves
-# (this was the frozen-lambda bug: lambda stuck at ~1.0 for early layers).
-# ---------------------------------------------------------------------------
-class GradFloor(torch.autograd.Function):
-    @staticmethod
-    def forward(ctx, x):
-        return torch.floor(x)
-
-    @staticmethod
-    def backward(ctx, grad_output):
-        return grad_output
-
-
-myfloor = GradFloor.apply
+from ._straight_through import straight_through_floor
 
 
 # ---------------------------------------------------------------------------
@@ -75,7 +59,7 @@ class QCFS(nn.Module):
             thresh = thresh.view(1, -1, *([1] * (x.dim() - 2)))
         x = x / thresh
         x = torch.clamp(x, 0.0, 1.0)
-        x = myfloor(x * self.L + 0.5) / self.L   # STE floor -> gradient reaches thresh
+        x = straight_through_floor(x * self.L + 0.5) / self.L   # floor forward, identity backward: gradient reaches thresh
         x = x * thresh
         return x
 
