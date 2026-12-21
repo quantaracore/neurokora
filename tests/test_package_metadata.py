@@ -175,5 +175,5 @@ def test_both_distributions_share_one_version_and_the_legacy_floor_is_that_versi
 
 def test_hub_has_no_unused_namespace_constant_or_personal_account_name():
     import neurokora.hub as hub
-    source = (ROOT / "neurokora" / "hub.py").read_text(encoding="utf-8")
+    source = Path(hub.__file__).read_text(encoding="utf-8")  # the imported module: also valid when the tests run against an installed wheel
     assert not hasattr(hub, "_HF_NAMESPACE") and "_HF_NAMESPACE" not in source and "Krishnav" not in source
