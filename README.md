@@ -19,6 +19,10 @@ deployment scripts for neuromorphic platforms.
 > validated benchmark. **No hardware validation result, hardware performance figure or energy figure is published here.** Read
 > [Backend targets](#backend-targets-capability-is-not-validation) before drawing any conclusion about hardware.
 
+> **Known issues in 0.3.0rc4 and 0.2.0.** Some accuracy and sparsity helpers return wrong numbers. In 0.3.0rc4, `run()` and
+> `compile(validate=True)` on the `spinnaker` target can send your model's weights to an outside service. Read [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)
+> before you use either version.
+
 ## Contents
 [Installation](#installation) · [Quick start](#quick-start) · [Backend targets](#backend-targets-capability-is-not-validation) · [Optional extras and licences](#optional-extras-and-licences) · [Examples](#examples) · [Tests](#tests) · [Layout](#repository-layout) · [Known limitations](#known-limitations) · [Documents](#documents) · [Licence](#licence)
 
@@ -139,6 +143,7 @@ been checked. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [docs/EVIDENCE_STATUS.md](docs/EVIDENCE_STATUS.md) and [results/LEDGER.md](results/LEDGER.md): a ledger of claims made earlier in this project and what supports them. It is historical; records it names
   as "not in this public tree" are held privately. Read it as an audit of claims (verified, unverified, withdrawn), not as validated results.
 - [DATASETS.md](DATASETS.md), [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md): licence status (drafts; unresolved items are listed).
+- [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md): confirmed defects in the published versions, and what to do about them.
 - [docs/MIGRATION.md](docs/MIGRATION.md) (install, upgrade from `neurocuda`, uninstall, recovery) and [docs/RELEASE_NOTES_0.3.0.md](docs/RELEASE_NOTES_0.3.0.md) (changes, API-visible corrections, known limitations).
 - [CONTRIBUTING.md](CONTRIBUTING.md).
 
